@@ -1,4 +1,6 @@
 // TID12 and TID13. The sample photos are the ones from our own Figma screens.
+// blurry.jpg is a blurred photo of the Dhan-Shomadhan dataset (CC BY 4.0), see
+// ml/data/data_register.csv.
 import 'dart:convert';
 import 'dart:io';
 
