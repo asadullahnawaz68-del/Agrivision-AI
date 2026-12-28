@@ -1,0 +1,6 @@
+folder,label,name,link,licence,licence_checked_on,notes
+sar_cld_2024,cotton,SAR-CLD-2024: A Comprehensive Dataset for Cotton Leaf Disease Detection,https://data.mendeley.com/datasets/b3jy2p6k8w/2,TO CHECK,,Report reference [3]
+wheat_leaf_dataset,wheat,Wheat Leaf Dataset (H. Getachew),https://data.mendeley.com/datasets/wgd66f8n6h/1,TO CHECK,,Report reference [4]
+rice_leaf_bd,rice,RiceLeafBD: A Field-Collected Rice Leaf Disease Dataset from Bangladesh,https://data.mendeley.com/datasets/sjkptpgv79/1,TO CHECK,,Report reference [9]
+plantvillage_other_crops,other,PlantVillage (only crops we do not support),https://github.com/spMohanty/PlantVillage-Dataset,TO CHECK,,"Leave out the maize folders until phase 2 is decided"
+non_leaf,other,"Own photos: people, soil, tools, animals, sky, whole fields",,Own photos,,Get consent before photographing people
