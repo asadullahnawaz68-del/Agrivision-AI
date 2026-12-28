@@ -29,9 +29,12 @@ def build_model(weights: str | None = "imagenet") -> tuple[keras.Model, keras.Mo
     photo = keras.Input((INPUT_SIZE, INPUT_SIZE, 3), name="photo")
     x = keras.layers.RandomFlip("horizontal_and_vertical")(photo)
     x = keras.layers.RandomRotation(0.15)(x)
-    x = keras.layers.RandomZoom(0.2)(x)
+    x = keras.layers.RandomZoom((-0.5, 0.1))(x)  # mostly closer: farmers also take close-ups
     x = keras.layers.RandomBrightness(0.2)(x)
     x = keras.layers.RandomContrast(0.2)(x)
+    # Every phone shows green a little differently. For saturation, 0.5 means no change.
+    x = keras.layers.RandomSaturation((0.35, 0.65))(x)
+    x = keras.layers.RandomHue(0.04)(x)
     x = base(x, training=False)  # keeps batch normalisation fixed
     x = keras.layers.Dropout(0.2)(x)
     scores = keras.layers.Dense(len(LABELS), activation="softmax", name="scores")(x)
@@ -57,7 +60,7 @@ def _fit(model, train, val, weights, rate, epochs, out: Path) -> None:
 
 
 def train(
-    data: Path, out: Path, head_epochs: int = 10, tune_epochs: int = 15, weights="imagenet"
+    data: Path, out: Path, head_epochs: int = 5, tune_epochs: int = 15, weights="imagenet"
 ) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     keras.utils.set_random_seed(7)
@@ -71,7 +74,7 @@ def train(
     base.trainable = True
     for layer in base.layers[:-40]:
         layer.trainable = False
-    _fit(model, train_set, val_set, class_weight, 1e-5, tune_epochs, out)
+    _fit(model, train_set, val_set, class_weight, 1e-4, tune_epochs, out)
 
     path = out / "leaf_validator.keras"
     model.save(path)

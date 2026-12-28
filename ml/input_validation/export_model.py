@@ -17,8 +17,8 @@ import numpy as np
 import tensorflow as tf
 from ai_edge_litert.interpreter import Interpreter
 
-from input_validation.data import INPUT_SIZE, load_split
-from input_validation.metrics import TARGET_REJECTION, choose_threshold, rates
+from input_validation.data import INPUT_SIZE, load_split, read_split
+from input_validation.metrics import TARGET_REJECTION, by_dataset, choose_threshold, rates
 from input_validation.prepare_data import LABELS
 
 APP_ASSETS = Path(__file__).parents[2] / "mobile/packages/leaf_checks/assets"
@@ -48,7 +48,12 @@ def export(data: Path, run: Path, version: str) -> tuple[bytes, dict]:
     val_photos, val_labels = load_split(data, "val")
     threshold = choose_threshold(predict(model, val_photos), np.array(val_labels))
     test_photos, test_labels = load_split(data, "test")
-    result = rates(predict(model, test_photos), np.array(test_labels), threshold)
+    test_scores = predict(model, test_photos)
+    result = rates(test_scores, np.array(test_labels), threshold)
+    datasets = {"test": by_dataset(test_scores, read_split(data, "test"), threshold)}
+    if external := read_split(data, "external"):
+        scores = predict(model, load_split(data, "external")[0])
+        datasets["external"] = by_dataset(scores, external, threshold)
     info = {
         "version": version,
         "labels": LABELS,
@@ -60,6 +65,7 @@ def export(data: Path, run: Path, version: str) -> tuple[bytes, dict]:
             "leaf_photos": sum(LABELS[y] != "other" for y in test_labels),
             "other_photos": sum(LABELS[y] == "other" for y in test_labels),
         },
+        "datasets": datasets,
     }
     return model, info
 

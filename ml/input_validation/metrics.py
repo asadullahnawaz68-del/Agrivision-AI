@@ -30,11 +30,39 @@ def rates(scores: np.ndarray, labels: np.ndarray, threshold: float) -> dict[str,
 
 
 def choose_threshold(scores: np.ndarray, labels: np.ndarray) -> float:
-    """The lowest threshold that rejects 95% of the other photos in the validation set.
+    """Chooses the threshold on the validation set.
 
-    95% and not 90%, to leave room for a lower result on the test set.
+    It must reject 95% of the other photos: 95% and not 90%, to leave room for a lower result on
+    the test set. From those thresholds we take the strictest one that still accepts 97% of the
+    leaves, because photos from a new place are harder to reject. If there is none, we take the
+    lowest one.
     """
-    for percent in range(50, 100):
-        if rates(scores, labels, percent / 100)["rejection_rate"] >= 0.95:
-            return percent / 100
-    return 0.99
+    options = [p / 100 for p in range(50, 100)]
+    results = {t: rates(scores, labels, t) for t in options}
+    enough = [t for t in options if results[t]["rejection_rate"] >= 0.95]
+    if not enough:
+        return options[-1]
+    return max((t for t in enough if results[t]["acceptance_rate"] >= 0.97), default=enough[0])
+
+
+def by_dataset(scores: np.ndarray, rows: list[dict], threshold: float) -> dict[str, dict]:
+    """The result of every dataset. One good average can hide one bad dataset.
+
+    `correct` is the right crop for a leaf, and a refusal for an "other" photo.
+    """
+    passed = accepted(scores, threshold)
+    result = {}
+    for name in sorted({row["dataset"] for row in rows}):
+        index = [i for i, row in enumerate(rows) if row["dataset"] == name]
+        label = LABELS.index(rows[index[0]]["label"])
+        if label == OTHER:
+            correct = ~passed[index]
+        else:
+            correct = passed[index] & (scores[index].argmax(axis=1) == label)
+        result[name] = {
+            "label": LABELS[label],
+            "photos": len(index),
+            "accepted": round(float(passed[index].mean()), 4),
+            "correct": round(float(correct.mean()), 4),
+        }
+    return result
