@@ -3,6 +3,7 @@
 /// The app calls [checkLeafPhoto]. The rules themselves are in [LeafPhotoGate].
 library;
 
+export 'src/area_resize.dart';
 export 'src/check_leaf_photo.dart';
 export 'src/image_quality_checker.dart';
 export 'src/input_validator.dart';

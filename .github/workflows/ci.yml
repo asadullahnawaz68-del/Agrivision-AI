@@ -46,9 +46,12 @@ jobs:
       - run: flutter pub get
       - run: flutter analyze
       - run: flutter test
-      - name: Photo checks package
-        working-directory: mobile/packages/leaf_checks
-        run: flutter test
+      - name: Packages
+        working-directory: mobile/packages
+        run: |
+          for package in leaf_checks disease_detection; do
+            (cd $package && flutter test) || exit 1
+          done
 
   android-build:
     needs: mobile

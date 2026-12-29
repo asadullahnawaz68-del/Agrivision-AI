@@ -1,0 +1,27 @@
+name: disease_detection
+description: Finds the crop and the disease on the phone, without internet (DD-01, DD-02, NFR-01).
+version: 0.1.0
+publish_to: none
+
+environment:
+  sdk: ^3.12.0
+  flutter: ">=3.44.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_litert: ^4.5.0
+  image: ^4.14.0
+  leaf_checks:
+    path: ../leaf_checks
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  assets:
+    # disease_detector.tflite and disease_detector.json are written here by
+    # ml/disease_detection/export_model.py
+    - assets/

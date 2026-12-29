@@ -9,6 +9,8 @@ environment:
 
 dependencies:
   camera: ^0.12.2
+  disease_detection:
+    path: packages/disease_detection
   drift: ^2.36.0
   drift_flutter: ^0.3.1
   firebase_app_check: ^0.5.3
@@ -39,6 +41,8 @@ dev_dependencies:
   drift_dev: ^2.36.0
   flutter_lints: ^6.0.0
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
 
 flutter:
