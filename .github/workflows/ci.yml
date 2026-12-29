@@ -49,7 +49,7 @@ jobs:
       - name: Packages
         working-directory: mobile/packages
         run: |
-          for package in leaf_checks disease_detection; do
+          for package in leaf_checks disease_detection heat_map; do
             (cd $package && flutter test) || exit 1
           done
 

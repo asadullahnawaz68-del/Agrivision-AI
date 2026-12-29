@@ -1,10 +1,122 @@
 [
-  {"_id": "wheat_leaf_rust", "crop_id": "wheat", "name_en": "Leaf rust", "name_ur": "بھوری کنگی", "source_ids": []},
-  {"_id": "wheat_stripe_rust", "crop_id": "wheat", "name_en": "Stripe rust", "name_ur": "زرد کنگی", "source_ids": []},
-  {"_id": "wheat_septoria_leaf_blotch", "crop_id": "wheat", "name_en": "Septoria leaf blotch", "name_ur": "سیپٹوریا پتوں کے دھبے", "source_ids": []},
-  {"_id": "rice_blast", "crop_id": "rice", "name_en": "Blast", "name_ur": "دھان کا بلاسٹ", "source_ids": ["ppp-rice-blast"]},
-  {"_id": "rice_brown_spot", "crop_id": "rice", "name_en": "Brown spot", "name_ur": "بھورے دھبے", "source_ids": ["ppp-rice-brown-spot"]},
-  {"_id": "rice_bacterial_leaf_blight", "crop_id": "rice", "name_en": "Bacterial leaf blight", "name_ur": "پتوں کا جراثیمی جھلساؤ", "source_ids": []},
-  {"_id": "cotton_leaf_curl", "crop_id": "cotton", "name_en": "Leaf curl", "name_ur": "پتا مروڑ وائرس", "source_ids": ["npdrs-clcuv-2017"]},
-  {"_id": "cotton_bacterial_blight", "crop_id": "cotton", "name_en": "Bacterial blight", "name_ur": "کپاس کا جراثیمی جھلساؤ", "source_ids": []}
+  {
+    "_id": "wheat_leaf_rust",
+    "crop_id": "wheat",
+    "name_en": "Leaf rust",
+    "name_ur": "بھوری کنگی",
+    "symptoms_en": "Small round or slightly oval spots with orange to orange-brown powder, scattered mostly on the upper side of the leaf.",
+    "symptoms_ur": "پتے کی اوپری سطح پر بکھرے ہوئے چھوٹے گول یا ہلکے بیضوی دھبے، جن میں نارنجی یا نارنجی بھورا سفوف ہوتا ہے۔",
+    "cause_en": "A rust fungus (Puccinia).",
+    "cause_ur": "ایک پھپھوندی جسے کنگی (Puccinia) کہتے ہیں۔",
+    "spread_en": "Wind carries the spores, also over long distances. It spreads fast when leaves are wet and the temperature is near 20°C.",
+    "spread_ur": "اس کے بیج نما ذرات ہوا سے پھیلتے ہیں اور دور تک جا سکتے ہیں۔ پتے گیلے ہوں اور درجہ حرارت 20 ڈگری کے قریب ہو تو بیماری تیزی سے پھیلتی ہے۔",
+    "source_ids": [
+      "cimmyt-wheat-guide-1986"
+    ]
+  },
+  {
+    "_id": "wheat_stripe_rust",
+    "crop_id": "wheat",
+    "name_en": "Stripe rust",
+    "name_ur": "زرد کنگی",
+    "symptoms_en": "Yellow to orange-yellow powdery spots that form narrow stripes along the leaf.",
+    "symptoms_ur": "پیلے یا نارنجی پیلے سفوف والے دھبے، جو پتے کی لمبائی میں باریک دھاریاں بناتے ہیں۔",
+    "cause_en": "A rust fungus (Puccinia striiformis).",
+    "cause_ur": "کنگی کی ایک پھپھوندی (Puccinia striiformis)۔",
+    "spread_en": "Wind carries the spores, also over long distances. It grows fastest on wet leaves between 10 and 20°C and slows down above 25°C.",
+    "spread_ur": "اس کے ذرات ہوا سے دور تک پھیلتے ہیں۔ گیلے پتوں پر 10 سے 20 ڈگری درجہ حرارت میں تیزی سے بڑھتی ہے اور 25 ڈگری سے اوپر سست ہو جاتی ہے۔",
+    "source_ids": [
+      "cimmyt-wheat-guide-1986"
+    ]
+  },
+  {
+    "_id": "wheat_septoria_leaf_blotch",
+    "crop_id": "wheat",
+    "name_en": "Septoria leaf blotch",
+    "name_ur": "سیپٹوریا پتوں کے دھبے",
+    "symptoms_en": "Long, irregular yellowish spots that turn pale straw-coloured in the middle, often with small black dots inside.",
+    "symptoms_ur": "لمبے اور بے ترتیب پیلے دھبے، جو درمیان سے ہلکے بھوسے کے رنگ کے ہو جاتے ہیں۔ اکثر ان کے اندر چھوٹے سیاہ نقطے ہوتے ہیں۔",
+    "cause_en": "A fungus (Septoria tritici).",
+    "cause_ur": "ایک پھپھوندی (Septoria tritici)۔",
+    "spread_en": "It starts on the lower leaves and moves up the plant. Cool (10 to 15°C), wet and cloudy weather for many days helps it.",
+    "spread_ur": "یہ نچلے پتوں سے شروع ہو کر اوپر کی طرف بڑھتی ہے۔ کئی دن ٹھنڈا (10 سے 15 ڈگری)، گیلا اور ابر آلود موسم اسے بڑھاتا ہے۔",
+    "source_ids": [
+      "cimmyt-wheat-guide-1986"
+    ]
+  },
+  {
+    "_id": "rice_blast",
+    "crop_id": "rice",
+    "name_en": "Blast",
+    "name_ur": "دھان کا بلاسٹ",
+    "symptoms_en": "Oval or diamond-shaped spots, 5 to 15 mm long, with dark edges and often a yellow ring. The middle turns whitish-grey. Spots join and the leaf dies.",
+    "symptoms_ur": "بیضوی یا ہیرے کی شکل کے 5 سے 15 ملی میٹر لمبے دھبے، جن کے کنارے گہرے اور اکثر گرد پیلا حلقہ ہوتا ہے۔ درمیان سے سفیدی مائل سرمئی ہو جاتے ہیں۔ دھبے مل جائیں تو پتا سوکھ جاتا ہے۔",
+    "cause_en": "A fungus (Magnaporthe oryzae).",
+    "cause_ur": "ایک پھپھوندی (Magnaporthe oryzae)۔",
+    "spread_en": "Wind and irrigation water carry the spores. The fungus survives in straw, stubble, seed and wild grasses. Frequent showers and leaves that stay wet make it worse.",
+    "spread_ur": "اس کے ذرات ہوا اور آبپاشی کے پانی سے پھیلتے ہیں۔ پھپھوندی پرالی، مڈھوں، بیج اور جنگلی گھاس میں زندہ رہتی ہے۔ بار بار بارش اور دیر تک گیلے پتے اسے بڑھاتے ہیں۔",
+    "source_ids": [
+      "ppp-rice-blast"
+    ]
+  },
+  {
+    "_id": "rice_brown_spot",
+    "crop_id": "rice",
+    "name_en": "Brown spot",
+    "name_ur": "بھورے دھبے",
+    "symptoms_en": "Round to oval dark brown spots, up to 10 mm long. Older spots have a light brown to grey middle and a dark brown edge.",
+    "symptoms_ur": "گول یا بیضوی گہرے بھورے دھبے، 10 ملی میٹر تک لمبے۔ پرانے دھبوں کا درمیان ہلکا بھورا یا سرمئی اور کنارہ گہرا بھورا ہوتا ہے۔",
+    "cause_en": "A fungus (Cochliobolus miyabeanus, also called Bipolaris oryzae).",
+    "cause_ur": "ایک پھپھوندی (Cochliobolus miyabeanus، دوسرا نام Bipolaris oryzae)۔",
+    "spread_en": "Infected seed carries it to new fields, and wind carries the spores a short way. It survives in crop remains and wild grasses. Humid days with light rain or heavy dew make it worse.",
+    "spread_ur": "بیمار بیج سے نئے کھیتوں تک پہنچتی ہے اور ہوا سے تھوڑے فاصلے تک پھیلتی ہے۔ فصل کی باقیات اور جنگلی گھاس میں زندہ رہتی ہے۔ نمی، ہلکی بارش اور زیادہ اوس اسے بڑھاتی ہے۔",
+    "source_ids": [
+      "ppp-rice-brown-spot"
+    ]
+  },
+  {
+    "_id": "rice_bacterial_leaf_blight",
+    "crop_id": "rice",
+    "name_en": "Bacterial leaf blight",
+    "name_ur": "پتوں کا جراثیمی جھلساؤ",
+    "symptoms_en": "Pale yellow streaks that start at the tip and edges of the leaf and move down. They join, get wavy edges, and the leaf dries out.",
+    "symptoms_ur": "ہلکی پیلی دھاریاں جو پتے کی نوک اور کناروں سے شروع ہو کر نیچے آتی ہیں۔ یہ آپس میں مل جاتی ہیں، ان کے کنارے لہردار ہوتے ہیں، اور پتا سوکھ جاتا ہے۔",
+    "cause_en": "A bacterium (Xanthomonas oryzae pv. oryzae).",
+    "cause_ur": "ایک جراثیم یعنی بیکٹیریا (Xanthomonas oryzae pv. oryzae)۔",
+    "spread_en": "Irrigation water, flood water and rain with wind spread it in the field. It enters through wounds. It likes 25 to 34°C and high humidity.",
+    "spread_ur": "کھیت میں آبپاشی کے پانی، سیلاب اور ہوا کے ساتھ بارش سے پھیلتی ہے۔ زخموں کے راستے پودے میں داخل ہوتی ہے۔ 25 سے 34 ڈگری درجہ حرارت اور زیادہ نمی اسے بڑھاتی ہے۔",
+    "source_ids": [
+      "ppp-rice-blb"
+    ]
+  },
+  {
+    "_id": "cotton_leaf_curl",
+    "crop_id": "cotton",
+    "name_en": "Leaf curl",
+    "name_ur": "پتا مروڑ وائرس",
+    "symptoms_en": "Leaves curl, the veins get thick, and small leaf-like growths appear under the leaf. The plant stays short.",
+    "symptoms_ur": "پتے مڑ جاتے ہیں، رگیں موٹی ہو جاتی ہیں، اور پتے کے نیچے چھوٹے پتے جیسے ابھار بنتے ہیں۔ پودا چھوٹا رہ جاتا ہے۔",
+    "cause_en": "A group of viruses (begomoviruses).",
+    "cause_ur": "وائرس کا ایک گروہ (begomoviruses)۔",
+    "spread_en": "The whitefly (Bemisia tabaci) carries the virus from plant to plant. It does not spread through seed. Early infection does the most damage.",
+    "spread_ur": "سفید مکھی (Bemisia tabaci) وائرس کو ایک پودے سے دوسرے تک لے جاتی ہے۔ یہ بیج سے نہیں پھیلتا۔ شروع کے دنوں میں بیماری لگے تو نقصان سب سے زیادہ ہوتا ہے۔",
+    "source_ids": [
+      "npdrs-clcuv-2017"
+    ]
+  },
+  {
+    "_id": "cotton_bacterial_blight",
+    "crop_id": "cotton",
+    "name_en": "Bacterial blight",
+    "name_ur": "کپاس کا جراثیمی جھلساؤ",
+    "symptoms_en": "Spots with corners, because the small veins stop them, with a red to brown edge and sometimes a yellow ring. The main veins can turn black.",
+    "symptoms_ur": "نوک دار کونوں والے دھبے، کیونکہ باریک رگیں انہیں روکتی ہیں۔ کنارہ سرخ یا بھورا، اور کبھی گرد پیلا حلقہ ہوتا ہے۔ بڑی رگیں سیاہ ہو سکتی ہیں۔",
+    "cause_en": "A bacterium (Xanthomonas citri pv. malvacearum).",
+    "cause_ur": "ایک جراثیم یعنی بیکٹیریا (Xanthomonas citri pv. malvacearum)۔",
+    "spread_en": "Rain with wind, irrigation water and unclean tools spread it. It survives in seed and crop remains. Heavy rain, humidity and warm weather help it.",
+    "spread_ur": "ہوا کے ساتھ بارش، آبپاشی کے پانی اور گندے اوزاروں سے پھیلتی ہے۔ بیج اور فصل کی باقیات میں زندہ رہتی ہے۔ تیز بارش، نمی اور گرم موسم اسے بڑھاتے ہیں۔",
+    "source_ids": [
+      "ncsu-cotton-blight"
+    ]
+  }
 ]

@@ -17,8 +17,12 @@ export type Disease = {
   crop_id: string;
   name_en: string;
   name_ur: string;
-  description_en: string;
-  description_ur: string;
+  symptoms_en: string;
+  symptoms_ur: string;
+  cause_en: string;
+  cause_ur: string;
+  spread_en: string;
+  spread_ur: string;
   low_max: number;
   moderate_max: number;
   source_ids: string[];

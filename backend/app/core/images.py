@@ -1,11 +1,12 @@
 """Removes GPS and all other metadata from a photo (NFR-05).
 
 The app already strips metadata before upload. The server does it again, because
-it must not depend on the client. The upload endpoints of Sprint 2 call this.
+it must not depend on the client. Every upload goes through `read_upload`.
 """
 
 from io import BytesIO
 
+from fastapi import UploadFile
 from PIL import Image, ImageOps, UnidentifiedImageError
 
 from app.core.errors import ApiError
@@ -30,3 +31,14 @@ def strip_metadata(data: bytes) -> bytes:
     out = BytesIO()
     clean.save(out, format="JPEG", quality=92)
     return out.getvalue()
+
+
+MAX_UPLOAD_BYTES = 8_000_000  # the app sends at most 1600 pixels, which is about 1 MB
+
+
+def read_upload(file: UploadFile) -> bytes:
+    """Reads an uploaded photo and returns it as a clean JPEG."""
+    data = file.file.read(MAX_UPLOAD_BYTES + 1)
+    if len(data) > MAX_UPLOAD_BYTES:
+        raise ApiError(413, "image_too_large", "Send a photo of at most 8 MB")
+    return strip_metadata(data)

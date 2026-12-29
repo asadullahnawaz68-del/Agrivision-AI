@@ -46,8 +46,16 @@ test("a source can be added, cited, protected while in use, and deleted", async 
   await page.getByRole("button", { name: "Save" }).click();
   await expect(page.getByText("low limit must be smaller")).toBeVisible();
 
+  // DD-04: a description is complete, or it is not there.
+  await page.getByLabel("Symptoms in English").fill("Brown spots on the leaf");
   await page.getByLabel("Low is below (%)").fill("10");
   await page.getByLabel("Moderate is up to (%)").fill("25");
+  await page.getByRole("button", { name: "Save" }).click();
+  await expect(page.getByText("write symptoms, cause and spread in both languages")).toBeVisible();
+  for (const part of ["Symptoms", "Cause", "How it spreads"]) {
+    await page.getByLabel(`${part} in English`).fill("Brown spots on the leaf");
+    await page.getByLabel(`${part} in Urdu`).fill("پتے پر بھورے دھبے");
+  }
   await page.getByRole("button", { name: "Save" }).click();
   const disease = page.getByRole("row", { name: `Test disease ${id}` });
   await expect(disease).toContainText("Active");

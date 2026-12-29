@@ -39,7 +39,8 @@ def _stamp(admin: dict) -> dict:
 
 
 def _public(doc: dict, id_name: str) -> dict:
-    hidden = {"_id", "updated_by", "updated_at"}
+    # The last two were one text in Sprint 1. `seed_knowledge_base` replaces them.
+    hidden = {"_id", "updated_by", "updated_at", "description_en", "description_ur"}
     return {id_name: doc["_id"]} | {k: v for k, v in doc.items() if k not in hidden}
 
 
@@ -136,7 +137,10 @@ def set_disease_active(db: Database, disease_id: str, active: bool, admin: dict)
 
 
 def _used_by(db: Database, source_id: str) -> int:
-    return db.diseases.count_documents({"source_ids": source_id})
+    # `kb_entries` are the advice entries of the module kb_entries (KB-01).
+    return db.diseases.count_documents({"source_ids": source_id}) + db.kb_entries.count_documents(
+        {"source_id": source_id}
+    )
 
 
 def list_sources(db: Database) -> list[dict]:

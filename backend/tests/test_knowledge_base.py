@@ -1,7 +1,10 @@
 """TID17 (sources) and TID18 (crops, diseases and thresholds)."""
 
+import json
+
 import pytest
 
+from scripts.export_app_content import APP_FILE, app_content
 from scripts.seed_knowledge_base import seed
 
 SOURCE = {
@@ -126,12 +129,65 @@ def test_only_administrators_can_change_content(client, login, role):
 
 
 def test_seed_is_complete_and_can_run_twice(client, db):
-    assert seed(db) == {"crops": 5, "diseases": 8, "sources": 3}
+    assert seed(db) == {"crops": 5, "diseases": 8, "sources": 6, "descriptions": 0}
     db.diseases.update_one({"_id": "rice_blast"}, {"$set": {"low_max": 7}})
-    assert seed(db) == {"crops": 0, "diseases": 0, "sources": 0}
+    assert seed(db) == {"crops": 0, "diseases": 0, "sources": 0, "descriptions": 0}
     assert db.diseases.find_one({"_id": "rice_blast"})["low_max"] == 7
 
     content = client.get("/content").json()
     source_ids = {s["source_id"] for s in content["sources"]}
     assert all(set(d["source_ids"]) <= source_ids for d in content["diseases"])
     assert [c["crop_id"] for c in content["crops"] if c["active"]] == ["cotton", "rice", "wheat"]
+
+
+# Descriptions (DD-04, S2-20)
+
+TEXTS = {
+    "symptoms_en": "White powder on the leaf.",
+    "symptoms_ur": "پتے پر سفید سفوف۔",
+    "cause_en": "A fungus.",
+    "cause_ur": "ایک پھپھوندی۔",
+    "spread_en": "Wind.",
+    "spread_ur": "ہوا۔",
+}
+
+
+def test_every_seeded_disease_has_a_description_with_a_source(client, admin):
+    for disease in client.get("/content").json()["diseases"]:
+        assert disease["source_ids"], disease["disease_id"]
+        for name in TEXTS:
+            assert len(disease[name]) > 10, (disease["disease_id"], name)
+            has_urdu = any("\u0600" <= letter <= "\u06ff" for letter in disease[name])
+            assert has_urdu == name.endswith("_ur"), (disease["disease_id"], name)
+
+
+def test_a_description_needs_both_languages_and_a_source(client, admin):
+    source = client.post("/sources", json=SOURCE, headers=admin).json()["source_id"]
+    complete = DISEASE | TEXTS | {"source_ids": [source]}
+    for bad in ({"spread_ur": ""}, {"source_ids": []}):
+        assert client.post("/diseases", json=complete | bad, headers=admin).status_code == 422
+    assert client.post("/diseases", json=complete, headers=admin).status_code == 201
+
+
+def test_seed_adds_descriptions_to_a_sprint_1_database(client, admin, db):
+    old = {name: "" for name in TEXTS}
+    db.diseases.update_one(
+        {"_id": "wheat_leaf_rust"},
+        {"$unset": old, "$set": {"description_en": "", "source_ids": ["own"], "low_max": 7}},
+    )
+    assert client.get("/diseases").status_code == 200
+    assert seed(db)["descriptions"] == 1
+    disease = db.diseases.find_one({"_id": "wheat_leaf_rust"})
+    assert disease["cause_en"] and disease["low_max"] == 7
+    assert disease["source_ids"] == ["own", "cimmyt-wheat-guide-1986"]
+
+
+def test_the_app_starts_with_the_same_content(client, admin):
+    if not APP_FILE.exists():
+        pytest.skip("Needs the mobile folder")
+    bundled = json.loads(APP_FILE.read_text(encoding="utf-8"))
+    assert bundled == app_content(), "Run python -m scripts.export_app_content"
+    online = client.get("/content").json()
+    assert [d["disease_id"] for d in bundled["diseases"]] == [
+        d["disease_id"] for d in online["diseases"]
+    ]

@@ -7,10 +7,14 @@
 | API | `backend` | `ruff check .` and `pytest` |
 | App | `mobile` | `flutter analyze` and `flutter test` |
 | Photo checks | `mobile/packages/leaf_checks` | `flutter test` |
-| Leaf model | `ml` | `pytest` |
+| Disease model on the phone | `mobile/packages/disease_detection` | `flutter test` |
+| Heat-map on the phone | `mobile/packages/heat_map` | `flutter test` |
+| Leaf, disease and severity models | `ml` | `pytest` |
+| Detection time (NFR-01) | `mobile`, with a real phone | see TID36 |
 | Dashboard | `dashboard` | `npm run typecheck` and `npm run e2e` |
 
-The API tests use an in-memory database. The dashboard tests use a real browser, so first start
+The API tests use an in-memory database and a tiny model with random numbers, so they show that the
+code works and not that the results are right. The dashboard tests use a real browser, so first start
 the database, the emulator and the API as in [SETUP.md](SETUP.md), and once run
 `npx playwright install chromium`.
 
@@ -44,3 +48,33 @@ check and write down in the report.
 | TID17 Sources | `backend/tests/test_knowledge_base.py`, `dashboard/e2e/knowledge-base.spec.ts` | |
 | TID18 Crops and diseases | `backend/tests/test_knowledge_base.py`, `dashboard/e2e/knowledge-base.spec.ts` | |
 | TID19 CI on push | The first run on GitHub | Push a failing test once and see it blocked |
+
+### Sprint 2
+
+| Test case | Automatic | By hand |
+| --- | --- | --- |
+| TID20 Profile | `mobile/test/profile_test.dart`, `backend/tests/test_profile_and_roles.py` | On a real phone, with the real API |
+| TID21 Delete the account | `mobile/test/profile_test.dart`, `backend/tests/test_profile_and_roles.py` | The account is gone in Firebase, Atlas and the photo bucket |
+| TID22 Give a role | `dashboard/e2e/users.spec.ts`, `backend/tests/test_profile_and_roles.py` | |
+| TID23 Photo guide | `mobile/test/analysis_test.dart` | In flight mode, on a real phone |
+| TID24 Choose the crop | `mobile/test/analysis_test.dart` | |
+| TID25 Crop and rotate | `mobile/test/analysis_test.dart` | With the fingers, on a real phone |
+| TID26 Progress | `mobile/test/analysis_test.dart` | |
+| TID27 Without internet (R2) | `mobile/test/analysis_test.dart` | Trained model, in flight mode |
+| TID28 Uncertain (R1) | `mobile/test/analysis_test.dart`, `disease_detection/test/disease_detection_test.dart` | With the trained model |
+| TID29 Heat-map | `heat_map/test/heat_map_test.dart`, `backend/tests/test_heatmap.py` | The red places are really the disease |
+| TID30 Disease page | `mobile/test/analysis_test.dart` | An expert reads the texts |
+| TID31 Both agree (R4) | `mobile/test/analysis_test.dart`, `backend/tests/test_analyses.py` | With both trained models |
+| TID32 They disagree (R3) | `mobile/test/analysis_test.dart`, `backend/tests/test_analyses.py` | With both trained models |
+| TID33 Affected area | `backend/tests/test_severity.py`, `ml/tests/test_severity.py` (drawn leaves) | `python -m severity.compare` on real masks |
+| TID34 Advice entry | `backend/tests/test_kb_entries.py`, `dashboard/e2e/kb-entries.spec.ts` | |
+| TID35 Chemical entry | `backend/tests/test_kb_entries.py`, `dashboard/e2e/kb-entries.spec.ts` | |
+| TID36 Time and size | The size, in `ml/disease_detection/export_model.py` | The time, on at least two phones |
+
+TID36 needs the trained model and a phone on the cable:
+
+```
+cd mobile
+flutter drive --profile --driver=test_driver/integration_test.dart \
+  --target=integration_test/detection_benchmark_test.dart
+```

@@ -1,5 +1,8 @@
 [
   {"_id": "ppp-rice-blast", "title": "Rice blast (252)", "organisation": "Pacific Pests, Pathogens & Weeds (ACIAR, University of Queensland)", "year": 2021, "url": "https://apps.lucidcentral.org/pppw_v10/text/web_full/entities/rice_blast_252.htm"},
   {"_id": "ppp-rice-brown-spot", "title": "Rice brown leaf spot (427)", "organisation": "Pacific Pests, Pathogens & Weeds (ACIAR, University of Queensland)", "year": 2020, "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/rice_brown_leaf_spot_427.pdf"},
-  {"_id": "npdrs-clcuv-2017", "title": "Cotton leaf curl disease caused by a leaf curl virus complex (recovery plan)", "organisation": "National Plant Disease Recovery System, USDA", "year": 2017, "url": "https://www.ars.usda.gov/ARSUserFiles/OPMP/CLCuVRecoveryPlan_FINAL_Dec2.17.pdf"}
+  {"_id": "npdrs-clcuv-2017", "title": "Cotton leaf curl disease caused by a leaf curl virus complex (recovery plan)", "organisation": "National Plant Disease Recovery System, USDA", "year": 2017, "url": "https://www.ars.usda.gov/ARSUserFiles/OPMP/CLCuVRecoveryPlan_FINAL_Dec2.17.pdf"},
+  {"_id": "cimmyt-wheat-guide-1986", "title": "Wheat Diseases and Pests: A Guide for Field Identification", "organisation": "CIMMYT", "year": 1986, "url": "https://rusttracker.cimmyt.org/wp-content/uploads/2011/11/CIMMYT_Wheat_Diseases_Pests_ID_GUide.pdf"},
+  {"_id": "ppp-rice-blb", "title": "Rice bacterial leaf blight (418)", "organisation": "Pacific Pests, Pathogens & Weeds (ACIAR, University of Queensland)", "year": 2020, "url": "https://apps.lucidcentral.org/ppp_v9/pdf/web_full/rice_bacterial_leaf_blight_418.pdf"},
+  {"_id": "ncsu-cotton-blight", "title": "Bacterial Blight of Cotton", "organisation": "NC State Extension", "year": 2024, "url": "https://content.ces.ncsu.edu/publication/bacterial-blight-angular-leaf-spot-of-cotton"}
 ]

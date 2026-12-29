@@ -2,6 +2,7 @@
 
 - **Part A:** is it a supported leaf? (Sprint 1, trained)
 - **Part B:** which disease is it? (Sprint 2, **not trained yet**)
+- **Part C:** how much of the leaf is affected? (Sprint 2)
 
 # Part A: Leaf check (IC-03, IC-04)
 
@@ -159,6 +160,12 @@ Afterwards run `flutter test` in `mobile/packages/disease_detection`, and measur
 - There are few photos of wheat, and each wheat disease comes from one dataset. The model may
   learn the camera instead of the disease. Photos from the field show if that happened.
 - Most rice photos are from Bangladesh and India.
+
+# Part C: Affected leaf area (SE-01)
+
+The server finds the leaf and the lesions with colour rules. No training is needed. A U-Net is
+trained on hand-drawn masks and replaces the rules only when it is better. `severity/ANNOTATION_GUIDE.md`
+has all steps. The colour rules were only tested on drawn leaves until now.
 
 # Tests
 
