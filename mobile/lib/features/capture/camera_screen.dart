@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../analysis/crop_screen.dart';
 import 'photo_actions.dart';
 
 /// PID18 (IC-01): the camera with a leaf frame and short tips. Opened by ScanScreen, which
@@ -120,6 +121,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
           tooltip: t.close,
           onPressed: () => context.pop(),
         ),
+        title: const CropChip(),
         actions: [
           IconButton(
             icon: Icon(_flash ? Icons.flash_on : Icons.flash_off),
@@ -196,7 +198,16 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                       ),
                     ),
                   ),
-                  const Expanded(child: SizedBox()),
+                  Expanded(
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: () => context.push('/home/photo-guide'),
+                      icon: const Icon(Icons.help),
+                      label: Text(t.photoGuide),
+                    ),
+                  ),
                 ],
               ),
             ),

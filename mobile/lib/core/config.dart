@@ -13,7 +13,7 @@ abstract final class AppConfig {
   static const authEmulatorHost = String.fromEnvironment('AUTH_EMULATOR_HOST');
 
   /// Raise this when the terms change. Every user is then asked to accept them again.
-  static const termsVersion = '1.0';
+  static const termsVersion = '1.1';
 
   /// NFR-05: a release build must never talk to a server without HTTPS.
   static void check() {

@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -9,10 +11,19 @@ import '../features/account/otp_screen.dart';
 import '../features/account/recover_screen.dart';
 import '../features/account/sign_up_screen.dart';
 import '../features/account/verify_email_screen.dart';
+import '../features/analysis/analysis_screen.dart';
+import '../features/analysis/crop_screen.dart';
+import '../features/analysis/detection_screen.dart';
+import '../features/analysis/disease_screen.dart';
+import '../features/analysis/leaf_analysis.dart';
+import '../features/capture/edit_photo_screen.dart';
+import '../features/capture/photo_guide_screen.dart';
 import '../features/capture/preview_screen.dart';
 import '../features/capture/result_screen.dart';
 import '../features/capture/scan_screen.dart';
+import '../features/home/delete_account_screen.dart';
 import '../features/home/home_screen.dart';
+import '../features/home/profile_screen.dart';
 import '../features/home/scans_screen.dart';
 import '../features/home/settings_screen.dart';
 import '../features/start/language_screen.dart';
@@ -35,6 +46,39 @@ const _accountPages = {
   '/recover',
 };
 
+/// Lets go_router keep photos and results in memory. Without it, go_router turns them into JSON
+/// whenever the app state changes, for example the language, and the photo is lost.
+class InMemoryExtras extends Codec<Object?, Object?> {
+  /// More pages than this are never open at the same time.
+  static const _limit = 12;
+  final _kept = <String, Object>{};
+  int _count = 0;
+
+  @override
+  late final encoder = _Convert(_keep);
+  @override
+  late final decoder = _Convert((id) => _kept[id]);
+
+  Object? _keep(Object? extra) {
+    if (extra == null) return null;
+    for (final MapEntry(:key, :value) in _kept.entries) {
+      if (identical(value, extra)) return key;
+    }
+    if (_kept.length == _limit) _kept.remove(_kept.keys.first);
+    final id = '${_count++}';
+    _kept[id] = extra;
+    return id;
+  }
+}
+
+class _Convert extends Converter<Object?, Object?> {
+  const _Convert(this._function);
+  final Object? Function(Object?) _function;
+
+  @override
+  Object? convert(Object? input) => _function(input);
+}
+
 /// The first-launch steps, in order: language, onboarding, terms, then the account.
 /// A step cannot be skipped by opening a later page. Null means "stay here".
 String? redirectFor(AppState? state, String location) {
@@ -53,10 +97,16 @@ String? redirectFor(AppState? state, String location) {
   };
 }
 
+const _photoPages = {
+  '/preview',
+  '/edit-photo',
+  '/analysis',
+  '/detection',
+  '/result',
+};
+
 bool _isAppPage(String location) =>
-    location.startsWith('/home') ||
-    location == '/preview' ||
-    location == '/result';
+    location.startsWith('/home') || _photoPages.contains(location);
 
 final routerProvider = Provider<GoRouter>((ref) {
   final changed = ValueNotifier(0);
@@ -66,8 +116,12 @@ final routerProvider = Provider<GoRouter>((ref) {
   String? needsExtra(GoRouterState state) =>
       state.extra == null ? '/home' : null;
 
+  String? signedInOnly() =>
+      ref.read(appStateProvider).value?.session is SignedIn ? null : '/home';
+
   final router = GoRouter(
     refreshListenable: changed,
+    extraCodec: InMemoryExtras(),
     redirect: (_, state) =>
         redirectFor(ref.read(appStateProvider).value, state.matchedLocation),
     routes: [
@@ -108,6 +162,26 @@ final routerProvider = Provider<GoRouter>((ref) {
           GoRoute(path: 'scan', builder: (_, _) => const ScanScreen()),
           GoRoute(path: 'scans', builder: (_, _) => const ScansScreen()),
           GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+          GoRoute(path: 'crop', builder: (_, _) => const CropScreen()),
+          GoRoute(
+            path: 'photo-guide',
+            builder: (_, _) => const PhotoGuideScreen(),
+          ),
+          GoRoute(
+            path: 'disease/:id',
+            builder: (_, state) =>
+                DiseaseScreen(diseaseId: state.pathParameters['id']!),
+          ),
+          GoRoute(
+            path: 'profile',
+            redirect: (_, _) => signedInOnly(),
+            builder: (_, _) => const ProfileScreen(),
+          ),
+          GoRoute(
+            path: 'delete-account',
+            redirect: (_, _) => signedInOnly(),
+            builder: (_, _) => const DeleteAccountScreen(),
+          ),
           GoRoute(
             path: 'terms',
             builder: (_, _) => const TermsScreen(readOnly: true),
@@ -122,6 +196,23 @@ final routerProvider = Provider<GoRouter>((ref) {
         path: '/preview',
         redirect: (_, state) => needsExtra(state),
         builder: (_, state) => PreviewScreen(photo: state.extra! as Uint8List),
+      ),
+      GoRoute(
+        path: '/edit-photo',
+        redirect: (_, state) => needsExtra(state),
+        builder: (_, state) =>
+            EditPhotoScreen(photo: state.extra! as Uint8List),
+      ),
+      GoRoute(
+        path: '/analysis',
+        redirect: (_, state) => needsExtra(state),
+        builder: (_, state) => AnalysisScreen(photo: state.extra! as Uint8List),
+      ),
+      GoRoute(
+        path: '/detection',
+        redirect: (_, state) => needsExtra(state),
+        builder: (_, state) =>
+            DetectionScreen(analysis: state.extra! as LeafAnalysis),
       ),
       GoRoute(
         path: '/result',

@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
@@ -96,6 +97,15 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
   Future<void> setLanguage(String language) async {
     await _db.writeSetting(_language, language);
     state = AsyncData(_now.copyWith(language: language));
+    if (_now.session is SignedIn) {
+      try {
+        await updateProfile({'language': language});
+      } on ApiFailure {
+        // Offline. refreshProfile sends it at the next start.
+      } on AuthFailure {
+        // Same.
+      }
+    }
   }
 
   Future<void> finishOnboarding() async {
@@ -150,6 +160,11 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
     if (_now.session is! SignedIn) return;
     try {
       await _enter(await _api.me());
+      final language = _now.language;
+      if (_now.session case SignedIn(:final profile)
+          when language != null && profile.language != language) {
+        await updateProfile({'language': language});
+      }
     } on ApiFailure catch (e) {
       const ended = {'invalid_token', 'missing_token', 'account_deactivated'};
       if (ended.contains(e.code) || e.code == 'profile_not_found') {
@@ -159,6 +174,28 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
       // For example offline. A deleted or disabled account is caught by the API above.
       if (e.error == AuthError.deactivated) await logOut();
     }
+  }
+
+  /// AM-05: saves on the server first, so that the phone never shows a change that is lost.
+  Future<void> updateProfile(Map<String, dynamic> changes) async {
+    final profile = await _api.updateProfile(changes);
+    await _db.writeSetting(_profile, jsonEncode(profile.toJson()));
+    state = AsyncData(_now.copyWith(session: SignedIn(profile)));
+  }
+
+  /// AM-06: deletes the account on the server, then everything of this user on the phone.
+  Future<void> deleteAccount() async {
+    final session = _now.session;
+    if (session is! SignedIn) return;
+    await _api.deleteAccount();
+    for (final photo in await _db.deleteScans(session.profile.id)) {
+      try {
+        await File(photo).delete();
+      } on FileSystemException {
+        // Already gone.
+      }
+    }
+    await logOut();
   }
 
   Future<void> logOut() async {

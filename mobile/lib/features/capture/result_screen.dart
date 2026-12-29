@@ -15,7 +15,7 @@ import '../home/guest_banner.dart';
 import 'photo_actions.dart';
 
 /// PID24 and PID25: tells the farmer what is wrong and how to fix it (IC-03, IC-04).
-/// For an accepted leaf it is the end of the flow until detection is added in Sprint 2.
+/// An accepted leaf comes here only when the app was built without a detection model.
 class ResultScreen extends ConsumerWidget {
   const ResultScreen({super.key, required this.photo, required this.decision});
 
@@ -66,7 +66,7 @@ class ResultScreen extends ConsumerWidget {
             style: context.text.titleLarge,
           ),
           const SizedBox(height: 8),
-          Text(t.acceptedNext, textAlign: TextAlign.center),
+          Text(t.detectorMissing, textAlign: TextAlign.center),
           const SizedBox(height: 16),
           if (ref.watch(appStateProvider).value?.session is GuestSession)
             const GuestBanner(),

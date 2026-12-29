@@ -170,9 +170,9 @@ void main() {
         ),
       ),
     );
-    expect(await content.crops(), hasLength(5));
+    expect((await content.load()).crops, hasLength(5));
     expect(await content.update(), isTrue);
-    expect(await content.crops(), hasLength(1));
+    expect((await content.load()).crops, hasLength(1));
     expect(await content.update(), isFalse, reason: 'already up to date');
   });
 }

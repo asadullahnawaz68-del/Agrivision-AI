@@ -23,6 +23,7 @@ String errorText(AppText t, Object error) => switch (error) {
     'account_deactivated' => t.errDeactivated,
     'email_not_verified' => t.emailNotVerified,
     'too_many_requests' => t.errTooMany,
+    'last_administrator' => t.errLastAdministrator,
     _ => t.errUnknown,
   },
   _ => t.errUnknown,

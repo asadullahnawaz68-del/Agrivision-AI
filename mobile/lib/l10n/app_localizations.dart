@@ -271,7 +271,7 @@ abstract class AppText {
   /// No description provided for @terms2Text.
   ///
   /// In en, this message translates to:
-  /// **'Photos stay on your phone unless you choose to share them. Location and other hidden details are removed from every photo.'**
+  /// **'When you are online, the photo is sent to our server for a second check. The server keeps it only if you have an account and allow sharing below. Location and other hidden details are removed from every photo.'**
   String get terms2Text;
 
   /// No description provided for @terms3Title.
@@ -283,7 +283,7 @@ abstract class AppText {
   /// No description provided for @terms3Text.
   ///
   /// In en, this message translates to:
-  /// **'An account is optional. If you create one, we store your name, your phone number or email, and your language.'**
+  /// **'An account is optional. If you create one, we store your name, your phone number or email, your language, your results, and your district and crops if you add them. You can delete everything in your profile.'**
   String get terms3Text;
 
   /// No description provided for @terms4Title.
@@ -715,7 +715,7 @@ abstract class AppText {
   /// No description provided for @cameraWhyText.
   ///
   /// In en, this message translates to:
-  /// **'AgriVision AI needs your camera to photograph leaves. Photos stay on your phone unless you choose to share them.'**
+  /// **'AgriVision AI needs your camera to photograph leaves. The photo is used only to check the leaf.'**
   String get cameraWhyText;
 
   /// No description provided for @cameraAllow.
@@ -789,12 +789,6 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Choose another photo'**
   String get chooseAnother;
-
-  /// No description provided for @checkingPhoto.
-  ///
-  /// In en, this message translates to:
-  /// **'Checking the photo…'**
-  String get checkingPhoto;
 
   /// No description provided for @photoTooSmall.
   ///
@@ -922,12 +916,6 @@ abstract class AppText {
   /// **'The photo is good'**
   String get acceptedTitle;
 
-  /// No description provided for @acceptedNext.
-  ///
-  /// In en, this message translates to:
-  /// **'The photo is saved. Disease detection comes in the next version of the app.'**
-  String get acceptedNext;
-
   /// No description provided for @modelMissingTitle.
   ///
   /// In en, this message translates to:
@@ -1011,6 +999,480 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'{crop}, {percent}% sure'**
   String acceptedCrop(String crop, int percent);
+
+  /// No description provided for @errLastAdministrator.
+  ///
+  /// In en, this message translates to:
+  /// **'First make someone else an administrator.'**
+  String get errLastAdministrator;
+
+  /// No description provided for @whichCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Which crop is this?'**
+  String get whichCrop;
+
+  /// No description provided for @whichCropText.
+  ///
+  /// In en, this message translates to:
+  /// **'This is optional. With a crop, the app looks only for the diseases of that crop.'**
+  String get whichCropText;
+
+  /// No description provided for @detectCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the app detect the crop'**
+  String get detectCrop;
+
+  /// No description provided for @cropLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop'**
+  String get cropLabel;
+
+  /// No description provided for @photoGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo guide'**
+  String get photoGuide;
+
+  /// No description provided for @guideGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Take photos like these'**
+  String get guideGood;
+
+  /// No description provided for @guideBad.
+  ///
+  /// In en, this message translates to:
+  /// **'These cannot be analysed'**
+  String get guideBad;
+
+  /// No description provided for @guideBlurry.
+  ///
+  /// In en, this message translates to:
+  /// **'Blurry'**
+  String get guideBlurry;
+
+  /// No description provided for @guideDark.
+  ///
+  /// In en, this message translates to:
+  /// **'Too dark'**
+  String get guideDark;
+
+  /// No description provided for @guideBright.
+  ///
+  /// In en, this message translates to:
+  /// **'Too bright'**
+  String get guideBright;
+
+  /// No description provided for @guideMany.
+  ///
+  /// In en, this message translates to:
+  /// **'Many leaves'**
+  String get guideMany;
+
+  /// No description provided for @gotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get gotIt;
+
+  /// No description provided for @cropAndRotate.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop and rotate'**
+  String get cropAndRotate;
+
+  /// No description provided for @cropHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the corners until the leaf fills the frame.'**
+  String get cropHelp;
+
+  /// No description provided for @rotateLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate left'**
+  String get rotateLeft;
+
+  /// No description provided for @rotateRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate right'**
+  String get rotateRight;
+
+  /// No description provided for @reset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get reset;
+
+  /// No description provided for @done.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get done;
+
+  /// No description provided for @analysisTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking your leaf'**
+  String get analysisTitle;
+
+  /// No description provided for @stepPhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking the photo'**
+  String get stepPhoto;
+
+  /// No description provided for @stepDisease.
+  ///
+  /// In en, this message translates to:
+  /// **'Detecting the disease'**
+  String get stepDisease;
+
+  /// No description provided for @stepSeverity.
+  ///
+  /// In en, this message translates to:
+  /// **'Checking online and estimating the severity'**
+  String get stepSeverity;
+
+  /// No description provided for @timeoutTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This is taking too long'**
+  String get timeoutTitle;
+
+  /// No description provided for @timeoutText.
+  ///
+  /// In en, this message translates to:
+  /// **'The internet may be slow. Try again, or use the result of your phone.'**
+  String get timeoutText;
+
+  /// No description provided for @timeoutPhoneText.
+  ///
+  /// In en, this message translates to:
+  /// **'The phone needed too long. Close other apps and try again.'**
+  String get timeoutPhoneText;
+
+  /// No description provided for @showPhoneResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the result of my phone'**
+  String get showPhoneResult;
+
+  /// No description provided for @detectorMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'This version of the app does not have the disease model yet. Your photo is saved.'**
+  String get detectorMissing;
+
+  /// No description provided for @resultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get resultTitle;
+
+  /// No description provided for @confidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Confidence'**
+  String get confidence;
+
+  /// No description provided for @uncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Uncertain'**
+  String get uncertain;
+
+  /// No description provided for @uncertainTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'We are not sure'**
+  String get uncertainTitle;
+
+  /// No description provided for @uncertainText.
+  ///
+  /// In en, this message translates to:
+  /// **'These are the three closest matches. Compare them with your leaf.'**
+  String get uncertainText;
+
+  /// No description provided for @uncertainAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a clearer photo, or ask an agriculture expert before you treat the crop.'**
+  String get uncertainAdvice;
+
+  /// No description provided for @disagreementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The two checks gave different answers'**
+  String get disagreementTitle;
+
+  /// No description provided for @disagreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not spray yet. Take a clearer photo, or ask an agriculture expert.'**
+  String get disagreementText;
+
+  /// No description provided for @checkPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Check on your phone'**
+  String get checkPhone;
+
+  /// No description provided for @checkOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Check online'**
+  String get checkOnline;
+
+  /// No description provided for @crossChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Also confirmed by the online check'**
+  String get crossChecked;
+
+  /// No description provided for @notCrossChecked.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked on your phone only'**
+  String get notCrossChecked;
+
+  /// No description provided for @healthyNoSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'No signs of a disease were found.'**
+  String get healthyNoSigns;
+
+  /// No description provided for @healthyTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Check your field every week, and scan again when you see spots or a new colour.'**
+  String get healthyTip;
+
+  /// No description provided for @scanAnother.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan another leaf'**
+  String get scanAnother;
+
+  /// No description provided for @aboutDisease.
+  ///
+  /// In en, this message translates to:
+  /// **'About this disease'**
+  String get aboutDisease;
+
+  /// No description provided for @symptoms.
+  ///
+  /// In en, this message translates to:
+  /// **'Symptoms'**
+  String get symptoms;
+
+  /// No description provided for @cause.
+  ///
+  /// In en, this message translates to:
+  /// **'Cause'**
+  String get cause;
+
+  /// No description provided for @spread.
+  ///
+  /// In en, this message translates to:
+  /// **'How it spreads'**
+  String get spread;
+
+  /// No description provided for @sources.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get sources;
+
+  /// No description provided for @noDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'The description is not on this phone yet. Connect to the internet and open the app again.'**
+  String get noDescription;
+
+  /// No description provided for @showHeatMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Show heat-map'**
+  String get showHeatMap;
+
+  /// No description provided for @heatMapText.
+  ///
+  /// In en, this message translates to:
+  /// **'Red areas had the most influence on the result.'**
+  String get heatMapText;
+
+  /// No description provided for @heatMapError.
+  ///
+  /// In en, this message translates to:
+  /// **'The heat-map could not be made. Try again when you are online.'**
+  String get heatMapError;
+
+  /// No description provided for @severityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Affected part of the leaf'**
+  String get severityTitle;
+
+  /// No description provided for @severityOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'This is measured online. Scan again when you have internet.'**
+  String get severityOffline;
+
+  /// No description provided for @severityNoLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'The leaf could not be measured. Take a photo of one whole leaf on a plain background.'**
+  String get severityNoLeaf;
+
+  /// No description provided for @severityCurl.
+  ///
+  /// In en, this message translates to:
+  /// **'This disease curls the leaf, so it is not measured in percent.'**
+  String get severityCurl;
+
+  /// No description provided for @decisionSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Decision support only. Not a final diagnosis.'**
+  String get decisionSupport;
+
+  /// No description provided for @changeCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose another crop'**
+  String get changeCrop;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get profileTitle;
+
+  /// No description provided for @district.
+  ///
+  /// In en, this message translates to:
+  /// **'District'**
+  String get district;
+
+  /// No description provided for @chooseDistrict.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose your district'**
+  String get chooseDistrict;
+
+  /// No description provided for @districtHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Used only to count diseases in each area, without your name.'**
+  String get districtHelp;
+
+  /// No description provided for @mainCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops you grow'**
+  String get mainCrops;
+
+  /// No description provided for @saveChanges.
+  ///
+  /// In en, this message translates to:
+  /// **'Save changes'**
+  String get saveChanges;
+
+  /// No description provided for @profileSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile saved'**
+  String get profileSaved;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete your account?'**
+  String get deleteTitle;
+
+  /// No description provided for @deleteText.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be undone. These will be deleted from our server and from this phone:'**
+  String get deleteText;
+
+  /// No description provided for @deleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, phone number or email, and profile'**
+  String get deleteProfile;
+
+  /// No description provided for @deleteScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Your scans and their photos'**
+  String get deleteScans;
+
+  /// No description provided for @deleteFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Your feedback'**
+  String get deleteFeedback;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'I understand that this cannot be undone'**
+  String get deleteConfirm;
+
+  /// No description provided for @keepAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my account'**
+  String get keepAccount;
+
+  /// No description provided for @accountDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was deleted'**
+  String get accountDeleted;
+
+  /// No description provided for @healthyCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Healthy leaf: {crop}'**
+  String healthyCrop(String crop);
+
+  /// No description provided for @severityPercent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}% of the leaf is affected'**
+  String severityPercent(String value);
+
+  /// No description provided for @mismatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'This does not look like {crop}'**
+  String mismatchTitle(String crop);
+
+  /// No description provided for @mismatchText.
+  ///
+  /// In en, this message translates to:
+  /// **'You chose {selected}, but the leaf looks like {seen}.'**
+  String mismatchText(String selected, String seen);
+
+  /// No description provided for @useCrop.
+  ///
+  /// In en, this message translates to:
+  /// **'Check it as {crop}'**
+  String useCrop(String crop);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

@@ -1,3 +1,4 @@
+import 'package:disease_detection/disease_detection.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:leaf_checks/leaf_checks.dart';
 
@@ -34,14 +35,23 @@ final contentRepositoryProvider = Provider<ContentRepository>(
       ContentRepository(ref.watch(databaseProvider), ref.watch(apiProvider)),
 );
 
-/// Shows the saved crops at once and refreshes them when an update arrives.
-final cropsProvider = StreamProvider<List<Crop>>((ref) async* {
+/// Shows the saved content at once and refreshes it when an update arrives.
+final contentProvider = StreamProvider<Content>((ref) async* {
   final content = ref.watch(contentRepositoryProvider);
-  yield await content.crops();
-  if (await content.update()) yield await content.crops();
+  yield await content.load();
+  if (await content.update()) yield await content.load();
 });
 
-/// Null while the app has no trained model.
+final cropsProvider = Provider<AsyncValue<List<Crop>>>(
+  (ref) => ref.watch(contentProvider).whenData((content) => content.crops),
+);
+
+/// Null while the app has no trained detection model.
+final detectorFileProvider = FutureProvider<DetectorFile?>(
+  (ref) => DetectorFile.load(),
+);
+
+/// Null while the app has no trained leaf model.
 final leafModelProvider = FutureProvider<LeafModelFile?>(
   (ref) => LeafModelFile.load(),
 );

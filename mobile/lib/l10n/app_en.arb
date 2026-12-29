@@ -29,9 +29,9 @@
   "terms1Title": "1. What the app does",
   "terms1Text": "AgriVision AI suggests a likely disease from a leaf photo. It gives decision support and does not replace an expert.",
   "terms2Title": "2. Your photos",
-  "terms2Text": "Photos stay on your phone unless you choose to share them. Location and other hidden details are removed from every photo.",
+  "terms2Text": "When you are online, the photo is sent to our server for a second check. The server keeps it only if you have an account and allow sharing below. Location and other hidden details are removed from every photo.",
   "terms3Title": "3. Your account",
-  "terms3Text": "An account is optional. If you create one, we store your name, your phone number or email, and your language.",
+  "terms3Text": "An account is optional. If you create one, we store your name, your phone number or email, your language, your results, and your district and crops if you add them. You can delete everything in your profile.",
   "terms4Title": "4. Treatment advice",
   "terms4Text": "Always read the product label and follow the safety steps before spraying.",
   "termsAcceptBox": "I accept the terms of use and privacy policy",
@@ -103,7 +103,7 @@
   "myScans": "My scans",
   "settings": "Settings",
   "cameraWhyTitle": "Let the app use your camera",
-  "cameraWhyText": "AgriVision AI needs your camera to photograph leaves. Photos stay on your phone unless you choose to share them.",
+  "cameraWhyText": "AgriVision AI needs your camera to photograph leaves. The photo is used only to check the leaf.",
   "cameraAllow": "Allow camera",
   "cameraBlocked": "The camera is turned off for this app. Turn it on in the phone settings.",
   "openPhoneSettings": "Open phone settings",
@@ -116,7 +116,6 @@
   "retake": "Retake",
   "usePhoto": "Use photo",
   "chooseAnother": "Choose another photo",
-  "checkingPhoto": "Checking the photo…",
   "photoTooSmall": "This photo is too small. Choose another one.",
   "photoUnsupported": "Choose a JPEG or PNG photo.",
   "photoCheckTitle": "Photo check",
@@ -138,7 +137,6 @@
   "notLeafTitle": "This is not a supported leaf",
   "notLeafText": "Photograph one clear leaf from a crop in this list.",
   "acceptedTitle": "The photo is good",
-  "acceptedNext": "The photo is saved. Disease detection comes in the next version of the app.",
   "modelMissingTitle": "The leaf check is not ready",
   "modelMissingText": "The photo is clear, but this version of the app does not have the leaf check model yet.",
   "backHome": "Back to home",
@@ -195,6 +193,123 @@
       },
       "percent": {
         "type": "int"
+      }
+    }
+  },
+  "errLastAdministrator": "First make someone else an administrator.",
+  "whichCrop": "Which crop is this?",
+  "whichCropText": "This is optional. With a crop, the app looks only for the diseases of that crop.",
+  "detectCrop": "Let the app detect the crop",
+  "cropLabel": "Crop",
+  "photoGuide": "Photo guide",
+  "guideGood": "Take photos like these",
+  "guideBad": "These cannot be analysed",
+  "guideBlurry": "Blurry",
+  "guideDark": "Too dark",
+  "guideBright": "Too bright",
+  "guideMany": "Many leaves",
+  "gotIt": "Got it",
+  "cropAndRotate": "Crop and rotate",
+  "cropHelp": "Drag the corners until the leaf fills the frame.",
+  "rotateLeft": "Rotate left",
+  "rotateRight": "Rotate right",
+  "reset": "Reset",
+  "done": "Done",
+  "analysisTitle": "Checking your leaf",
+  "stepPhoto": "Checking the photo",
+  "stepDisease": "Detecting the disease",
+  "stepSeverity": "Checking online and estimating the severity",
+  "timeoutTitle": "This is taking too long",
+  "timeoutText": "The internet may be slow. Try again, or use the result of your phone.",
+  "timeoutPhoneText": "The phone needed too long. Close other apps and try again.",
+  "showPhoneResult": "Show the result of my phone",
+  "detectorMissing": "This version of the app does not have the disease model yet. Your photo is saved.",
+  "resultTitle": "Result",
+  "confidence": "Confidence",
+  "uncertain": "Uncertain",
+  "uncertainTitle": "We are not sure",
+  "uncertainText": "These are the three closest matches. Compare them with your leaf.",
+  "uncertainAdvice": "Take a clearer photo, or ask an agriculture expert before you treat the crop.",
+  "disagreementTitle": "The two checks gave different answers",
+  "disagreementText": "Do not spray yet. Take a clearer photo, or ask an agriculture expert.",
+  "checkPhone": "Check on your phone",
+  "checkOnline": "Check online",
+  "crossChecked": "Also confirmed by the online check",
+  "notCrossChecked": "Checked on your phone only",
+  "healthyNoSigns": "No signs of a disease were found.",
+  "healthyTip": "Check your field every week, and scan again when you see spots or a new colour.",
+  "scanAnother": "Scan another leaf",
+  "aboutDisease": "About this disease",
+  "symptoms": "Symptoms",
+  "cause": "Cause",
+  "spread": "How it spreads",
+  "sources": "Source",
+  "noDescription": "The description is not on this phone yet. Connect to the internet and open the app again.",
+  "showHeatMap": "Show heat-map",
+  "heatMapText": "Red areas had the most influence on the result.",
+  "heatMapError": "The heat-map could not be made. Try again when you are online.",
+  "severityTitle": "Affected part of the leaf",
+  "severityOffline": "This is measured online. Scan again when you have internet.",
+  "severityNoLeaf": "The leaf could not be measured. Take a photo of one whole leaf on a plain background.",
+  "severityCurl": "This disease curls the leaf, so it is not measured in percent.",
+  "decisionSupport": "Decision support only. Not a final diagnosis.",
+  "changeCrop": "Choose another crop",
+  "profileTitle": "Profile",
+  "district": "District",
+  "chooseDistrict": "Choose your district",
+  "districtHelp": "Used only to count diseases in each area, without your name.",
+  "mainCrops": "Crops you grow",
+  "saveChanges": "Save changes",
+  "profileSaved": "Profile saved",
+  "deleteAccount": "Delete account",
+  "deleteTitle": "Delete your account?",
+  "deleteText": "This cannot be undone. These will be deleted from our server and from this phone:",
+  "deleteProfile": "Your name, phone number or email, and profile",
+  "deleteScans": "Your scans and their photos",
+  "deleteFeedback": "Your feedback",
+  "deleteConfirm": "I understand that this cannot be undone",
+  "keepAccount": "Keep my account",
+  "accountDeleted": "Your account was deleted",
+  "healthyCrop": "Healthy leaf: {crop}",
+  "@healthyCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "severityPercent": "{value}% of the leaf is affected",
+  "@severityPercent": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "mismatchTitle": "This does not look like {crop}",
+  "@mismatchTitle": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      }
+    }
+  },
+  "mismatchText": "You chose {selected}, but the leaf looks like {seen}.",
+  "@mismatchText": {
+    "placeholders": {
+      "selected": {
+        "type": "String"
+      },
+      "seen": {
+        "type": "String"
+      }
+    }
+  },
+  "useCrop": "Check it as {crop}",
+  "@useCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
       }
     }
   }
