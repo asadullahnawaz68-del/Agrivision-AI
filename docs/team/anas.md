@@ -1,40 +1,40 @@
-# Muhammad Anas Abbas Khan: Sprint 1 code
+# Muhammad Anas Abbas Khan: Sprint 1 aur Sprint 2 code
 
-**Stories:** IC-03, IC-04 (tasks S1-10 se S1-15)
+**Sprint 1:** IC-03, IC-04
+**Sprint 2:** DD-01, DD-02, NFR-01
 
-## Aap ki files
+## Sprint 1 ki files
 
 | Kaam | Files |
 | --- | --- |
 | Datasets ki list aur licence | `ml/data/data_register.csv` |
-| Datasets ki photos chhoti kar ke `data/raw` mein daalna | `ml/input_validation/import_photos.py` |
-| Photos ko train, validation aur test mein baantna | `ml/input_validation/prepare_data.py` |
-| Model ki training | `ml/input_validation/train.py`, `ml/train_on_colab.ipynb` |
-| Export aur 90% rejection ka test | `ml/input_validation/export_model.py`, `ml/input_validation/metrics.py` |
-| Blur aur light ki limits | `ml/input_validation/quality.py` |
-| Phone par checks | `mobile/packages/leaf_checks/` |
+| Leaf check ki training aur test | `ml/input_validation/` |
+| Phone par blur, light aur leaf check | `mobile/packages/leaf_checks/` |
+
+## Sprint 2 ki files
+
+| Kaam | Files |
+| --- | --- |
+| Disease datasets ki list | `ml/data/disease_register.csv` |
+| Photos baantna, training, muqabla, export | `ml/disease_detection/`, `ml/train_on_colab.ipynb` |
+| Phone par detection, internet ke baghair | `mobile/packages/disease_detection/` |
+| Server par detection | `backend/app/ai/` |
+| Phone par time naapna (NFR-01) | `mobile/integration_test/detection_benchmark_test.dart` |
+| Tests | `ml/tests/test_disease_detection.py`, `backend/tests/test_detector.py`, `mobile/packages/disease_detection/test/` |
 
 ## Chalane ka tareeqa
 
-`ml/README.md` mein har step likha hai. Tests ke liye `ml` mein `pytest` aur
-`mobile/packages/leaf_checks` mein `flutter test` chalayein. Aap ka code akela bhi chalta hai.
-
-## GitHub par
-
-Aap ka code Shahzaib ke baad aur **Salman se pehle** jata hai, kyun ke app `leaf_checks` package
-use karti hai. Branch ka naam `feature/leaf-checks` rakh sakte hain.
-
-## Kya ho chuka hai
-
-Model train ho chuka hai aur `mobile/packages/leaf_checks/assets/` mein hai. Datasets ke licence
-register mein likhe hain. Saare numbers `ml/README.md` ke "Results" mein hain.
+`ml/README.md` mein har step likha hai. Tests ke liye `ml` mein `pytest` aur dono packages mein
+`flutter test` chalayein. `backend/app/ai/` Shahzaib ke backend ke andar chalta hai.
 
 ## Abhi aap ko karna hai
 
-1. **Sab se zaroori:** Punjab ke kheton mein apne phones se cotton, rice aur wheat ki photos lein,
-   aur dekhein ke app kitni sahi pehchanti hai. Ye test abhi nahi hua.
-2. Report mein test aur external, dono tables likhein. Sirf 99.6% likhna sahi nahi hoga.
-3. Asli phones se blurry, dark aur bright photos le kar limits confirm karein. Blur ki limit dataset
-   ki photos se nikli hai, light ki limits abhi bhi chand sample pictures se hain.
-4. Code parhein aur samjhein. Viva mein threshold validation set par kyun choose hota hai, aur
-   test set par kyun nahi, ye sawal aa sakta hai.
+1. **Sab se zaroori: disease ka model abhi train nahi hua.** Code tayyar hai, magar Mendeley ki
+   datasets sirf browser se download hoti hain. `ml/README.md` ka Part B follow karein aur Colab par
+   train karein. Is ke baghair app kisi disease ka naam nahi batati.
+2. Phone aur server ke liye do alag models choose karein, aur files un ke folders mein rakhein.
+3. Do asli phones par time naapein (TID36, `docs/TESTING.md`).
+4. Punjab ke kheton se apni photos lein. Leaf check aur disease model dono ka asli test yehi hai.
+5. Report mein test aur external, dono tables likhein.
+6. Code parhein aur samjhein. Viva ke sawal: threshold validation photos par kyun choose hota hai,
+   temperature scaling kya hai, aur accuracy ki jagah macro F1 kyun.

@@ -1,0 +1,64 @@
+{
+  "version": "test",
+  "model": "random",
+  "classes": [
+    {
+      "id": "cotton_bacterial_blight",
+      "crop_id": "cotton",
+      "disease_id": "cotton_bacterial_blight"
+    },
+    {
+      "id": "cotton_healthy",
+      "crop_id": "cotton",
+      "disease_id": null
+    },
+    {
+      "id": "cotton_leaf_curl",
+      "crop_id": "cotton",
+      "disease_id": "cotton_leaf_curl"
+    },
+    {
+      "id": "rice_bacterial_leaf_blight",
+      "crop_id": "rice",
+      "disease_id": "rice_bacterial_leaf_blight"
+    },
+    {
+      "id": "rice_blast",
+      "crop_id": "rice",
+      "disease_id": "rice_blast"
+    },
+    {
+      "id": "rice_brown_spot",
+      "crop_id": "rice",
+      "disease_id": "rice_brown_spot"
+    },
+    {
+      "id": "rice_healthy",
+      "crop_id": "rice",
+      "disease_id": null
+    },
+    {
+      "id": "wheat_healthy",
+      "crop_id": "wheat",
+      "disease_id": null
+    },
+    {
+      "id": "wheat_leaf_rust",
+      "crop_id": "wheat",
+      "disease_id": "wheat_leaf_rust"
+    },
+    {
+      "id": "wheat_septoria_leaf_blotch",
+      "crop_id": "wheat",
+      "disease_id": "wheat_septoria_leaf_blotch"
+    },
+    {
+      "id": "wheat_stripe_rust",
+      "crop_id": "wheat",
+      "disease_id": "wheat_stripe_rust"
+    }
+  ],
+  "input_size": 32,
+  "temperature": 0.2,
+  "threshold": 0.5
+}
