@@ -2,6 +2,7 @@
 import 'package:agrivision/core/app_state.dart';
 import 'package:agrivision/core/router.dart';
 import 'package:flutter/widgets.dart';
+import 'package:agrivision/core/config.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/fakes.dart';
@@ -50,7 +51,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Welcome to AgriVision AI'), findsOneWidget);
 
-    final consent = await phone.db.consentFor('1.0');
+    final consent = await phone.db.consentFor(AppConfig.termsVersion);
     expect(consent!.sharePhotos, isFalse);
     expect(DateTime.now().difference(consent.acceptedAt).inMinutes, 0);
 

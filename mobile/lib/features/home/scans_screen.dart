@@ -8,24 +8,25 @@ import '../../core/app_state.dart';
 import '../../core/providers.dart';
 import '../../data/content.dart';
 import '../../data/database.dart';
+import '../../l10n/app_localizations.dart';
 import '../../widgets/common.dart';
-import '../capture/preview_screen.dart';
+import '../analysis/analysis_providers.dart';
+import '../analysis/leaf_analysis.dart';
 import 'guest_banner.dart';
 
 final scansProvider = StreamProvider<List<Scan>>(
   (ref) => ref.watch(databaseProvider).watchScans(ref.watch(scanOwnerProvider)),
 );
 
-/// The photos saved on this phone (AM-03). The full history is DH-01 in Sprint 3.
+/// The scans saved on this phone (AM-03). The full history is DH-01 in Sprint 3.
 class ScansScreen extends ConsumerWidget {
   const ScansScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final scans = ref.watch(scansProvider).value ?? const <Scan>[];
-    final crops = ref.watch(cropsProvider).value ?? const <Crop>[];
     final language = Localizations.localeOf(context).languageCode;
-    final names = {for (final crop in crops) crop.id: crop.name(language)};
+    final content = ref.watch(contentProvider).value;
     final date = DateFormat.yMMMd(language).add_jm();
     return AppPage(
       title: context.t.myScans,
@@ -49,11 +50,23 @@ class ScansScreen extends ConsumerWidget {
                   errorBuilder: (_, _, _) => const Icon(Icons.broken_image),
                 ),
               ),
-              title: Text(names[scan.cropId] ?? scan.cropId),
+              title: Text(_title(context.t, scan, content, language)),
               subtitle: Text(date.format(scan.createdAt)),
             ),
           ),
       ],
     );
+  }
+
+  String _title(AppText t, Scan scan, Content? content, String language) {
+    final crop = content?.cropName(scan.cropId, language) ?? scan.cropId;
+    const unsure = {ResultOutcome.uncertain, ResultOutcome.disagreement};
+    if (scan.outcome == null) return crop;
+    if (unsure.any((o) => o.name == scan.outcome)) {
+      return '$crop: ${t.uncertain}';
+    }
+    final disease = scan.diseaseId;
+    if (disease == null) return t.healthyCrop(crop);
+    return '$crop: ${content?.diseaseName(disease, language) ?? disease}';
   }
 }

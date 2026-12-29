@@ -101,14 +101,14 @@ class AppTextUr extends AppText {
 
   @override
   String get terms2Text =>
-      'تصاویر آپ کے فون میں رہتی ہیں، جب تک آپ خود انہیں شیئر نہ کریں۔ ہر تصویر سے مقام اور دیگر پوشیدہ معلومات ہٹا دی جاتی ہیں۔';
+      'انٹرنیٹ ہونے پر تصویر دوسری جانچ کے لیے ہمارے سرور پر جاتی ہے۔ سرور اسے صرف تب محفوظ رکھتا ہے جب آپ کا اکاؤنٹ ہو اور آپ نیچے اجازت دیں۔ ہر تصویر سے مقام اور دوسری چھپی ہوئی معلومات ہٹا دی جاتی ہیں۔';
 
   @override
   String get terms3Title => '3۔ آپ کا اکاؤنٹ';
 
   @override
   String get terms3Text =>
-      'اکاؤنٹ بنانا ضروری نہیں۔ اگر آپ اکاؤنٹ بنائیں تو ہم آپ کا نام، فون نمبر یا ای میل، اور زبان محفوظ کرتے ہیں۔';
+      'اکاؤنٹ بنانا ضروری نہیں۔ اگر آپ بنائیں تو ہم آپ کا نام، فون نمبر یا ای میل، زبان، نتائج، اور اگر آپ لکھیں تو ضلع اور فصلیں محفوظ کرتے ہیں۔ آپ اپنی پروفائل سے سب کچھ ختم کر سکتے ہیں۔';
 
   @override
   String get terms4Title => '4۔ علاج کا مشورہ';
@@ -338,7 +338,7 @@ class AppTextUr extends AppText {
 
   @override
   String get cameraWhyText =>
-      'AgriVision AI کو پتوں کی تصویر لینے کے لیے کیمرا چاہیے۔ تصاویر آپ کے فون میں رہتی ہیں، جب تک آپ خود انہیں شیئر نہ کریں۔';
+      'AgriVision AI کو پتوں کی تصویر لینے کے لیے کیمرہ چاہیے۔ تصویر صرف پتے کی جانچ کے لیے استعمال ہوتی ہے۔';
 
   @override
   String get cameraAllow => 'کیمرے کی اجازت دیں';
@@ -376,9 +376,6 @@ class AppTextUr extends AppText {
 
   @override
   String get chooseAnother => 'دوسری تصویر منتخب کریں';
-
-  @override
-  String get checkingPhoto => 'تصویر کی جانچ ہو رہی ہے…';
 
   @override
   String get photoTooSmall => 'یہ تصویر بہت چھوٹی ہے۔ دوسری تصویر منتخب کریں۔';
@@ -446,10 +443,6 @@ class AppTextUr extends AppText {
   String get acceptedTitle => 'تصویر ٹھیک ہے';
 
   @override
-  String get acceptedNext =>
-      'تصویر محفوظ ہو گئی ہے۔ بیماری کی پہچان ایپ کے اگلے ورژن میں آئے گی۔';
-
-  @override
   String get modelMissingTitle => 'پتے کی جانچ ابھی تیار نہیں';
 
   @override
@@ -502,5 +495,267 @@ class AppTextUr extends AppText {
   @override
   String acceptedCrop(String crop, int percent) {
     return '$crop، یقین $percent%';
+  }
+
+  @override
+  String get errLastAdministrator => 'پہلے کسی اور کو ایڈمنسٹریٹر بنائیں۔';
+
+  @override
+  String get whichCrop => 'یہ کون سی فصل ہے؟';
+
+  @override
+  String get whichCropText =>
+      'یہ ضروری نہیں۔ فصل چننے پر ایپ صرف اسی فصل کی بیماریاں دیکھتی ہے۔';
+
+  @override
+  String get detectCrop => 'ایپ خود فصل پہچانے';
+
+  @override
+  String get cropLabel => 'فصل';
+
+  @override
+  String get photoGuide => 'تصویر کی رہنمائی';
+
+  @override
+  String get guideGood => 'ایسی تصویر لیں';
+
+  @override
+  String get guideBad => 'ان کا تجزیہ نہیں ہو سکتا';
+
+  @override
+  String get guideBlurry => 'دھندلی';
+
+  @override
+  String get guideDark => 'بہت اندھیری';
+
+  @override
+  String get guideBright => 'بہت تیز روشنی';
+
+  @override
+  String get guideMany => 'بہت سے پتے';
+
+  @override
+  String get gotIt => 'ٹھیک ہے';
+
+  @override
+  String get cropAndRotate => 'کاٹیں اور گھمائیں';
+
+  @override
+  String get cropHelp => 'کونوں کو کھینچیں تاکہ پتہ فریم کو بھر دے۔';
+
+  @override
+  String get rotateLeft => 'بائیں گھمائیں';
+
+  @override
+  String get rotateRight => 'دائیں گھمائیں';
+
+  @override
+  String get reset => 'پہلے جیسا کریں';
+
+  @override
+  String get done => 'ہو گیا';
+
+  @override
+  String get analysisTitle => 'آپ کے پتے کی جانچ';
+
+  @override
+  String get stepPhoto => 'تصویر دیکھی جا رہی ہے';
+
+  @override
+  String get stepDisease => 'بیماری پہچانی جا رہی ہے';
+
+  @override
+  String get stepSeverity => 'آن لائن جانچ اور شدت کا اندازہ';
+
+  @override
+  String get timeoutTitle => 'اس میں بہت وقت لگ رہا ہے';
+
+  @override
+  String get timeoutText =>
+      'شاید انٹرنیٹ سست ہے۔ دوبارہ کوشش کریں، یا فون کا نتیجہ دیکھیں۔';
+
+  @override
+  String get timeoutPhoneText =>
+      'فون کو بہت وقت لگا۔ دوسری ایپس بند کر کے دوبارہ کوشش کریں۔';
+
+  @override
+  String get showPhoneResult => 'میرے فون کا نتیجہ دکھائیں';
+
+  @override
+  String get detectorMissing =>
+      'ایپ کے اس ورژن میں بیماری پہچاننے والا ماڈل ابھی نہیں ہے۔ آپ کی تصویر محفوظ ہے۔';
+
+  @override
+  String get resultTitle => 'نتیجہ';
+
+  @override
+  String get confidence => 'یقین';
+
+  @override
+  String get uncertain => 'غیر یقینی';
+
+  @override
+  String get uncertainTitle => 'ہمیں یقین نہیں';
+
+  @override
+  String get uncertainText =>
+      'یہ تین سب سے قریبی نتائج ہیں۔ انہیں اپنے پتے سے ملا کر دیکھیں۔';
+
+  @override
+  String get uncertainAdvice =>
+      'زیادہ صاف تصویر لیں، یا فصل کا علاج کرنے سے پہلے زرعی ماہر سے پوچھیں۔';
+
+  @override
+  String get disagreementTitle => 'دونوں جانچوں کے جواب مختلف ہیں';
+
+  @override
+  String get disagreementText =>
+      'ابھی سپرے نہ کریں۔ زیادہ صاف تصویر لیں، یا زرعی ماہر سے پوچھیں۔';
+
+  @override
+  String get checkPhone => 'آپ کے فون کی جانچ';
+
+  @override
+  String get checkOnline => 'آن لائن جانچ';
+
+  @override
+  String get crossChecked => 'آن لائن جانچ نے بھی تصدیق کی';
+
+  @override
+  String get notCrossChecked => 'صرف آپ کے فون پر جانچ ہوئی';
+
+  @override
+  String get healthyNoSigns => 'بیماری کی کوئی علامت نہیں ملی۔';
+
+  @override
+  String get healthyTip =>
+      'ہر ہفتے کھیت دیکھیں، اور دھبے یا رنگ میں تبدیلی نظر آئے تو دوبارہ جانچ کریں۔';
+
+  @override
+  String get scanAnother => 'ایک اور پتہ دیکھیں';
+
+  @override
+  String get aboutDisease => 'اس بیماری کے بارے میں';
+
+  @override
+  String get symptoms => 'علامات';
+
+  @override
+  String get cause => 'وجہ';
+
+  @override
+  String get spread => 'کیسے پھیلتی ہے';
+
+  @override
+  String get sources => 'ماخذ';
+
+  @override
+  String get noDescription =>
+      'یہ معلومات ابھی فون پر نہیں ہیں۔ انٹرنیٹ سے جڑ کر ایپ دوبارہ کھولیں۔';
+
+  @override
+  String get showHeatMap => 'ہیٹ میپ دکھائیں';
+
+  @override
+  String get heatMapText => 'سرخ حصوں کا نتیجے پر سب سے زیادہ اثر تھا۔';
+
+  @override
+  String get heatMapError =>
+      'ہیٹ میپ نہیں بن سکا۔ انٹرنیٹ آنے پر دوبارہ کوشش کریں۔';
+
+  @override
+  String get severityTitle => 'پتے کا متاثرہ حصہ';
+
+  @override
+  String get severityOffline =>
+      'یہ آن لائن ناپا جاتا ہے۔ انٹرنیٹ آنے پر دوبارہ جانچ کریں۔';
+
+  @override
+  String get severityNoLeaf =>
+      'پتہ ناپا نہیں جا سکا۔ سادہ پس منظر پر ایک پورے پتے کی تصویر لیں۔';
+
+  @override
+  String get severityCurl =>
+      'یہ بیماری پتے کو موڑ دیتی ہے، اس لیے اسے فیصد میں نہیں ناپا جاتا۔';
+
+  @override
+  String get decisionSupport => 'یہ صرف مدد کے لیے ہے، حتمی تشخیص نہیں۔';
+
+  @override
+  String get changeCrop => 'دوسری فصل چنیں';
+
+  @override
+  String get profileTitle => 'پروفائل';
+
+  @override
+  String get district => 'ضلع';
+
+  @override
+  String get chooseDistrict => 'اپنا ضلع چنیں';
+
+  @override
+  String get districtHelp =>
+      'یہ صرف ہر علاقے میں بیماریاں گننے کے لیے ہے، آپ کے نام کے بغیر۔';
+
+  @override
+  String get mainCrops => 'آپ کی فصلیں';
+
+  @override
+  String get saveChanges => 'تبدیلیاں محفوظ کریں';
+
+  @override
+  String get profileSaved => 'پروفائل محفوظ ہو گئی';
+
+  @override
+  String get deleteAccount => 'اکاؤنٹ ختم کریں';
+
+  @override
+  String get deleteTitle => 'اپنا اکاؤنٹ ختم کریں؟';
+
+  @override
+  String get deleteText =>
+      'یہ واپس نہیں ہو سکتا۔ یہ سب ہمارے سرور اور اس فون سے ختم ہو جائے گا:';
+
+  @override
+  String get deleteProfile => 'آپ کا نام، فون نمبر یا ای میل، اور پروفائل';
+
+  @override
+  String get deleteScans => 'آپ کی جانچیں اور ان کی تصاویر';
+
+  @override
+  String get deleteFeedback => 'آپ کی رائے';
+
+  @override
+  String get deleteConfirm => 'مجھے معلوم ہے کہ یہ واپس نہیں ہو سکتا';
+
+  @override
+  String get keepAccount => 'میرا اکاؤنٹ رہنے دیں';
+
+  @override
+  String get accountDeleted => 'آپ کا اکاؤنٹ ختم ہو گیا';
+
+  @override
+  String healthyCrop(String crop) {
+    return 'صحت مند پتہ: $crop';
+  }
+
+  @override
+  String severityPercent(String value) {
+    return 'پتے کا $value% حصہ متاثر ہے';
+  }
+
+  @override
+  String mismatchTitle(String crop) {
+    return 'یہ $crop کا پتہ نہیں لگتا';
+  }
+
+  @override
+  String mismatchText(String selected, String seen) {
+    return 'آپ نے $selected چنی، لیکن یہ پتہ $seen کا لگتا ہے۔';
+  }
+
+  @override
+  String useCrop(String crop) {
+    return 'اسے $crop سمجھ کر دیکھیں';
   }
 }

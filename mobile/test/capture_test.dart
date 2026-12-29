@@ -1,29 +1,11 @@
 // TID10 (permission), TID11 (gallery) and the screens of TID12 to TID16.
-import 'dart:typed_data';
-
 import 'package:agrivision/features/capture/camera_permission.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image/image.dart' as img;
 import 'package:leaf_checks/leaf_checks.dart';
 
 import 'support/fakes.dart';
 
-Uint8List photo(int width, int height) => img.encodeJpg(
-  img.Image(width: width, height: height)..clear(img.ColorRgb8(60, 140, 60)),
-);
-
 void main() {
-  /// The photo is prepared in another isolate, which needs real time.
-  Future<void> waitFor(WidgetTester tester, Finder finder) async {
-    for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
-      await tester.runAsync(
-        () => Future<void>.delayed(const Duration(milliseconds: 50)),
-      );
-      await tester.pump(const Duration(milliseconds: 100));
-    }
-    expect(finder, findsOneWidget);
-  }
-
   Future<void> choosePhoto(WidgetTester tester, TestPhone phone) async {
     phone.galleryPhoto = photo(1024, 768);
     await phone.skipFirstLaunch(guest: true);

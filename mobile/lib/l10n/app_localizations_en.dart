@@ -102,14 +102,14 @@ class AppTextEn extends AppText {
 
   @override
   String get terms2Text =>
-      'Photos stay on your phone unless you choose to share them. Location and other hidden details are removed from every photo.';
+      'When you are online, the photo is sent to our server for a second check. The server keeps it only if you have an account and allow sharing below. Location and other hidden details are removed from every photo.';
 
   @override
   String get terms3Title => '3. Your account';
 
   @override
   String get terms3Text =>
-      'An account is optional. If you create one, we store your name, your phone number or email, and your language.';
+      'An account is optional. If you create one, we store your name, your phone number or email, your language, your results, and your district and crops if you add them. You can delete everything in your profile.';
 
   @override
   String get terms4Title => '4. Treatment advice';
@@ -335,7 +335,7 @@ class AppTextEn extends AppText {
 
   @override
   String get cameraWhyText =>
-      'AgriVision AI needs your camera to photograph leaves. Photos stay on your phone unless you choose to share them.';
+      'AgriVision AI needs your camera to photograph leaves. The photo is used only to check the leaf.';
 
   @override
   String get cameraAllow => 'Allow camera';
@@ -374,9 +374,6 @@ class AppTextEn extends AppText {
 
   @override
   String get chooseAnother => 'Choose another photo';
-
-  @override
-  String get checkingPhoto => 'Checking the photo…';
 
   @override
   String get photoTooSmall => 'This photo is too small. Choose another one.';
@@ -444,10 +441,6 @@ class AppTextEn extends AppText {
   String get acceptedTitle => 'The photo is good';
 
   @override
-  String get acceptedNext =>
-      'The photo is saved. Disease detection comes in the next version of the app.';
-
-  @override
   String get modelMissingTitle => 'The leaf check is not ready';
 
   @override
@@ -500,5 +493,268 @@ class AppTextEn extends AppText {
   @override
   String acceptedCrop(String crop, int percent) {
     return '$crop, $percent% sure';
+  }
+
+  @override
+  String get errLastAdministrator =>
+      'First make someone else an administrator.';
+
+  @override
+  String get whichCrop => 'Which crop is this?';
+
+  @override
+  String get whichCropText =>
+      'This is optional. With a crop, the app looks only for the diseases of that crop.';
+
+  @override
+  String get detectCrop => 'Let the app detect the crop';
+
+  @override
+  String get cropLabel => 'Crop';
+
+  @override
+  String get photoGuide => 'Photo guide';
+
+  @override
+  String get guideGood => 'Take photos like these';
+
+  @override
+  String get guideBad => 'These cannot be analysed';
+
+  @override
+  String get guideBlurry => 'Blurry';
+
+  @override
+  String get guideDark => 'Too dark';
+
+  @override
+  String get guideBright => 'Too bright';
+
+  @override
+  String get guideMany => 'Many leaves';
+
+  @override
+  String get gotIt => 'Got it';
+
+  @override
+  String get cropAndRotate => 'Crop and rotate';
+
+  @override
+  String get cropHelp => 'Drag the corners until the leaf fills the frame.';
+
+  @override
+  String get rotateLeft => 'Rotate left';
+
+  @override
+  String get rotateRight => 'Rotate right';
+
+  @override
+  String get reset => 'Reset';
+
+  @override
+  String get done => 'Done';
+
+  @override
+  String get analysisTitle => 'Checking your leaf';
+
+  @override
+  String get stepPhoto => 'Checking the photo';
+
+  @override
+  String get stepDisease => 'Detecting the disease';
+
+  @override
+  String get stepSeverity => 'Checking online and estimating the severity';
+
+  @override
+  String get timeoutTitle => 'This is taking too long';
+
+  @override
+  String get timeoutText =>
+      'The internet may be slow. Try again, or use the result of your phone.';
+
+  @override
+  String get timeoutPhoneText =>
+      'The phone needed too long. Close other apps and try again.';
+
+  @override
+  String get showPhoneResult => 'Show the result of my phone';
+
+  @override
+  String get detectorMissing =>
+      'This version of the app does not have the disease model yet. Your photo is saved.';
+
+  @override
+  String get resultTitle => 'Result';
+
+  @override
+  String get confidence => 'Confidence';
+
+  @override
+  String get uncertain => 'Uncertain';
+
+  @override
+  String get uncertainTitle => 'We are not sure';
+
+  @override
+  String get uncertainText =>
+      'These are the three closest matches. Compare them with your leaf.';
+
+  @override
+  String get uncertainAdvice =>
+      'Take a clearer photo, or ask an agriculture expert before you treat the crop.';
+
+  @override
+  String get disagreementTitle => 'The two checks gave different answers';
+
+  @override
+  String get disagreementText =>
+      'Do not spray yet. Take a clearer photo, or ask an agriculture expert.';
+
+  @override
+  String get checkPhone => 'Check on your phone';
+
+  @override
+  String get checkOnline => 'Check online';
+
+  @override
+  String get crossChecked => 'Also confirmed by the online check';
+
+  @override
+  String get notCrossChecked => 'Checked on your phone only';
+
+  @override
+  String get healthyNoSigns => 'No signs of a disease were found.';
+
+  @override
+  String get healthyTip =>
+      'Check your field every week, and scan again when you see spots or a new colour.';
+
+  @override
+  String get scanAnother => 'Scan another leaf';
+
+  @override
+  String get aboutDisease => 'About this disease';
+
+  @override
+  String get symptoms => 'Symptoms';
+
+  @override
+  String get cause => 'Cause';
+
+  @override
+  String get spread => 'How it spreads';
+
+  @override
+  String get sources => 'Source';
+
+  @override
+  String get noDescription =>
+      'The description is not on this phone yet. Connect to the internet and open the app again.';
+
+  @override
+  String get showHeatMap => 'Show heat-map';
+
+  @override
+  String get heatMapText => 'Red areas had the most influence on the result.';
+
+  @override
+  String get heatMapError =>
+      'The heat-map could not be made. Try again when you are online.';
+
+  @override
+  String get severityTitle => 'Affected part of the leaf';
+
+  @override
+  String get severityOffline =>
+      'This is measured online. Scan again when you have internet.';
+
+  @override
+  String get severityNoLeaf =>
+      'The leaf could not be measured. Take a photo of one whole leaf on a plain background.';
+
+  @override
+  String get severityCurl =>
+      'This disease curls the leaf, so it is not measured in percent.';
+
+  @override
+  String get decisionSupport => 'Decision support only. Not a final diagnosis.';
+
+  @override
+  String get changeCrop => 'Choose another crop';
+
+  @override
+  String get profileTitle => 'Profile';
+
+  @override
+  String get district => 'District';
+
+  @override
+  String get chooseDistrict => 'Choose your district';
+
+  @override
+  String get districtHelp =>
+      'Used only to count diseases in each area, without your name.';
+
+  @override
+  String get mainCrops => 'Crops you grow';
+
+  @override
+  String get saveChanges => 'Save changes';
+
+  @override
+  String get profileSaved => 'Profile saved';
+
+  @override
+  String get deleteAccount => 'Delete account';
+
+  @override
+  String get deleteTitle => 'Delete your account?';
+
+  @override
+  String get deleteText =>
+      'This cannot be undone. These will be deleted from our server and from this phone:';
+
+  @override
+  String get deleteProfile => 'Your name, phone number or email, and profile';
+
+  @override
+  String get deleteScans => 'Your scans and their photos';
+
+  @override
+  String get deleteFeedback => 'Your feedback';
+
+  @override
+  String get deleteConfirm => 'I understand that this cannot be undone';
+
+  @override
+  String get keepAccount => 'Keep my account';
+
+  @override
+  String get accountDeleted => 'Your account was deleted';
+
+  @override
+  String healthyCrop(String crop) {
+    return 'Healthy leaf: $crop';
+  }
+
+  @override
+  String severityPercent(String value) {
+    return '$value% of the leaf is affected';
+  }
+
+  @override
+  String mismatchTitle(String crop) {
+    return 'This does not look like $crop';
+  }
+
+  @override
+  String mismatchText(String selected, String seen) {
+    return 'You chose $selected, but the leaf looks like $seen.';
+  }
+
+  @override
+  String useCrop(String crop) {
+    return 'Check it as $crop';
   }
 }

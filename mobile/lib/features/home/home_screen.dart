@@ -6,6 +6,7 @@ import '../../core/app_state.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/crop_tiles.dart';
+import '../analysis/crop_screen.dart';
 import '../capture/photo_actions.dart';
 import 'guest_banner.dart';
 
@@ -56,6 +57,10 @@ class HomeScreen extends ConsumerWidget {
                 Text(
                   t.scanLeafText,
                   style: const TextStyle(color: Colors.white),
+                ),
+                const Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: CropChip(),
                 ),
                 FilledButton.icon(
                   style: FilledButton.styleFrom(

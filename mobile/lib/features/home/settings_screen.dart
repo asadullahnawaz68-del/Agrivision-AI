@@ -36,6 +36,12 @@ class SettingsScreen extends ConsumerWidget {
           subtitle: session is SignedIn && session.profile.contact != null
               ? Text('\u2066${session.profile.contact}\u2069')
               : null,
+          trailing: session is SignedIn
+              ? const Icon(Icons.chevron_right)
+              : null,
+          onTap: session is SignedIn
+              ? () => context.push('/home/profile')
+              : null,
         ),
         ListTile(
           leading: const Icon(Icons.translate),
@@ -46,6 +52,11 @@ class SettingsScreen extends ConsumerWidget {
           leading: const Icon(Icons.help),
           title: Text(t.settingsOnboarding),
           onTap: () => context.push('/home/how-it-works'),
+        ),
+        ListTile(
+          leading: const Icon(Icons.photo_library),
+          title: Text(t.photoGuide),
+          onTap: () => context.push('/home/photo-guide'),
         ),
         ListTile(
           leading: const Icon(Icons.policy),

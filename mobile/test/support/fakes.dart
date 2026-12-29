@@ -1,16 +1,21 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:agrivision/app.dart';
+import 'package:agrivision/core/app_state.dart';
+import 'package:agrivision/core/config.dart';
 import 'package:agrivision/core/providers.dart';
 import 'package:agrivision/data/api_client.dart';
 import 'package:agrivision/data/auth_gateway.dart';
 import 'package:agrivision/data/database.dart';
 import 'package:agrivision/data/token_store.dart';
+import 'package:agrivision/features/analysis/analysis_controller.dart';
+import 'package:agrivision/features/analysis/analysis_providers.dart';
 import 'package:agrivision/features/capture/camera_permission.dart';
 import 'package:agrivision/features/capture/photo_actions.dart';
-import 'package:agrivision/features/capture/preview_screen.dart';
+import 'package:agrivision/widgets/common.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
 import 'package:flutter/services.dart' show rootBundle;
@@ -19,6 +24,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:image/image.dart' as img;
 import 'package:leaf_checks/leaf_checks.dart';
 
 /// Firebase, in memory. The SMS code is always 123456, like a Firebase test number.
@@ -79,6 +85,13 @@ class FakeAuth implements AuthGateway {
 /// The API, in memory. The token is the phone or email itself.
 class FakeServer {
   final users = <String, String>{};
+
+  /// District, crops and language of the test user.
+  final extras = <String, dynamic>{};
+
+  /// The answer to POST /analyses. Null means that this server has no answer.
+  Map<String, dynamic>? analysis;
+  Completer<void>? analysisDelay;
   final consents = <String>[];
   final requests = <String>[];
   bool offline = false;
@@ -88,7 +101,10 @@ class FakeServer {
     final path = request.url.path;
     requests.add('${request.method} $path');
     final contact = request.headers['Authorization']?.substring(7);
-    final body = request.body.isEmpty
+    final isJson =
+        request.headers['Content-Type']?.startsWith('application/json') ??
+        false;
+    final body = !isJson
         ? const <String, dynamic>{}
         : jsonDecode(request.body) as Map<String, dynamic>;
 
@@ -101,6 +117,7 @@ class FakeServer {
       'user_id': 'id-$contact',
       'name': users[contact],
       'email': contact,
+      ...extras,
     };
 
     switch ('${request.method} $path') {
@@ -110,6 +127,10 @@ class FakeServer {
         });
       case 'GET /content/version':
         return json(200, {'version': 0});
+      case 'POST /analyses':
+        await analysisDelay?.future;
+        final answer = analysis;
+        return answer == null ? fail(503, 'unexpected') : json(200, answer);
     }
     if (contact == null) return fail(401, 'missing_token');
     switch ('${request.method} $path') {
@@ -121,6 +142,13 @@ class FakeServer {
         return users.containsKey(contact)
             ? json(200, profile())
             : fail(404, 'profile_not_found');
+      case 'PATCH /users/me':
+        extras.addAll(body);
+        users[contact] = body['name'] as String? ?? users[contact]!;
+        return json(200, profile());
+      case 'DELETE /users/me':
+        users.remove(contact);
+        return http.Response('', 204);
       case 'POST /consents':
         consents.add(contact);
         return http.Response('', 204);
@@ -183,6 +211,9 @@ class TestPhone {
   Uint8List? galleryPhoto;
   LeafPhotoDecision decision = const LeafModelMissing();
 
+  /// By default the app has no detection model.
+  DiseaseDetector detect = (_, _) async => null;
+
   /// Saves the first-launch steps as already done.
   Future<void> skipFirstLaunch({
     String language = 'en',
@@ -192,7 +223,7 @@ class TestPhone {
     await db.writeSetting('onboarding_seen', 'true');
     await db.saveConsent(
       Consent(
-        termsVersion: '1.0',
+        termsVersion: AppConfig.termsVersion,
         acceptedAt: DateTime(2026, 11, 20),
         sharePhotos: false,
         synced: false,
@@ -216,11 +247,15 @@ class TestPhone {
               baseUrl: 'https://api.test',
               token: auth.idToken,
               client: MockClient(server.handle),
+              analysisTimeout: const Duration(seconds: 2),
             ),
           ),
           cameraPermissionProvider.overrideWithValue(camera),
           galleryProvider.overrideWithValue(() async => galleryPhoto),
           photoCheckerProvider.overrideWithValue((_) async => decision),
+          diseaseDetectorProvider.overrideWithValue(
+            (photo, crop) => detect(photo, crop),
+          ),
           scanFolderProvider.overrideWith((_) async => folder),
         ],
         child: const AgriVisionApp(),
@@ -229,8 +264,47 @@ class TestPhone {
     await tester.pumpAndSettle();
   }
 
+  Future<void> changeLanguage(WidgetTester tester, String language) async {
+    final app = tester.element(find.byType(AgriVisionApp));
+    await ProviderScope.containerOf(app)
+        .read(appStateProvider.notifier)
+        .setLanguage(language);
+    await tester.pumpAndSettle();
+  }
+
   Future<void> dispose() async {
     await db.close();
     folder.deleteSync(recursive: true);
   }
+}
+
+/// A plain green photo.
+Uint8List photo(int width, int height) => img.encodeJpg(
+  img.Image(width: width, height: height)..clear(img.ColorRgb8(60, 140, 60)),
+);
+
+/// The photo is prepared in another isolate, which needs real time.
+Future<void> waitFor(WidgetTester tester, Finder finder) async {
+  for (var i = 0; i < 100 && finder.evaluate().isEmpty; i++) {
+    await tester.runAsync(
+      () => Future<void>.delayed(const Duration(milliseconds: 50)),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+  }
+  expect(finder, findsOneWidget);
+}
+
+/// Scrolls the page on top until [finder] is visible.
+Future<void> scrollTo(WidgetTester tester, Finder finder) async {
+  await tester.scrollUntilVisible(
+    finder,
+    200,
+    scrollable: find
+        .descendant(
+          of: find.byType(AppPage).last,
+          matching: find.byType(Scrollable),
+        )
+        .first,
+  );
+  await tester.pumpAndSettle();
 }

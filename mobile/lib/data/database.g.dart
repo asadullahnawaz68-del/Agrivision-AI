@@ -611,6 +611,83 @@ class $ScansTable extends Scans with TableInfo<$ScansTable, Scan> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: true,
   );
+  static const VerificationMeta _diseaseIdMeta = const VerificationMeta(
+    'diseaseId',
+  );
+  @override
+  late final GeneratedColumn<String> diseaseId = GeneratedColumn<String>(
+    'disease_id',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _outcomeMeta = const VerificationMeta(
+    'outcome',
+  );
+  @override
+  late final GeneratedColumn<String> outcome = GeneratedColumn<String>(
+    'outcome',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _topThreeMeta = const VerificationMeta(
+    'topThree',
+  );
+  @override
+  late final GeneratedColumn<String> topThree = GeneratedColumn<String>(
+    'top_three',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _serverResultMeta = const VerificationMeta(
+    'serverResult',
+  );
+  @override
+  late final GeneratedColumn<String> serverResult = GeneratedColumn<String>(
+    'server_result',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _severityPercentMeta = const VerificationMeta(
+    'severityPercent',
+  );
+  @override
+  late final GeneratedColumn<double> severityPercent = GeneratedColumn<double>(
+    'severity_percent',
+    aliasedName,
+    true,
+    type: DriftSqlType.double,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _selectedCropMeta = const VerificationMeta(
+    'selectedCrop',
+  );
+  @override
+  late final GeneratedColumn<String> selectedCrop = GeneratedColumn<String>(
+    'selected_crop',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
+  static const VerificationMeta _modelVersionMeta = const VerificationMeta(
+    'modelVersion',
+  );
+  @override
+  late final GeneratedColumn<String> modelVersion = GeneratedColumn<String>(
+    'model_version',
+    aliasedName,
+    true,
+    type: DriftSqlType.string,
+    requiredDuringInsert: false,
+  );
   @override
   List<GeneratedColumn> get $columns => [
     id,
@@ -619,6 +696,13 @@ class $ScansTable extends Scans with TableInfo<$ScansTable, Scan> {
     cropId,
     confidence,
     createdAt,
+    diseaseId,
+    outcome,
+    topThree,
+    serverResult,
+    severityPercent,
+    selectedCrop,
+    modelVersion,
   ];
   @override
   String get aliasedName => _alias ?? actualTableName;
@@ -677,6 +761,60 @@ class $ScansTable extends Scans with TableInfo<$ScansTable, Scan> {
     } else if (isInserting) {
       context.missing(_createdAtMeta);
     }
+    if (data.containsKey('disease_id')) {
+      context.handle(
+        _diseaseIdMeta,
+        diseaseId.isAcceptableOrUnknown(data['disease_id']!, _diseaseIdMeta),
+      );
+    }
+    if (data.containsKey('outcome')) {
+      context.handle(
+        _outcomeMeta,
+        outcome.isAcceptableOrUnknown(data['outcome']!, _outcomeMeta),
+      );
+    }
+    if (data.containsKey('top_three')) {
+      context.handle(
+        _topThreeMeta,
+        topThree.isAcceptableOrUnknown(data['top_three']!, _topThreeMeta),
+      );
+    }
+    if (data.containsKey('server_result')) {
+      context.handle(
+        _serverResultMeta,
+        serverResult.isAcceptableOrUnknown(
+          data['server_result']!,
+          _serverResultMeta,
+        ),
+      );
+    }
+    if (data.containsKey('severity_percent')) {
+      context.handle(
+        _severityPercentMeta,
+        severityPercent.isAcceptableOrUnknown(
+          data['severity_percent']!,
+          _severityPercentMeta,
+        ),
+      );
+    }
+    if (data.containsKey('selected_crop')) {
+      context.handle(
+        _selectedCropMeta,
+        selectedCrop.isAcceptableOrUnknown(
+          data['selected_crop']!,
+          _selectedCropMeta,
+        ),
+      );
+    }
+    if (data.containsKey('model_version')) {
+      context.handle(
+        _modelVersionMeta,
+        modelVersion.isAcceptableOrUnknown(
+          data['model_version']!,
+          _modelVersionMeta,
+        ),
+      );
+    }
     return context;
   }
 
@@ -710,6 +848,34 @@ class $ScansTable extends Scans with TableInfo<$ScansTable, Scan> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}created_at'],
       )!,
+      diseaseId: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}disease_id'],
+      ),
+      outcome: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}outcome'],
+      ),
+      topThree: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}top_three'],
+      ),
+      serverResult: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}server_result'],
+      ),
+      severityPercent: attachedDatabase.typeMapping.read(
+        DriftSqlType.double,
+        data['${effectivePrefix}severity_percent'],
+      ),
+      selectedCrop: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}selected_crop'],
+      ),
+      modelVersion: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}model_version'],
+      ),
     );
   }
 
@@ -726,6 +892,19 @@ class Scan extends DataClass implements Insertable<Scan> {
   final String cropId;
   final double confidence;
   final DateTime createdAt;
+
+  /// Null together with an [outcome] means a healthy leaf.
+  final String? diseaseId;
+
+  /// The name of a `ResultOutcome`.
+  final String? outcome;
+
+  /// JSON: the three best classes of the phone, and the answer of the server.
+  final String? topThree;
+  final String? serverResult;
+  final double? severityPercent;
+  final String? selectedCrop;
+  final String? modelVersion;
   const Scan({
     required this.id,
     required this.ownerId,
@@ -733,6 +912,13 @@ class Scan extends DataClass implements Insertable<Scan> {
     required this.cropId,
     required this.confidence,
     required this.createdAt,
+    this.diseaseId,
+    this.outcome,
+    this.topThree,
+    this.serverResult,
+    this.severityPercent,
+    this.selectedCrop,
+    this.modelVersion,
   });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
@@ -743,6 +929,27 @@ class Scan extends DataClass implements Insertable<Scan> {
     map['crop_id'] = Variable<String>(cropId);
     map['confidence'] = Variable<double>(confidence);
     map['created_at'] = Variable<DateTime>(createdAt);
+    if (!nullToAbsent || diseaseId != null) {
+      map['disease_id'] = Variable<String>(diseaseId);
+    }
+    if (!nullToAbsent || outcome != null) {
+      map['outcome'] = Variable<String>(outcome);
+    }
+    if (!nullToAbsent || topThree != null) {
+      map['top_three'] = Variable<String>(topThree);
+    }
+    if (!nullToAbsent || serverResult != null) {
+      map['server_result'] = Variable<String>(serverResult);
+    }
+    if (!nullToAbsent || severityPercent != null) {
+      map['severity_percent'] = Variable<double>(severityPercent);
+    }
+    if (!nullToAbsent || selectedCrop != null) {
+      map['selected_crop'] = Variable<String>(selectedCrop);
+    }
+    if (!nullToAbsent || modelVersion != null) {
+      map['model_version'] = Variable<String>(modelVersion);
+    }
     return map;
   }
 
@@ -754,6 +961,27 @@ class Scan extends DataClass implements Insertable<Scan> {
       cropId: Value(cropId),
       confidence: Value(confidence),
       createdAt: Value(createdAt),
+      diseaseId: diseaseId == null && nullToAbsent
+          ? const Value.absent()
+          : Value(diseaseId),
+      outcome: outcome == null && nullToAbsent
+          ? const Value.absent()
+          : Value(outcome),
+      topThree: topThree == null && nullToAbsent
+          ? const Value.absent()
+          : Value(topThree),
+      serverResult: serverResult == null && nullToAbsent
+          ? const Value.absent()
+          : Value(serverResult),
+      severityPercent: severityPercent == null && nullToAbsent
+          ? const Value.absent()
+          : Value(severityPercent),
+      selectedCrop: selectedCrop == null && nullToAbsent
+          ? const Value.absent()
+          : Value(selectedCrop),
+      modelVersion: modelVersion == null && nullToAbsent
+          ? const Value.absent()
+          : Value(modelVersion),
     );
   }
 
@@ -769,6 +997,13 @@ class Scan extends DataClass implements Insertable<Scan> {
       cropId: serializer.fromJson<String>(json['cropId']),
       confidence: serializer.fromJson<double>(json['confidence']),
       createdAt: serializer.fromJson<DateTime>(json['createdAt']),
+      diseaseId: serializer.fromJson<String?>(json['diseaseId']),
+      outcome: serializer.fromJson<String?>(json['outcome']),
+      topThree: serializer.fromJson<String?>(json['topThree']),
+      serverResult: serializer.fromJson<String?>(json['serverResult']),
+      severityPercent: serializer.fromJson<double?>(json['severityPercent']),
+      selectedCrop: serializer.fromJson<String?>(json['selectedCrop']),
+      modelVersion: serializer.fromJson<String?>(json['modelVersion']),
     );
   }
   @override
@@ -781,6 +1016,13 @@ class Scan extends DataClass implements Insertable<Scan> {
       'cropId': serializer.toJson<String>(cropId),
       'confidence': serializer.toJson<double>(confidence),
       'createdAt': serializer.toJson<DateTime>(createdAt),
+      'diseaseId': serializer.toJson<String?>(diseaseId),
+      'outcome': serializer.toJson<String?>(outcome),
+      'topThree': serializer.toJson<String?>(topThree),
+      'serverResult': serializer.toJson<String?>(serverResult),
+      'severityPercent': serializer.toJson<double?>(severityPercent),
+      'selectedCrop': serializer.toJson<String?>(selectedCrop),
+      'modelVersion': serializer.toJson<String?>(modelVersion),
     };
   }
 
@@ -791,6 +1033,13 @@ class Scan extends DataClass implements Insertable<Scan> {
     String? cropId,
     double? confidence,
     DateTime? createdAt,
+    Value<String?> diseaseId = const Value.absent(),
+    Value<String?> outcome = const Value.absent(),
+    Value<String?> topThree = const Value.absent(),
+    Value<String?> serverResult = const Value.absent(),
+    Value<double?> severityPercent = const Value.absent(),
+    Value<String?> selectedCrop = const Value.absent(),
+    Value<String?> modelVersion = const Value.absent(),
   }) => Scan(
     id: id ?? this.id,
     ownerId: ownerId ?? this.ownerId,
@@ -798,6 +1047,15 @@ class Scan extends DataClass implements Insertable<Scan> {
     cropId: cropId ?? this.cropId,
     confidence: confidence ?? this.confidence,
     createdAt: createdAt ?? this.createdAt,
+    diseaseId: diseaseId.present ? diseaseId.value : this.diseaseId,
+    outcome: outcome.present ? outcome.value : this.outcome,
+    topThree: topThree.present ? topThree.value : this.topThree,
+    serverResult: serverResult.present ? serverResult.value : this.serverResult,
+    severityPercent: severityPercent.present
+        ? severityPercent.value
+        : this.severityPercent,
+    selectedCrop: selectedCrop.present ? selectedCrop.value : this.selectedCrop,
+    modelVersion: modelVersion.present ? modelVersion.value : this.modelVersion,
   );
   Scan copyWithCompanion(ScansCompanion data) {
     return Scan(
@@ -809,6 +1067,21 @@ class Scan extends DataClass implements Insertable<Scan> {
           ? data.confidence.value
           : this.confidence,
       createdAt: data.createdAt.present ? data.createdAt.value : this.createdAt,
+      diseaseId: data.diseaseId.present ? data.diseaseId.value : this.diseaseId,
+      outcome: data.outcome.present ? data.outcome.value : this.outcome,
+      topThree: data.topThree.present ? data.topThree.value : this.topThree,
+      serverResult: data.serverResult.present
+          ? data.serverResult.value
+          : this.serverResult,
+      severityPercent: data.severityPercent.present
+          ? data.severityPercent.value
+          : this.severityPercent,
+      selectedCrop: data.selectedCrop.present
+          ? data.selectedCrop.value
+          : this.selectedCrop,
+      modelVersion: data.modelVersion.present
+          ? data.modelVersion.value
+          : this.modelVersion,
     );
   }
 
@@ -820,14 +1093,34 @@ class Scan extends DataClass implements Insertable<Scan> {
           ..write('photoPath: $photoPath, ')
           ..write('cropId: $cropId, ')
           ..write('confidence: $confidence, ')
-          ..write('createdAt: $createdAt')
+          ..write('createdAt: $createdAt, ')
+          ..write('diseaseId: $diseaseId, ')
+          ..write('outcome: $outcome, ')
+          ..write('topThree: $topThree, ')
+          ..write('serverResult: $serverResult, ')
+          ..write('severityPercent: $severityPercent, ')
+          ..write('selectedCrop: $selectedCrop, ')
+          ..write('modelVersion: $modelVersion')
           ..write(')'))
         .toString();
   }
 
   @override
-  int get hashCode =>
-      Object.hash(id, ownerId, photoPath, cropId, confidence, createdAt);
+  int get hashCode => Object.hash(
+    id,
+    ownerId,
+    photoPath,
+    cropId,
+    confidence,
+    createdAt,
+    diseaseId,
+    outcome,
+    topThree,
+    serverResult,
+    severityPercent,
+    selectedCrop,
+    modelVersion,
+  );
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -837,7 +1130,14 @@ class Scan extends DataClass implements Insertable<Scan> {
           other.photoPath == this.photoPath &&
           other.cropId == this.cropId &&
           other.confidence == this.confidence &&
-          other.createdAt == this.createdAt);
+          other.createdAt == this.createdAt &&
+          other.diseaseId == this.diseaseId &&
+          other.outcome == this.outcome &&
+          other.topThree == this.topThree &&
+          other.serverResult == this.serverResult &&
+          other.severityPercent == this.severityPercent &&
+          other.selectedCrop == this.selectedCrop &&
+          other.modelVersion == this.modelVersion);
 }
 
 class ScansCompanion extends UpdateCompanion<Scan> {
@@ -847,6 +1147,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
   final Value<String> cropId;
   final Value<double> confidence;
   final Value<DateTime> createdAt;
+  final Value<String?> diseaseId;
+  final Value<String?> outcome;
+  final Value<String?> topThree;
+  final Value<String?> serverResult;
+  final Value<double?> severityPercent;
+  final Value<String?> selectedCrop;
+  final Value<String?> modelVersion;
   final Value<int> rowid;
   const ScansCompanion({
     this.id = const Value.absent(),
@@ -855,6 +1162,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
     this.cropId = const Value.absent(),
     this.confidence = const Value.absent(),
     this.createdAt = const Value.absent(),
+    this.diseaseId = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.topThree = const Value.absent(),
+    this.serverResult = const Value.absent(),
+    this.severityPercent = const Value.absent(),
+    this.selectedCrop = const Value.absent(),
+    this.modelVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   });
   ScansCompanion.insert({
@@ -864,6 +1178,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
     required String cropId,
     required double confidence,
     required DateTime createdAt,
+    this.diseaseId = const Value.absent(),
+    this.outcome = const Value.absent(),
+    this.topThree = const Value.absent(),
+    this.serverResult = const Value.absent(),
+    this.severityPercent = const Value.absent(),
+    this.selectedCrop = const Value.absent(),
+    this.modelVersion = const Value.absent(),
     this.rowid = const Value.absent(),
   }) : id = Value(id),
        ownerId = Value(ownerId),
@@ -878,6 +1199,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
     Expression<String>? cropId,
     Expression<double>? confidence,
     Expression<DateTime>? createdAt,
+    Expression<String>? diseaseId,
+    Expression<String>? outcome,
+    Expression<String>? topThree,
+    Expression<String>? serverResult,
+    Expression<double>? severityPercent,
+    Expression<String>? selectedCrop,
+    Expression<String>? modelVersion,
     Expression<int>? rowid,
   }) {
     return RawValuesInsertable({
@@ -887,6 +1215,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
       if (cropId != null) 'crop_id': cropId,
       if (confidence != null) 'confidence': confidence,
       if (createdAt != null) 'created_at': createdAt,
+      if (diseaseId != null) 'disease_id': diseaseId,
+      if (outcome != null) 'outcome': outcome,
+      if (topThree != null) 'top_three': topThree,
+      if (serverResult != null) 'server_result': serverResult,
+      if (severityPercent != null) 'severity_percent': severityPercent,
+      if (selectedCrop != null) 'selected_crop': selectedCrop,
+      if (modelVersion != null) 'model_version': modelVersion,
       if (rowid != null) 'rowid': rowid,
     });
   }
@@ -898,6 +1233,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
     Value<String>? cropId,
     Value<double>? confidence,
     Value<DateTime>? createdAt,
+    Value<String?>? diseaseId,
+    Value<String?>? outcome,
+    Value<String?>? topThree,
+    Value<String?>? serverResult,
+    Value<double?>? severityPercent,
+    Value<String?>? selectedCrop,
+    Value<String?>? modelVersion,
     Value<int>? rowid,
   }) {
     return ScansCompanion(
@@ -907,6 +1249,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
       cropId: cropId ?? this.cropId,
       confidence: confidence ?? this.confidence,
       createdAt: createdAt ?? this.createdAt,
+      diseaseId: diseaseId ?? this.diseaseId,
+      outcome: outcome ?? this.outcome,
+      topThree: topThree ?? this.topThree,
+      serverResult: serverResult ?? this.serverResult,
+      severityPercent: severityPercent ?? this.severityPercent,
+      selectedCrop: selectedCrop ?? this.selectedCrop,
+      modelVersion: modelVersion ?? this.modelVersion,
       rowid: rowid ?? this.rowid,
     );
   }
@@ -932,6 +1281,27 @@ class ScansCompanion extends UpdateCompanion<Scan> {
     if (createdAt.present) {
       map['created_at'] = Variable<DateTime>(createdAt.value);
     }
+    if (diseaseId.present) {
+      map['disease_id'] = Variable<String>(diseaseId.value);
+    }
+    if (outcome.present) {
+      map['outcome'] = Variable<String>(outcome.value);
+    }
+    if (topThree.present) {
+      map['top_three'] = Variable<String>(topThree.value);
+    }
+    if (serverResult.present) {
+      map['server_result'] = Variable<String>(serverResult.value);
+    }
+    if (severityPercent.present) {
+      map['severity_percent'] = Variable<double>(severityPercent.value);
+    }
+    if (selectedCrop.present) {
+      map['selected_crop'] = Variable<String>(selectedCrop.value);
+    }
+    if (modelVersion.present) {
+      map['model_version'] = Variable<String>(modelVersion.value);
+    }
     if (rowid.present) {
       map['rowid'] = Variable<int>(rowid.value);
     }
@@ -947,6 +1317,13 @@ class ScansCompanion extends UpdateCompanion<Scan> {
           ..write('cropId: $cropId, ')
           ..write('confidence: $confidence, ')
           ..write('createdAt: $createdAt, ')
+          ..write('diseaseId: $diseaseId, ')
+          ..write('outcome: $outcome, ')
+          ..write('topThree: $topThree, ')
+          ..write('serverResult: $serverResult, ')
+          ..write('severityPercent: $severityPercent, ')
+          ..write('selectedCrop: $selectedCrop, ')
+          ..write('modelVersion: $modelVersion, ')
           ..write('rowid: $rowid')
           ..write(')'))
         .toString();
@@ -1299,6 +1676,13 @@ typedef $$ScansTableCreateCompanionBuilder = ScansCompanion Function({
   required String cropId,
   required double confidence,
   required DateTime createdAt,
+  Value<String?> diseaseId,
+  Value<String?> outcome,
+  Value<String?> topThree,
+  Value<String?> serverResult,
+  Value<double?> severityPercent,
+  Value<String?> selectedCrop,
+  Value<String?> modelVersion,
   Value<int> rowid,
 });
 typedef $$ScansTableUpdateCompanionBuilder = ScansCompanion Function({
@@ -1308,6 +1692,13 @@ typedef $$ScansTableUpdateCompanionBuilder = ScansCompanion Function({
   Value<String> cropId,
   Value<double> confidence,
   Value<DateTime> createdAt,
+  Value<String?> diseaseId,
+  Value<String?> outcome,
+  Value<String?> topThree,
+  Value<String?> serverResult,
+  Value<double?> severityPercent,
+  Value<String?> selectedCrop,
+  Value<String?> modelVersion,
   Value<int> rowid,
 });
 
@@ -1346,6 +1737,41 @@ class $$ScansTableFilterComposer extends Composer<_$AppDatabase, $ScansTable> {
 
   ColumnFilters<DateTime> get createdAt => $composableBuilder(
     column: $table.createdAt,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get diseaseId => $composableBuilder(
+    column: $table.diseaseId,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get topThree => $composableBuilder(
+    column: $table.topThree,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get serverResult => $composableBuilder(
+    column: $table.serverResult,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<double> get severityPercent => $composableBuilder(
+    column: $table.severityPercent,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get selectedCrop => $composableBuilder(
+    column: $table.selectedCrop,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
     builder: (column) => ColumnFilters(column),
   );
 }
@@ -1388,6 +1814,41 @@ class $$ScansTableOrderingComposer
     column: $table.createdAt,
     builder: (column) => ColumnOrderings(column),
   );
+
+  ColumnOrderings<String> get diseaseId => $composableBuilder(
+    column: $table.diseaseId,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get outcome => $composableBuilder(
+    column: $table.outcome,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get topThree => $composableBuilder(
+    column: $table.topThree,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get serverResult => $composableBuilder(
+    column: $table.serverResult,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<double> get severityPercent => $composableBuilder(
+    column: $table.severityPercent,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get selectedCrop => $composableBuilder(
+    column: $table.selectedCrop,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$ScansTableAnnotationComposer
@@ -1418,6 +1879,35 @@ class $$ScansTableAnnotationComposer
 
   GeneratedColumn<DateTime> get createdAt =>
       $composableBuilder(column: $table.createdAt, builder: (column) => column);
+
+  GeneratedColumn<String> get diseaseId =>
+      $composableBuilder(column: $table.diseaseId, builder: (column) => column);
+
+  GeneratedColumn<String> get outcome =>
+      $composableBuilder(column: $table.outcome, builder: (column) => column);
+
+  GeneratedColumn<String> get topThree =>
+      $composableBuilder(column: $table.topThree, builder: (column) => column);
+
+  GeneratedColumn<String> get serverResult => $composableBuilder(
+    column: $table.serverResult,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<double> get severityPercent => $composableBuilder(
+    column: $table.severityPercent,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get selectedCrop => $composableBuilder(
+    column: $table.selectedCrop,
+    builder: (column) => column,
+  );
+
+  GeneratedColumn<String> get modelVersion => $composableBuilder(
+    column: $table.modelVersion,
+    builder: (column) => column,
+  );
 }
 
 class $$ScansTableTableManager
@@ -1454,6 +1944,13 @@ class $$ScansTableTableManager
                 Value<String> cropId = const Value.absent(),
                 Value<double> confidence = const Value.absent(),
                 Value<DateTime> createdAt = const Value.absent(),
+                Value<String?> diseaseId = const Value.absent(),
+                Value<String?> outcome = const Value.absent(),
+                Value<String?> topThree = const Value.absent(),
+                Value<String?> serverResult = const Value.absent(),
+                Value<double?> severityPercent = const Value.absent(),
+                Value<String?> selectedCrop = const Value.absent(),
+                Value<String?> modelVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScansCompanion(
                 id: id,
@@ -1462,6 +1959,13 @@ class $$ScansTableTableManager
                 cropId: cropId,
                 confidence: confidence,
                 createdAt: createdAt,
+                diseaseId: diseaseId,
+                outcome: outcome,
+                topThree: topThree,
+                serverResult: serverResult,
+                severityPercent: severityPercent,
+                selectedCrop: selectedCrop,
+                modelVersion: modelVersion,
                 rowid: rowid,
               ),
           createCompanionCallback:
@@ -1472,6 +1976,13 @@ class $$ScansTableTableManager
                 required String cropId,
                 required double confidence,
                 required DateTime createdAt,
+                Value<String?> diseaseId = const Value.absent(),
+                Value<String?> outcome = const Value.absent(),
+                Value<String?> topThree = const Value.absent(),
+                Value<String?> serverResult = const Value.absent(),
+                Value<double?> severityPercent = const Value.absent(),
+                Value<String?> selectedCrop = const Value.absent(),
+                Value<String?> modelVersion = const Value.absent(),
                 Value<int> rowid = const Value.absent(),
               }) => ScansCompanion.insert(
                 id: id,
@@ -1480,6 +1991,13 @@ class $$ScansTableTableManager
                 cropId: cropId,
                 confidence: confidence,
                 createdAt: createdAt,
+                diseaseId: diseaseId,
+                outcome: outcome,
+                topThree: topThree,
+                serverResult: serverResult,
+                severityPercent: severityPercent,
+                selectedCrop: selectedCrop,
+                modelVersion: modelVersion,
                 rowid: rowid,
               ),
           withReferenceMapper: (p0) => p0
