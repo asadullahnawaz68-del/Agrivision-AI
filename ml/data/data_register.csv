@@ -1,0 +1,23 @@
+folder,label,use,name,link,licence,licence_checked_on,notes
+sar_cld_2024,cotton,train,SAR-CLD-2024: A Comprehensive Dataset for Cotton Leaf Disease Detection,https://data.mendeley.com/datasets/b3jy2p6k8w/2,CC BY 4.0,2026-12-28,"Report reference [3]. Only ""Original Dataset"""
+wheat_leaf_dataset,wheat,train,Wheat Leaf Dataset (H. Getachew),https://data.mendeley.com/datasets/wgd66f8n6h/1,CC BY 4.0,2026-12-28,Report reference [4]
+wheat_bd,wheat,train,"Disease Dataset of Wheat: Original, Augmented, and Balanced for Deep Learning",https://data.mendeley.com/datasets/5gc7hwydwg/1,CC BY 4.0,2026-12-28,"Only ""Original Dataset"": HealthyLeaf and LeafBlight. The other classes show ears, grains and roots"
+rice_leaf_bd,rice,train,RiceLeafBD: A Field-Collected Rice Leaf Disease Dataset from Bangladesh,https://data.mendeley.com/datasets/sjkptpgv79/1,CC BY 4.0,2026-12-28,Report reference [9]. All photos are on white paper
+dhan_shomadhan,rice,train,Dhan-Shomadhan: A Dataset of Rice Leaf Disease Classification for Bangladeshi Local Rice,https://data.mendeley.com/datasets/znsxdctwtt/1,CC BY 4.0,2026-12-28,Has photos in the field and on white paper
+plantvillage_other_crops,other,train,PlantVillage (only crops we do not support),https://data.mendeley.com/datasets/tywbtsjrjv/1,CC0 1.0,2026-12-28,"Without augmentation. Without the Corn folders (phase 2) and without ""Background_without_leaves"". 100 photos of each folder"
+other_crops_white,other,train,Leaf Image Dataset for Plant disease Classification and Agricultural Analysis,https://data.mendeley.com/datasets/hgshn2zg3t/1,CC BY 4.0,2026-12-28,"Only ""resize plant_leaves dataset"". Brinjal, okra, beans, gourds and sesame"
+background,other,train,"PlantVillage, folder ""Background_without_leaves""",https://data.mendeley.com/datasets/tywbtsjrjv/1,CC0 1.0,2026-12-28,"Rooms, streets, landscapes, gardens"
+everyday_photos,other,train,COCO val2017,https://cocodataset.org/#download,"CC BY 2.0, CC BY-SA 2.0 or no known restrictions",2026-12-28,"People, animals, food, tools. Only photos whose licence allows any use, chosen with the licence field of instances_val2017.json"
+rice_samples,rice,train,Rice Leaf Disease Image Samples (Sethy et al.),https://data.mendeley.com/datasets/fwcj7stb8r/1,CC BY 4.0,2026-12-28,400 photos of each folder. Many are close-ups
+cotton_leaf_images,cotton,train,Cotton Leaf Image Dataset for Disease Classification,https://data.mendeley.com/datasets/t9hgvk2h9p/1,CC BY 4.0,2026-12-28,"Only ""Cotton_Original_Dataset"""
+tomato_chilli_papaya,other,train,TCP (Tomato-Chilli-Papaya Fruit & Leaf) Disease Dataset,https://data.mendeley.com/datasets/m4m6j2tjfj/3,CC BY 4.0,2026-12-28,"Only ""3 Fruit and Leaf Crops-Disease"". 100 photos of each folder"
+fruit_leaves,other,train,"Multi-Fruit Leaf Image Dataset: Guava, Jackfruit, Mango, and Olive",https://data.mendeley.com/datasets/82vn9k44ky/1,CC BY 4.0,2026-12-28,60 photos of each folder
+maize_plantvillage,other,train,"PlantVillage, Corn folders",https://data.mendeley.com/datasets/tywbtsjrjv/1,CC0 1.0,2026-12-28,250 photos of each folder. Refused until phase 2; then it gets its own label
+sugarcane,other,train,Sugarcane Leaf Image Dataset,https://data.mendeley.com/datasets/9twjtv92vk/1,CC BY 4.0,2026-12-28,150 photos of each folder. Refused until phase 2; then it gets its own label
+cotton_pakistan,cotton,train,Cotton Crop plant leaves Data set for Disease Classification (Nawabshah),https://data.mendeley.com/datasets/nmjxz73z6y/2,CC BY 4.0,2026-12-28,"Sindh, Pakistan. 1,800 photos, most are close-ups"
+rice_field_gazipur,rice,train,RiceLeafDiseaseBD: A Field-Based Annotated Smartphone Image Dataset of Healthy and Diseased Rice Leaves from Bangladesh,https://data.mendeley.com/datasets/86s4jzj2m4/3,CC BY 4.0,2026-12-28,"Only ""Original images"". 250 photos of each folder. All photos are in the field"
+non_leaf,other,train,"Own photos: people, soil, tools, animals, sky, whole fields",,Own photos,,Get consent before photographing people
+solanaceae_sikkim,other,external,Sikkim Solanaceae Leaf Image Dataset,https://data.mendeley.com/datasets/4wz7zbk635/1,CC BY 4.0,2026-12-28,"Potato, tomato and pepper leaves"
+rice_field_bd,rice,external,RiceLeafBD: A Real-Field Image Dataset for Rice Leaf Disease Detection and Classification in Bangladesh,https://data.mendeley.com/datasets/kx9rx8p2mz/1,CC BY 4.0,2026-12-28,All photos are in the field
+maize_bd,other,external,An Open-Source Multi-Format Maize Leaf Image Dataset for Disease Detection and Classification,https://data.mendeley.com/datasets/sb4wwjs8bz/1,CC BY 4.0,2026-12-28,"Only ""Converted raw Images"""
+sugarcane_2,other,external,Sugarcane Disease Dataset,https://data.mendeley.com/datasets/7fbnxcbnhp/2,CC BY 4.0,2026-12-28,120 photos of each folder
