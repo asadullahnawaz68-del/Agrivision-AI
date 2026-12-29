@@ -1,0 +1,7 @@
+arb-dir: lib/l10n
+template-arb-file: app_en.arb
+output-localization-file: app_localizations.dart
+output-class: AppText
+nullable-getter: false
+# Lists every text that is missing in Urdu. The test l10n_test.dart fails when it is not empty.
+untranslated-messages-file: lib/l10n/untranslated.json

@@ -1,0 +1,504 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppTextEn extends AppText {
+  AppTextEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'AgriVision AI';
+
+  @override
+  String get tagline => 'Healthy crops, better harvest';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get tryAgain => 'Try again';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get languageTitle => 'Choose your language';
+
+  @override
+  String get languageLater => 'You can change this later in Settings.';
+
+  @override
+  String get onboarding1Title => 'Find crop diseases with one photo';
+
+  @override
+  String get onboarding1Detect =>
+      'Photograph one leaf and get the name of the disease';
+
+  @override
+  String get onboarding1Severity => 'See how much of the leaf is affected';
+
+  @override
+  String get onboarding1Advice => 'Get treatment advice from verified sources';
+
+  @override
+  String get onboarding2Title => 'A clear photo gives a better answer';
+
+  @override
+  String get goodPhoto => 'Good photo';
+
+  @override
+  String get badPhoto => 'Bad photo';
+
+  @override
+  String get tipOneLeaf => 'One leaf only';
+
+  @override
+  String get tipDaylight => 'Take it in daylight';
+
+  @override
+  String get tipBackground => 'Plain background';
+
+  @override
+  String get tipFillFrame => 'Let the leaf fill the frame';
+
+  @override
+  String get onboarding3Title =>
+      'Support for your decision, not a final diagnosis';
+
+  @override
+  String get onboarding3Text =>
+      'AgriVision AI gives decision support, not a guaranteed diagnosis. For serious cases, contact your agriculture extension officer.';
+
+  @override
+  String get cropsNow => 'Crops you can scan now';
+
+  @override
+  String get getStarted => 'Get started';
+
+  @override
+  String get termsTitle => 'Terms and privacy';
+
+  @override
+  String get terms1Title => '1. What the app does';
+
+  @override
+  String get terms1Text =>
+      'AgriVision AI suggests a likely disease from a leaf photo. It gives decision support and does not replace an expert.';
+
+  @override
+  String get terms2Title => '2. Your photos';
+
+  @override
+  String get terms2Text =>
+      'Photos stay on your phone unless you choose to share them. Location and other hidden details are removed from every photo.';
+
+  @override
+  String get terms3Title => '3. Your account';
+
+  @override
+  String get terms3Text =>
+      'An account is optional. If you create one, we store your name, your phone number or email, and your language.';
+
+  @override
+  String get terms4Title => '4. Treatment advice';
+
+  @override
+  String get terms4Text =>
+      'Always read the product label and follow the safety steps before spraying.';
+
+  @override
+  String get termsAcceptBox => 'I accept the terms of use and privacy policy';
+
+  @override
+  String get termsShareBox =>
+      'Allow anonymous photos to improve the model (optional)';
+
+  @override
+  String get accept => 'Accept';
+
+  @override
+  String get decline => 'Decline';
+
+  @override
+  String get declinedMessage =>
+      'You cannot use the app without accepting the terms. You can read them again and accept at any time.';
+
+  @override
+  String get welcomeTitle => 'Welcome to AgriVision AI';
+
+  @override
+  String get welcomeText =>
+      'Photograph a leaf, find the disease and learn what to do next.';
+
+  @override
+  String get signUp => 'Sign up';
+
+  @override
+  String get logIn => 'Log in';
+
+  @override
+  String get continueAsGuest => 'Continue as guest';
+
+  @override
+  String get guestNote =>
+      'Guests can scan, but history is saved only on this phone.';
+
+  @override
+  String get createAccount => 'Create account';
+
+  @override
+  String get phone => 'Phone';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get phoneNumber => 'Phone number';
+
+  @override
+  String get phoneHelp => 'We will send a 6-digit code by SMS.';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get password => 'Password';
+
+  @override
+  String get confirmPassword => 'Confirm password';
+
+  @override
+  String get showPassword => 'Show password';
+
+  @override
+  String get haveAccount => 'Already have an account? Log in';
+
+  @override
+  String get newHere => 'New here? Create an account';
+
+  @override
+  String get forgotPassword => 'Forgot password?';
+
+  @override
+  String get errorName => 'Write your name';
+
+  @override
+  String get errorPhone => 'Write a mobile number like 300 1234567';
+
+  @override
+  String get errorEmail => 'Write a valid email';
+
+  @override
+  String get errorPassword =>
+      'Use at least 8 characters with a letter and a number';
+
+  @override
+  String get errorPasswordMatch => 'The passwords are not the same';
+
+  @override
+  String get errorPasswordEmpty => 'Write your password';
+
+  @override
+  String get otpTitle => 'Enter the 6-digit code';
+
+  @override
+  String get otpVerify => 'Verify';
+
+  @override
+  String get resendCode => 'Resend code';
+
+  @override
+  String get verifyEmailTitle => 'Check your inbox';
+
+  @override
+  String get verifyEmailOpened => 'I opened the link';
+
+  @override
+  String get resendEmail => 'Resend email';
+
+  @override
+  String get emailNotVerified =>
+      'The link has not been opened yet. Open it, then try again.';
+
+  @override
+  String get sent => 'Sent';
+
+  @override
+  String get finishTitle => 'What is your name?';
+
+  @override
+  String get finishText => 'This is the last step to create your account.';
+
+  @override
+  String get recoveryTitle => 'Account recovery';
+
+  @override
+  String get recoveryText =>
+      'Email users get a link to set a new password. Phone users get a 6-digit code.';
+
+  @override
+  String get sendResetLink => 'Send reset link';
+
+  @override
+  String get resetSentTitle => 'Reset link sent';
+
+  @override
+  String get backToLogIn => 'Back to log in';
+
+  @override
+  String get errWrongCode => 'Wrong code, try again';
+
+  @override
+  String get errCodeExpired => 'This code has expired. Ask for a new one.';
+
+  @override
+  String get errCredentials => 'Incorrect email or password';
+
+  @override
+  String get errRegistered => 'This account exists, please log in';
+
+  @override
+  String get errPhoneUnknown => 'This phone number is not registered';
+
+  @override
+  String get errEmailUnknown => 'This email is not registered';
+
+  @override
+  String get errTooMany => 'Too many attempts. Wait a few minutes.';
+
+  @override
+  String get errNetwork => 'No internet connection. Check it and try again.';
+
+  @override
+  String get errDeactivated => 'This account is deactivated. Contact support.';
+
+  @override
+  String get errNotConfigured =>
+      'Accounts are not set up in this version. Continue as guest.';
+
+  @override
+  String get errUnknown => 'Something went wrong. Try again.';
+
+  @override
+  String get greeting => 'Assalam-o-Alaikum!';
+
+  @override
+  String get scanLeaf => 'Scan a leaf';
+
+  @override
+  String get scanLeafText => 'Take a photo, or choose one from your gallery.';
+
+  @override
+  String get openCamera => 'Open camera';
+
+  @override
+  String get chooseFromGallery => 'Choose from gallery';
+
+  @override
+  String get guestBannerTitle => 'Create a free account to save your history';
+
+  @override
+  String get guestBannerText => 'Guest scans stay only on this phone.';
+
+  @override
+  String get supportedCrops => 'Supported crops';
+
+  @override
+  String get comingSoon => 'Coming soon';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get myScans => 'My scans';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get cameraWhyTitle => 'Let the app use your camera';
+
+  @override
+  String get cameraWhyText =>
+      'AgriVision AI needs your camera to photograph leaves. Photos stay on your phone unless you choose to share them.';
+
+  @override
+  String get cameraAllow => 'Allow camera';
+
+  @override
+  String get cameraBlocked =>
+      'The camera is turned off for this app. Turn it on in the phone settings.';
+
+  @override
+  String get openPhoneSettings => 'Open phone settings';
+
+  @override
+  String get notNow => 'Not now';
+
+  @override
+  String get cameraError =>
+      'The camera could not open. Choose a photo from your gallery instead.';
+
+  @override
+  String get takePhoto => 'Take photo';
+
+  @override
+  String get gallery => 'Gallery';
+
+  @override
+  String get flash => 'Flash';
+
+  @override
+  String get previewTitle => 'Check your photo';
+
+  @override
+  String get retake => 'Retake';
+
+  @override
+  String get usePhoto => 'Use photo';
+
+  @override
+  String get chooseAnother => 'Choose another photo';
+
+  @override
+  String get checkingPhoto => 'Checking the photo…';
+
+  @override
+  String get photoTooSmall => 'This photo is too small. Choose another one.';
+
+  @override
+  String get photoUnsupported => 'Choose a JPEG or PNG photo.';
+
+  @override
+  String get photoCheckTitle => 'Photo check';
+
+  @override
+  String get blurryTitle => 'Photo is too blurry';
+
+  @override
+  String get blurryText =>
+      'We cannot see the leaf clearly enough to give a safe answer.';
+
+  @override
+  String get blurryTip1 => 'Hold the phone steady with both hands';
+
+  @override
+  String get blurryTip2 => 'Tap the leaf to focus';
+
+  @override
+  String get blurryTip3 => 'Keep about 15 cm from the leaf';
+
+  @override
+  String get darkTitle => 'Photo is too dark';
+
+  @override
+  String get darkText => 'There is not enough light to see the leaf.';
+
+  @override
+  String get darkTip1 => 'Go outside or near a window';
+
+  @override
+  String get darkTip2 => 'Turn on the flash';
+
+  @override
+  String get darkTip3 => 'Keep your shadow off the leaf';
+
+  @override
+  String get brightTitle => 'Photo is too bright';
+
+  @override
+  String get brightText => 'The light hides the marks on the leaf.';
+
+  @override
+  String get brightTip1 => 'Move the leaf into the shade';
+
+  @override
+  String get brightTip2 => 'Turn off the flash';
+
+  @override
+  String get brightTip3 => 'Do not point the phone at the sun';
+
+  @override
+  String get notLeafTitle => 'This is not a supported leaf';
+
+  @override
+  String get notLeafText =>
+      'Photograph one clear leaf from a crop in this list.';
+
+  @override
+  String get acceptedTitle => 'The photo is good';
+
+  @override
+  String get acceptedNext =>
+      'The photo is saved. Disease detection comes in the next version of the app.';
+
+  @override
+  String get modelMissingTitle => 'The leaf check is not ready';
+
+  @override
+  String get modelMissingText =>
+      'The photo is clear, but this version of the app does not have the leaf check model yet.';
+
+  @override
+  String get backHome => 'Back to home';
+
+  @override
+  String get noScans => 'Your scans will appear here.';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsOnboarding => 'How the app works';
+
+  @override
+  String get guestAccount => 'Guest';
+
+  @override
+  String get logOut => 'Log out';
+
+  @override
+  String otpSentTo(String contact) {
+    return 'Sent to $contact';
+  }
+
+  @override
+  String resendIn(int seconds) {
+    return 'Resend in $seconds s';
+  }
+
+  @override
+  String verifyEmailText(String email) {
+    return 'We sent a link to $email. Open it to finish.';
+  }
+
+  @override
+  String resetSentText(String email) {
+    return 'Open the link we sent to $email and choose a new password.';
+  }
+
+  @override
+  String greetingName(String name) {
+    return 'Assalam-o-Alaikum, $name!';
+  }
+
+  @override
+  String acceptedCrop(String crop, int percent) {
+    return '$crop, $percent% sure';
+  }
+}

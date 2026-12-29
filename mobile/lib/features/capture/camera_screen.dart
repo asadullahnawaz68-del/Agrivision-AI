@@ -1,0 +1,268 @@
+import 'dart:async';
+
+import 'package:camera/camera.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+
+import '../../core/theme.dart';
+import '../../widgets/common.dart';
+import 'photo_actions.dart';
+
+/// PID18 (IC-01): the camera with a leaf frame and short tips. Opened by ScanScreen, which
+/// makes sure that the permission was given.
+class CameraScreen extends ConsumerStatefulWidget {
+  const CameraScreen({super.key});
+
+  @override
+  ConsumerState<CameraScreen> createState() => _CameraScreenState();
+}
+
+class _CameraScreenState extends ConsumerState<CameraScreen>
+    with WidgetsBindingObserver {
+  CameraController? _camera;
+  bool _failed = false;
+  bool _busy = false;
+  bool _flash = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    _open();
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _camera?.dispose();
+    super.dispose();
+  }
+
+  /// Another app may need the camera while this one is in the background.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive) {
+      final camera = _camera;
+      setState(() => _camera = null);
+      camera?.dispose();
+    } else if (state == AppLifecycleState.resumed && _camera == null) {
+      _open();
+    }
+  }
+
+  Future<void> _open() async {
+    CameraController? camera;
+    try {
+      final all = await availableCameras();
+      if (all.isEmpty) throw CameraException('none', 'No camera');
+      camera = CameraController(
+        all.firstWhere(
+          (c) => c.lensDirection == CameraLensDirection.back,
+          orElse: () => all.first,
+        ),
+        ResolutionPreset.veryHigh,
+        enableAudio: false,
+      );
+      await camera.initialize();
+      await camera.setFlashMode(_flash ? FlashMode.torch : FlashMode.off);
+      if (!mounted || _camera != null) return unawaited(camera.dispose());
+      setState(() {
+        _camera = camera;
+        _failed = false;
+      });
+    } on CameraException {
+      unawaited(camera?.dispose());
+      if (mounted) setState(() => _failed = true);
+    }
+  }
+
+  Future<void> _take() => _run((camera) async {
+    final file = await camera.takePicture();
+    final photo = await file.readAsBytes();
+    if (mounted) await openPreview(context, photo);
+  });
+
+  Future<void> _toggleFlash() => _run((camera) async {
+    await camera.setFlashMode(_flash ? FlashMode.off : FlashMode.torch);
+    setState(() => _flash = !_flash);
+  });
+
+  Future<void> _focus(Offset point) => _run((camera) async {
+    if (!camera.value.focusPointSupported) return;
+    await camera.setFocusPoint(point);
+  });
+
+  Future<void> _run(Future<void> Function(CameraController) action) async {
+    final camera = _camera;
+    if (camera == null || _busy) return;
+    setState(() => _busy = true);
+    try {
+      await action(camera);
+    } on CameraException {
+      if (mounted) context.showMessage(context.t.cameraError);
+    } finally {
+      if (mounted) setState(() => _busy = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    final camera = _camera;
+    return Scaffold(
+      backgroundColor: Colors.black,
+      appBar: AppBar(
+        backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
+        leading: IconButton(
+          icon: const Icon(Icons.close),
+          tooltip: t.close,
+          onPressed: () => context.pop(),
+        ),
+        actions: [
+          IconButton(
+            icon: Icon(_flash ? Icons.flash_on : Icons.flash_off),
+            tooltip: t.flash,
+            onPressed: _toggleFlash,
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: Column(
+          children: [
+            Expanded(
+              child: _failed
+                  ? Center(
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Text(
+                          t.cameraError,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                    )
+                  : camera == null
+                  ? const Center(child: CircularProgressIndicator())
+                  : Center(
+                      child: CameraPreview(
+                        camera,
+                        child: LayoutBuilder(
+                          builder: (context, size) => GestureDetector(
+                            behavior: HitTestBehavior.opaque,
+                            onTapUp: (tap) => _focus(
+                              Offset(
+                                tap.localPosition.dx / size.maxWidth,
+                                tap.localPosition.dy / size.maxHeight,
+                              ),
+                            ),
+                            child: const LeafFrame(),
+                          ),
+                        ),
+                      ),
+                    ),
+            ),
+            const CameraTips(),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: TextButton.icon(
+                      style: TextButton.styleFrom(
+                        foregroundColor: Colors.white,
+                      ),
+                      onPressed: _busy
+                          ? null
+                          : () => pickFromGallery(context, ref),
+                      icon: const Icon(Icons.photo_library),
+                      label: Text(t.gallery),
+                    ),
+                  ),
+                  Semantics(
+                    button: true,
+                    label: t.takePhoto,
+                    child: InkResponse(
+                      onTap: camera == null || _busy ? null : _take,
+                      child: Container(
+                        width: 76,
+                        height: 76,
+                        decoration: BoxDecoration(
+                          color: _busy ? Colors.white54 : Colors.white,
+                          shape: BoxShape.circle,
+                          border: Border.all(color: AppColors.green, width: 5),
+                        ),
+                      ),
+                    ),
+                  ),
+                  const Expanded(child: SizedBox()),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class CameraTips extends StatelessWidget {
+  const CameraTips({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t;
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: Wrap(
+        alignment: WrapAlignment.center,
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          for (final (icon, tip) in [
+            (Icons.eco, t.tipOneLeaf),
+            (Icons.wb_sunny, t.tipDaylight),
+            (Icons.wallpaper, t.tipBackground),
+          ])
+            Chip(avatar: Icon(icon), label: Text(tip)),
+        ],
+      ),
+    );
+  }
+}
+
+/// The dashed frame that the leaf should fill.
+class LeafFrame extends StatelessWidget {
+  const LeafFrame({super.key});
+
+  @override
+  Widget build(BuildContext context) =>
+      CustomPaint(painter: _FramePainter(), child: const SizedBox.expand());
+}
+
+class _FramePainter extends CustomPainter {
+  @override
+  void paint(Canvas canvas, Size size) {
+    final frame = RRect.fromRectAndRadius(
+      Rect.fromCenter(
+        center: size.center(Offset.zero),
+        width: size.width * 0.8,
+        height: size.height * 0.75,
+      ),
+      const Radius.circular(24),
+    );
+    final paint = Paint()
+      ..color = Colors.white
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 4;
+    for (final line in (Path()..addRRect(frame)).computeMetrics()) {
+      for (var start = 0.0; start < line.length; start += 24) {
+        canvas.drawPath(line.extractPath(start, start + 14), paint);
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(_FramePainter old) => false;
+}
