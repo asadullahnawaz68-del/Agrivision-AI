@@ -1,0 +1,35 @@
+{
+  "version": 0,
+  "crops": [
+    {
+      "crop_id": "wheat",
+      "name_en": "Wheat",
+      "name_ur": "گندم",
+      "active": true
+    },
+    {
+      "crop_id": "rice",
+      "name_en": "Rice",
+      "name_ur": "دھان",
+      "active": true
+    },
+    {
+      "crop_id": "cotton",
+      "name_en": "Cotton",
+      "name_ur": "کپاس",
+      "active": true
+    },
+    {
+      "crop_id": "maize",
+      "name_en": "Maize",
+      "name_ur": "مکئی",
+      "active": false
+    },
+    {
+      "crop_id": "sugarcane",
+      "name_en": "Sugarcane",
+      "name_ur": "گنا",
+      "active": false
+    }
+  ]
+}

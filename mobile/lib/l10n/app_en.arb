@@ -1,0 +1,201 @@
+{
+  "@@locale": "en",
+  "appName": "AgriVision AI",
+  "tagline": "Healthy crops, better harvest",
+  "next": "Next",
+  "skip": "Skip",
+  "continueButton": "Continue",
+  "tryAgain": "Try again",
+  "close": "Close",
+  "cancel": "Cancel",
+  "languageTitle": "Choose your language",
+  "languageLater": "You can change this later in Settings.",
+  "onboarding1Title": "Find crop diseases with one photo",
+  "onboarding1Detect": "Photograph one leaf and get the name of the disease",
+  "onboarding1Severity": "See how much of the leaf is affected",
+  "onboarding1Advice": "Get treatment advice from verified sources",
+  "onboarding2Title": "A clear photo gives a better answer",
+  "goodPhoto": "Good photo",
+  "badPhoto": "Bad photo",
+  "tipOneLeaf": "One leaf only",
+  "tipDaylight": "Take it in daylight",
+  "tipBackground": "Plain background",
+  "tipFillFrame": "Let the leaf fill the frame",
+  "onboarding3Title": "Support for your decision, not a final diagnosis",
+  "onboarding3Text": "AgriVision AI gives decision support, not a guaranteed diagnosis. For serious cases, contact your agriculture extension officer.",
+  "cropsNow": "Crops you can scan now",
+  "getStarted": "Get started",
+  "termsTitle": "Terms and privacy",
+  "terms1Title": "1. What the app does",
+  "terms1Text": "AgriVision AI suggests a likely disease from a leaf photo. It gives decision support and does not replace an expert.",
+  "terms2Title": "2. Your photos",
+  "terms2Text": "Photos stay on your phone unless you choose to share them. Location and other hidden details are removed from every photo.",
+  "terms3Title": "3. Your account",
+  "terms3Text": "An account is optional. If you create one, we store your name, your phone number or email, and your language.",
+  "terms4Title": "4. Treatment advice",
+  "terms4Text": "Always read the product label and follow the safety steps before spraying.",
+  "termsAcceptBox": "I accept the terms of use and privacy policy",
+  "termsShareBox": "Allow anonymous photos to improve the model (optional)",
+  "accept": "Accept",
+  "decline": "Decline",
+  "declinedMessage": "You cannot use the app without accepting the terms. You can read them again and accept at any time.",
+  "welcomeTitle": "Welcome to AgriVision AI",
+  "welcomeText": "Photograph a leaf, find the disease and learn what to do next.",
+  "signUp": "Sign up",
+  "logIn": "Log in",
+  "continueAsGuest": "Continue as guest",
+  "guestNote": "Guests can scan, but history is saved only on this phone.",
+  "createAccount": "Create account",
+  "phone": "Phone",
+  "email": "Email",
+  "fullName": "Full name",
+  "phoneNumber": "Phone number",
+  "phoneHelp": "We will send a 6-digit code by SMS.",
+  "sendCode": "Send code",
+  "password": "Password",
+  "confirmPassword": "Confirm password",
+  "showPassword": "Show password",
+  "haveAccount": "Already have an account? Log in",
+  "newHere": "New here? Create an account",
+  "forgotPassword": "Forgot password?",
+  "errorName": "Write your name",
+  "errorPhone": "Write a mobile number like 300 1234567",
+  "errorEmail": "Write a valid email",
+  "errorPassword": "Use at least 8 characters with a letter and a number",
+  "errorPasswordMatch": "The passwords are not the same",
+  "errorPasswordEmpty": "Write your password",
+  "otpTitle": "Enter the 6-digit code",
+  "otpVerify": "Verify",
+  "resendCode": "Resend code",
+  "verifyEmailTitle": "Check your inbox",
+  "verifyEmailOpened": "I opened the link",
+  "resendEmail": "Resend email",
+  "emailNotVerified": "The link has not been opened yet. Open it, then try again.",
+  "sent": "Sent",
+  "finishTitle": "What is your name?",
+  "finishText": "This is the last step to create your account.",
+  "recoveryTitle": "Account recovery",
+  "recoveryText": "Email users get a link to set a new password. Phone users get a 6-digit code.",
+  "sendResetLink": "Send reset link",
+  "resetSentTitle": "Reset link sent",
+  "backToLogIn": "Back to log in",
+  "errWrongCode": "Wrong code, try again",
+  "errCodeExpired": "This code has expired. Ask for a new one.",
+  "errCredentials": "Incorrect email or password",
+  "errRegistered": "This account exists, please log in",
+  "errPhoneUnknown": "This phone number is not registered",
+  "errEmailUnknown": "This email is not registered",
+  "errTooMany": "Too many attempts. Wait a few minutes.",
+  "errNetwork": "No internet connection. Check it and try again.",
+  "errDeactivated": "This account is deactivated. Contact support.",
+  "errNotConfigured": "Accounts are not set up in this version. Continue as guest.",
+  "errUnknown": "Something went wrong. Try again.",
+  "greeting": "Assalam-o-Alaikum!",
+  "scanLeaf": "Scan a leaf",
+  "scanLeafText": "Take a photo, or choose one from your gallery.",
+  "openCamera": "Open camera",
+  "chooseFromGallery": "Choose from gallery",
+  "guestBannerTitle": "Create a free account to save your history",
+  "guestBannerText": "Guest scans stay only on this phone.",
+  "supportedCrops": "Supported crops",
+  "comingSoon": "Coming soon",
+  "home": "Home",
+  "myScans": "My scans",
+  "settings": "Settings",
+  "cameraWhyTitle": "Let the app use your camera",
+  "cameraWhyText": "AgriVision AI needs your camera to photograph leaves. Photos stay on your phone unless you choose to share them.",
+  "cameraAllow": "Allow camera",
+  "cameraBlocked": "The camera is turned off for this app. Turn it on in the phone settings.",
+  "openPhoneSettings": "Open phone settings",
+  "notNow": "Not now",
+  "cameraError": "The camera could not open. Choose a photo from your gallery instead.",
+  "takePhoto": "Take photo",
+  "gallery": "Gallery",
+  "flash": "Flash",
+  "previewTitle": "Check your photo",
+  "retake": "Retake",
+  "usePhoto": "Use photo",
+  "chooseAnother": "Choose another photo",
+  "checkingPhoto": "Checking the photo…",
+  "photoTooSmall": "This photo is too small. Choose another one.",
+  "photoUnsupported": "Choose a JPEG or PNG photo.",
+  "photoCheckTitle": "Photo check",
+  "blurryTitle": "Photo is too blurry",
+  "blurryText": "We cannot see the leaf clearly enough to give a safe answer.",
+  "blurryTip1": "Hold the phone steady with both hands",
+  "blurryTip2": "Tap the leaf to focus",
+  "blurryTip3": "Keep about 15 cm from the leaf",
+  "darkTitle": "Photo is too dark",
+  "darkText": "There is not enough light to see the leaf.",
+  "darkTip1": "Go outside or near a window",
+  "darkTip2": "Turn on the flash",
+  "darkTip3": "Keep your shadow off the leaf",
+  "brightTitle": "Photo is too bright",
+  "brightText": "The light hides the marks on the leaf.",
+  "brightTip1": "Move the leaf into the shade",
+  "brightTip2": "Turn off the flash",
+  "brightTip3": "Do not point the phone at the sun",
+  "notLeafTitle": "This is not a supported leaf",
+  "notLeafText": "Photograph one clear leaf from a crop in this list.",
+  "acceptedTitle": "The photo is good",
+  "acceptedNext": "The photo is saved. Disease detection comes in the next version of the app.",
+  "modelMissingTitle": "The leaf check is not ready",
+  "modelMissingText": "The photo is clear, but this version of the app does not have the leaf check model yet.",
+  "backHome": "Back to home",
+  "noScans": "Your scans will appear here.",
+  "settingsLanguage": "Language",
+  "settingsOnboarding": "How the app works",
+  "guestAccount": "Guest",
+  "logOut": "Log out",
+  "otpSentTo": "Sent to {contact}",
+  "@otpSentTo": {
+    "placeholders": {
+      "contact": {
+        "type": "String"
+      }
+    }
+  },
+  "resendIn": "Resend in {seconds} s",
+  "@resendIn": {
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "verifyEmailText": "We sent a link to {email}. Open it to finish.",
+  "@verifyEmailText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "resetSentText": "Open the link we sent to {email} and choose a new password.",
+  "@resetSentText": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "greetingName": "Assalam-o-Alaikum, {name}!",
+  "@greetingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "acceptedCrop": "{crop}, {percent}% sure",
+  "@acceptedCrop": {
+    "placeholders": {
+      "crop": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  }
+}
