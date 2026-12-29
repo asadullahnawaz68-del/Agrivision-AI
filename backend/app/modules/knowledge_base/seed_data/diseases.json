@@ -1,0 +1,10 @@
+[
+  {"_id": "wheat_leaf_rust", "crop_id": "wheat", "name_en": "Leaf rust", "name_ur": "بھوری کنگی", "source_ids": []},
+  {"_id": "wheat_stripe_rust", "crop_id": "wheat", "name_en": "Stripe rust", "name_ur": "زرد کنگی", "source_ids": []},
+  {"_id": "wheat_septoria_leaf_blotch", "crop_id": "wheat", "name_en": "Septoria leaf blotch", "name_ur": "سیپٹوریا پتوں کے دھبے", "source_ids": []},
+  {"_id": "rice_blast", "crop_id": "rice", "name_en": "Blast", "name_ur": "دھان کا بلاسٹ", "source_ids": ["ppp-rice-blast"]},
+  {"_id": "rice_brown_spot", "crop_id": "rice", "name_en": "Brown spot", "name_ur": "بھورے دھبے", "source_ids": ["ppp-rice-brown-spot"]},
+  {"_id": "rice_bacterial_leaf_blight", "crop_id": "rice", "name_en": "Bacterial leaf blight", "name_ur": "پتوں کا جراثیمی جھلساؤ", "source_ids": []},
+  {"_id": "cotton_leaf_curl", "crop_id": "cotton", "name_en": "Leaf curl", "name_ur": "پتا مروڑ وائرس", "source_ids": ["npdrs-clcuv-2017"]},
+  {"_id": "cotton_bacterial_blight", "crop_id": "cotton", "name_en": "Bacterial blight", "name_ur": "کپاس کا جراثیمی جھلساؤ", "source_ids": []}
+]
