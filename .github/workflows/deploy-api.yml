@@ -39,10 +39,12 @@ jobs:
             ENVIRONMENT=production
             MONGODB_DB=agrivision
             FIREBASE_PROJECT_ID=${{ vars.FIREBASE_PROJECT_ID }}
+            PHOTO_BUCKET=${{ vars.PHOTO_BUCKET }}
             CORS_ORIGINS=["${{ vars.DASHBOARD_URL }}"]
           flags: >-
             --allow-unauthenticated
             --service-account=${{ vars.GCP_RUNTIME_SERVICE_ACCOUNT }}
             --max-instances=2
+            --memory=2Gi
       - name: Check that it answers
         run: curl --fail --retry 5 --retry-all-errors "${{ steps.deploy.outputs.url }}/health"

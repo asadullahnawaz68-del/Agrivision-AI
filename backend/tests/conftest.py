@@ -11,8 +11,9 @@ from fastapi.testclient import TestClient
 
 from app.core.db import get_db
 from app.core.errors import ApiError
-from app.core.firebase import get_token_verifier
+from app.core.firebase import get_account_deleter, get_token_verifier
 from app.core.http_security import RateLimiter
+from app.core.storage import FolderStorage, get_photo_storage
 from app.main import app
 from app.modules.accounts.router import get_account_check_limiter
 from app.modules.accounts.service import create_indexes
@@ -41,10 +42,23 @@ def db():
 
 
 @pytest.fixture
-def client(db):
+def photos(tmp_path):
+    return FolderStorage(tmp_path)
+
+
+@pytest.fixture
+def deleted_sign_ins():
+    """The uids whose Firebase account was deleted."""
+    return []
+
+
+@pytest.fixture
+def client(db, photos, deleted_sign_ins):
     limiter = RateLimiter(limit=5)
     app.dependency_overrides[get_db] = lambda: db
     app.dependency_overrides[get_token_verifier] = lambda: _fake_verify
+    app.dependency_overrides[get_photo_storage] = lambda: photos
+    app.dependency_overrides[get_account_deleter] = lambda: deleted_sign_ins.append
     app.dependency_overrides[get_account_check_limiter] = lambda: limiter
     # Not used as a context manager, so the start-up step does not look for a real MongoDB.
     yield TestClient(app)

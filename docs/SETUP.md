@@ -45,7 +45,11 @@ python -m scripts.seed_knowledge_base
 uvicorn app.main:app --reload --port 8080
 ```
 
-Open http://localhost:8080/docs to see and try every endpoint.
+Open http://localhost:8080/docs to see and try every endpoint. Photos that a farmer agreed to share
+go to `backend/.photos/`.
+
+Without a trained model in `backend/app/ai/models/`, the online analysis answers "not ready" and the
+app shows the result of the phone. `ml/README.md` explains the training.
 
 | Test account | Role |
 | --- | --- |
@@ -112,3 +116,6 @@ flutter build apk --release --dart-define=API_URL=https://your-api.run.app
 flutter gen-l10n                                 texts in lib/l10n/*.arb
 dart run build_runner build                      tables in lib/data/database.dart
 ```
+
+The app shows crops and diseases without internet, from `mobile/assets/content.json`. After a change
+of the seed data, write that file again with `python -m scripts.export_app_content` in `backend`.

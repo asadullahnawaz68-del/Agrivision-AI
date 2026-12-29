@@ -49,6 +49,17 @@ def get_current_user(
     return user
 
 
+def get_optional_user(
+    credentials: HTTPAuthorizationCredentials | None = Depends(_bearer),
+    verify: TokenVerifier = Depends(get_token_verifier),
+    db: Database = Depends(get_db),
+) -> dict | None:
+    """None for a guest of the app. A bad token is still refused, not treated as a guest."""
+    if credentials is None:
+        return None
+    return get_current_user(get_identity(credentials, verify), db)
+
+
 def require_roles(*roles: Role) -> Callable[..., dict]:
     """Use as `Depends(require_roles(Role.ADMINISTRATOR))`."""
 

@@ -23,9 +23,11 @@ REGION=asia-south1
 NUMBER=$(gcloud projects describe $PROJECT --format='value(projectNumber)')
 gcloud config set project $PROJECT
 gcloud services enable run.googleapis.com cloudbuild.googleapis.com \
-  artifactregistry.googleapis.com secretmanager.googleapis.com iamcredentials.googleapis.com
+  artifactregistry.googleapis.com secretmanager.googleapis.com iamcredentials.googleapis.com \
+  storage.googleapis.com
 
-# The account that the API runs as. It may read one secret and look up Firebase users.
+# The account that the API runs as. It may read one secret, look up and delete Firebase
+# users (a farmer can delete the account), and use the photo bucket.
 gcloud iam service-accounts create agrivision-api
 API=agrivision-api@$PROJECT.iam.gserviceaccount.com
 read -rs -p "MongoDB connection string: " URI
@@ -33,7 +35,14 @@ printf %s "$URI" | gcloud secrets create mongodb-uri --data-file=-
 gcloud secrets add-iam-policy-binding mongodb-uri \
   --member=serviceAccount:$API --role=roles/secretmanager.secretAccessor
 gcloud projects add-iam-policy-binding $PROJECT \
-  --member=serviceAccount:$API --role=roles/firebaseauth.viewer
+  --member=serviceAccount:$API --role=roles/firebaseauth.admin
+
+# The private bucket for photos that farmers agreed to share. Nobody can make it public. Deleted
+# photos are gone at once, because a farmer who deletes the account expects that.
+gcloud storage buckets create gs://$PROJECT-photos --location=$REGION \
+  --uniform-bucket-level-access --public-access-prevention --soft-delete-duration=0
+gcloud storage buckets add-iam-policy-binding gs://$PROJECT-photos \
+  --member=serviceAccount:$API --role=roles/storage.objectUser
 
 # The account that the dashboard runs as. It needs no rights.
 gcloud iam service-accounts create agrivision-dashboard
@@ -74,13 +83,18 @@ In GitHub, open Settings > Secrets and variables > Actions > Variables and add:
 | `GCP_RUNTIME_SERVICE_ACCOUNT` | `agrivision-api@PROJECT.iam.gserviceaccount.com` |
 | `GCP_DASHBOARD_SERVICE_ACCOUNT` | `agrivision-dashboard@PROJECT.iam.gserviceaccount.com` |
 | `GCP_REGION` | `asia-south1` |
+| `PHOTO_BUCKET` | `PROJECT-photos` |
 | `FIREBASE_PROJECT_ID` | the project id |
 | `FIREBASE_API_KEY` | the `apiKey` of the web app in the Firebase console. It is public by design |
 | `API_URL` | the address printed above, without a slash at the end |
 | `DASHBOARD_URL` | the address printed above, without a slash at the end |
 
-Then run Actions > Deploy API > Run workflow. The API is public, but every endpoint except
-`/health`, `/accounts/check` and the published crop content checks the user's token.
+Then run Actions > Deploy API > Run workflow. The API is public. Every endpoint checks the user's token
+except `/health`, `/accounts/check`, the published crop content, and `/analyses` and `/heatmap`, which
+guests use too. Those two have a limit for each minute and address.
+
+The server model is part of the code: commit `disease_detector.tflite` and `disease_detector.json` in
+`backend/app/ai/models/` before you deploy. Without them the API works, but it does no analysis.
 
 ## 3. First data
 
@@ -113,4 +127,6 @@ The API address and the Firebase values are put into the pages during the build.
 - [ ] A request without a token gets 401, and a farmer gets 403 on the dashboard.
 - [ ] No password, key or `.env` file is in the repository.
 - [ ] The connection string is only in Secret Manager.
+- [ ] The photo bucket is not public: opening the address of a photo in a browser gives 403.
+- [ ] After deleting a test account, its photos and records are gone.
 - [ ] App Check is enforced for Authentication after the app was tested with it.

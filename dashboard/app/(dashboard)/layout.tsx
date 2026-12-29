@@ -12,6 +12,7 @@ const MENU_LABELS: Record<string, string> = {
   overview: "Overview",
   crops: "Crops",
   diseases: "Diseases",
+  entries: "Advice entries",
   sources: "Sources",
   analytics: "Analytics",
   district_map: "District map",
