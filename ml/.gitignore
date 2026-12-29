@@ -1,5 +1,6 @@
 data/raw/
 data/quality/
 data/manifest.csv
+data/disease_manifest.csv
 runs/
 __pycache__/

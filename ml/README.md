@@ -1,4 +1,9 @@
-# Leaf check model (IC-03, IC-04)
+# Models
+
+- **Part A:** is it a supported leaf? (Sprint 1, trained)
+- **Part B:** which disease is it? (Sprint 2, **not trained yet**)
+
+# Part A: Leaf check (IC-03, IC-04)
 
 A small image model that answers one question before the disease detection: is this a cotton,
 rice or wheat leaf, or something else? It runs on the phone, without internet.
@@ -100,8 +105,63 @@ Copy the three printed limits to
 comes from 700 dataset photos and copies of them that were blurred on the computer. The light limits
 still come from a few sample pictures. Photos on white paper are often "too bright".
 
-## Tests
+# Part B: Disease detection (DD-01, DD-02, NFR-01)
 
-`pytest` here, and `flutter test` in `mobile/packages/leaf_checks`. One Dart test compares its
-blur and light numbers with those of the Python script. Another one runs the trained model as
-soon as it is in the assets folder.
+Two models find the disease in the photo: a small one on the phone and a bigger one on the server.
+They know 11 classes: the diseases and the healthy leaf of cotton, rice and wheat
+(`disease_detection/classes.py`). The targets of the report are a macro F1 of 0.92 on the test photos,
+0.75 on local photos, and at most 20 MB and 1 second on the phone.
+
+## 1. Download the photos (S2-07)
+
+`data/disease_register.csv` names every dataset, its link, its licence and which folder shows which
+disease. Mendeley asks for a browser, so download the files by hand. Unzip each one, then:
+
+```
+python -m input_validation.import_photos <unzipped dataset> <folder>
+```
+
+The folder is the first column of the register. Read the notes: use only the original photos and
+never the "augmented" ones, and add `--fill-black` for `wheat_leaf_rust_iari`.
+
+Your own photos from the field go to `data/raw/own_photos/<class id>/`. They are only for the test.
+
+## 2. Train and compare (S2-08, S2-09)
+
+Use a GPU, for example the second half of `train_on_colab.ipynb`:
+
+```
+python -m disease_detection.prepare_data
+python -m disease_detection.train --model all
+python -m disease_detection.export_model --compare
+```
+
+`prepare_data` prints the photos of every class and every folder that it left out. `--compare` prints
+the table for the report. For the phone, choose the best model that is small and fast. For the
+server, choose a different one: two different models rarely make the same mistake.
+
+## 3. Export (S2-10, S2-11, S2-14)
+
+```
+python -m disease_detection.export_model --model mobilenet_v3_large --for app --version 1.0.0
+python -m disease_detection.export_model --model resnet50_v2 --for server --version 1.0.0
+```
+
+The names are examples. The script calibrates the confidence, chooses the threshold and tests the
+exported file. It copies the file only when the targets are reached. Otherwise it says what is
+missing. Do not lower the targets: add photos or train again.
+
+Afterwards run `flutter test` in `mobile/packages/disease_detection`, and measure the time on two phones
+(TID36 in `docs/TESTING.md`).
+
+## Limits to write in the report
+
+- There are few photos of wheat, and each wheat disease comes from one dataset. The model may
+  learn the camera instead of the disease. Photos from the field show if that happened.
+- Most rice photos are from Bangladesh and India.
+
+# Tests
+
+`pytest` here, and `flutter test` in the packages of `mobile/packages`. One Dart test compares its blur
+and light numbers with those of the Python script. Others run the trained models as soon as they
+are in the assets folders, and are skipped until then.

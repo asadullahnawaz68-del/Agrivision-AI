@@ -1,0 +1,27 @@
+folder,subfolder,class,use,name,link,licence,licence_checked_on,notes
+sar_cld_2024,bacterialblight,cotton_bacterial_blight,train,SAR-CLD-2024,https://data.mendeley.com/datasets/b3jy2p6k8w/2,CC BY 4.0,2026-12-28,"Report reference [3]. Only ""Original Dataset"""
+sar_cld_2024,curlvirus,cotton_leaf_curl,train,SAR-CLD-2024,https://data.mendeley.com/datasets/b3jy2p6k8w/2,CC BY 4.0,2026-12-28,
+sar_cld_2024,healthy,cotton_healthy,train,SAR-CLD-2024,https://data.mendeley.com/datasets/b3jy2p6k8w/2,CC BY 4.0,2026-12-28,
+cotton_severity,bacterialblight,cotton_bacterial_blight,external,Cotton Leaf Disease Dataset with Severity Levels,https://data.mendeley.com/datasets/74jsdxtmx2/3,CC BY 4.0,2026-12-29,"Only ""Cotton-Original"""
+cotton_severity,curlvirus,cotton_leaf_curl,external,Cotton Leaf Disease Dataset with Severity Levels,https://data.mendeley.com/datasets/74jsdxtmx2/3,CC BY 4.0,2026-12-29,
+cotton_severity,healthy,cotton_healthy,external,Cotton Leaf Disease Dataset with Severity Levels,https://data.mendeley.com/datasets/74jsdxtmx2/3,CC BY 4.0,2026-12-29,
+rice_samples,bacterialblight,rice_bacterial_leaf_blight,train,Rice Leaf Disease Image Samples (Sethy et al.),https://data.mendeley.com/datasets/fwcj7stb8r/1,CC BY 4.0,2026-12-28,
+rice_samples,blast,rice_blast,train,Rice Leaf Disease Image Samples (Sethy et al.),https://data.mendeley.com/datasets/fwcj7stb8r/1,CC BY 4.0,2026-12-28,
+rice_samples,brownspot,rice_brown_spot,train,Rice Leaf Disease Image Samples (Sethy et al.),https://data.mendeley.com/datasets/fwcj7stb8r/1,CC BY 4.0,2026-12-28,
+rice_leaf_bd,bacterialleafblight,rice_bacterial_leaf_blight,train,RiceLeafBD (field-collected),https://data.mendeley.com/datasets/sjkptpgv79/1,CC BY 4.0,2026-12-28,Report reference [9]. White paper background
+rice_leaf_bd,blast,rice_blast,train,RiceLeafBD (field-collected),https://data.mendeley.com/datasets/sjkptpgv79/1,CC BY 4.0,2026-12-28,
+rice_leaf_bd,brownspot,rice_brown_spot,train,RiceLeafBD (field-collected),https://data.mendeley.com/datasets/sjkptpgv79/1,CC BY 4.0,2026-12-28,
+rice_leaf_bd,healthy,rice_healthy,train,RiceLeafBD (field-collected),https://data.mendeley.com/datasets/sjkptpgv79/1,CC BY 4.0,2026-12-28,
+rice_field_gazipur,blast,rice_blast,train,RiceLeafDiseaseBD (Gazipur),https://data.mendeley.com/datasets/86s4jzj2m4/3,CC BY 4.0,2026-12-29,"Only ""Original images"". All photos are in the field"
+rice_field_gazipur,brownspot,rice_brown_spot,train,RiceLeafDiseaseBD (Gazipur),https://data.mendeley.com/datasets/86s4jzj2m4/3,CC BY 4.0,2026-12-29,
+rice_field_gazipur,healthy,rice_healthy,train,RiceLeafDiseaseBD (Gazipur),https://data.mendeley.com/datasets/86s4jzj2m4/3,CC BY 4.0,2026-12-29,
+rice_field_bd,bacterialleafblight,rice_bacterial_leaf_blight,external,RiceLeafBD (real field),https://data.mendeley.com/datasets/kx9rx8p2mz/1,CC BY 4.0,2026-12-28,
+rice_field_bd,blast,rice_blast,external,RiceLeafBD (real field),https://data.mendeley.com/datasets/kx9rx8p2mz/1,CC BY 4.0,2026-12-28,
+rice_field_bd,brownspot,rice_brown_spot,external,RiceLeafBD (real field),https://data.mendeley.com/datasets/kx9rx8p2mz/1,CC BY 4.0,2026-12-28,
+rice_field_bd,healthy,rice_healthy,external,RiceLeafBD (real field),https://data.mendeley.com/datasets/kx9rx8p2mz/1,CC BY 4.0,2026-12-28,
+wheat_leaf_dataset,healthy,wheat_healthy,train,Wheat Leaf Dataset (H. Getachew),https://data.mendeley.com/datasets/wgd66f8n6h/1,CC BY 4.0,2026-12-29,Report reference [4]. Only about 400 photos
+wheat_leaf_dataset,septoria,wheat_septoria_leaf_blotch,train,Wheat Leaf Dataset (H. Getachew),https://data.mendeley.com/datasets/wgd66f8n6h/1,CC BY 4.0,2026-12-29,
+wheat_leaf_dataset,striperust,wheat_stripe_rust,train,Wheat Leaf Dataset (H. Getachew),https://data.mendeley.com/datasets/wgd66f8n6h/1,CC BY 4.0,2026-12-29,
+wheat_leaf_rust_iari,control,wheat_healthy,train,Wheat nitrogen deficiency and leaf rust image dataset (IARI),https://data.mendeley.com/datasets/th422bg4yd/1,CC BY 4.0,2026-12-29,"Only ""WheatLeafRust"". The background was cut out and is black, so import it with --fill-black"
+wheat_leaf_rust_iari,rust,wheat_leaf_rust,train,Wheat nitrogen deficiency and leaf rust image dataset (IARI),https://data.mendeley.com/datasets/th422bg4yd/1,CC BY 4.0,2026-12-29,Same
+own_photos,,,external,Own field photos from Punjab,,Own photos,,"One subfolder for each class id, for example own_photos/wheat_leaf_rust. The report target on local photos is a macro F1 of 0.75"
