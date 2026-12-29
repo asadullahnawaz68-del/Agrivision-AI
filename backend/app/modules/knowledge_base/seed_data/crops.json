@@ -1,0 +1,7 @@
+[
+  {"_id": "wheat", "name_en": "Wheat", "name_ur": "گندم", "phase": 1, "active": true},
+  {"_id": "rice", "name_en": "Rice", "name_ur": "دھان", "phase": 1, "active": true},
+  {"_id": "cotton", "name_en": "Cotton", "name_ur": "کپاس", "phase": 1, "active": true},
+  {"_id": "maize", "name_en": "Maize", "name_ur": "مکئی", "phase": 2, "active": false},
+  {"_id": "sugarcane", "name_en": "Sugarcane", "name_ur": "گنا", "phase": 2, "active": false}
+]
