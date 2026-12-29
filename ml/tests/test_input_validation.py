@@ -10,7 +10,8 @@ import numpy as np
 import pytest
 
 from input_validation import export_model, prepare_data, quality
-from input_validation.metrics import choose_threshold, rates
+from input_validation.import_photos import import_photos
+from input_validation.metrics import by_dataset, choose_threshold, rates
 from input_validation.prepare_data import LABELS, split_for
 from input_validation.train import train
 
@@ -37,7 +38,7 @@ def data(tmp_path_factory):
         for label in LABELS:
             writer.writerow([label, label, "test pictures"])
             (root / "raw" / label).mkdir(parents=True)
-            for i in range(40):
+            for i in range(200):
                 name = str(root / "raw" / label / f"{i}.jpg")
                 cv2.imwrite(name, draw(label, 1000 * LABELS.index(label) + i))
         writer.writerow(["unlicensed", "wheat", "TO CHECK"])
@@ -51,7 +52,7 @@ def test_manifest_skips_datasets_without_a_licence(data, monkeypatch):
     prepare_data.main()
     with (data / "manifest.csv").open() as file:
         rows = list(csv.DictReader(file))
-    assert len(rows) == 160
+    assert len(rows) == 800
     assert {row["split"] for row in rows} == {"train", "val", "test"}
     assert "unlicensed" not in {row["dataset"] for row in rows}
 
@@ -62,6 +63,60 @@ def test_a_resized_copy_goes_to_the_same_split(tmp_path):
     cv2.imwrite(str(tmp_path / "b.png"), cv2.resize(photo, (240, 240)))
     a, b = (prepare_data.fingerprint(tmp_path / name) for name in ("a.jpg", "b.png"))
     assert split_for(a) == split_for(b)
+
+
+def test_neighbouring_photos_go_to_the_same_split(tmp_path):
+    paths = [tmp_path / "day1" / f"{i}.jpg" for i in range(60)]
+    prints = [str(i) for i in range(60)]
+    prints[45] = prints[3]  # a copy of an earlier photo
+    groups = prepare_data.group_photos(paths, prints)
+    assert len(set(groups[:20])) == 1
+    assert groups[20] != groups[0]
+    assert groups[40] == groups[0]
+
+
+def test_photos_are_sorted_by_number(tmp_path):
+    names = ["p10.jpg", "p2.jpg", "p1.jpg"]
+    assert [p.name for p in prepare_data.in_order(tmp_path / n for n in names)] == [
+        "p1.jpg",
+        "p2.jpg",
+        "p10.jpg",
+    ]
+
+
+def test_external_datasets_are_not_used_for_training(tmp_path):
+    (tmp_path / "raw" / "far").mkdir(parents=True)
+    cv2.imwrite(str(tmp_path / "raw/far/x.jpg"), draw("wheat", 1))
+    (tmp_path / "data_register.csv").write_text("folder,label,use,licence\nfar,wheat,external,ok\n")
+    assert [row["split"] for row in prepare_data.build(tmp_path)] == ["external"]
+
+
+def test_import_shrinks_and_limits_the_photos(tmp_path):
+    (tmp_path / "zip" / "Leaf Blight").mkdir(parents=True)
+    for i in range(10):
+        big = cv2.resize(draw("wheat", i), (1200, 600))
+        cv2.imwrite(str(tmp_path / f"zip/Leaf Blight/{i}.JPG"), big)
+    assert import_photos(tmp_path / "zip", tmp_path / "raw", limit=4) == 4
+    photos = sorted((tmp_path / "raw" / "Leaf_Blight").iterdir())
+    assert len(photos) == 4
+    assert cv2.imread(str(photos[0])).shape[:2] == (256, 512)
+
+
+def test_threshold_is_strict_when_no_leaf_is_lost():
+    scores = np.array([[0.8, 0.1, 0.05, 0.05], [0.1, 0.1, 0.1, 0.7]])
+    assert choose_threshold(scores, np.array([0, 3])) == 0.8
+
+
+def test_by_dataset_counts_a_wrong_crop_as_a_mistake():
+    scores = np.array([[0.9, 0.1, 0, 0], [0.1, 0.9, 0, 0], [0, 0, 0.1, 0.9]])
+    rows = [
+        {"dataset": "a", "label": "cotton"},
+        {"dataset": "a", "label": "cotton"},
+        {"dataset": "b", "label": "other"},
+    ]
+    result = by_dataset(scores, rows, 0.5)
+    assert (result["a"]["accepted"], result["a"]["correct"]) == (1.0, 0.5)
+    assert (result["b"]["accepted"], result["b"]["correct"]) == (0.0, 1.0)
 
 
 def test_train_and_export_give_a_working_model(data, tmp_path):

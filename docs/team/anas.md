@@ -7,6 +7,7 @@
 | Kaam | Files |
 | --- | --- |
 | Datasets ki list aur licence | `ml/data/data_register.csv` |
+| Datasets ki photos chhoti kar ke `data/raw` mein daalna | `ml/input_validation/import_photos.py` |
 | Photos ko train, validation aur test mein baantna | `ml/input_validation/prepare_data.py` |
 | Model ki training | `ml/input_validation/train.py`, `ml/train_on_colab.ipynb` |
 | Export aur 90% rejection ka test | `ml/input_validation/export_model.py`, `ml/input_validation/metrics.py` |
@@ -23,13 +24,17 @@
 Aap ka code Shahzaib ke baad aur **Salman se pehle** jata hai, kyun ke app `leaf_checks` package
 use karti hai. Branch ka naam `feature/leaf-checks` rakh sakte hain.
 
+## Kya ho chuka hai
+
+Model train ho chuka hai aur `mobile/packages/leaf_checks/assets/` mein hai. Datasets ke licence
+register mein likhe hain. Saare numbers `ml/README.md` ke "Results" mein hain.
+
 ## Abhi aap ko karna hai
 
-1. **Sab se zaroori:** asli datasets download karein, licence likhein aur model train karein.
-   Is ke baghair app koi photo accept nahi karti aur "The leaf check is not ready" dikhati hai.
-2. Export jo `rejection_rate` aur `acceptance_rate` dikhaye, wahi report mein likhein. Abhi koi
-   asli number mojood nahi hai.
-3. Asli phones se photos le kar blur aur light ki limits dobara tune karein. Abhi ki limits sirf
-   chand sample pictures se nikli hain.
+1. **Sab se zaroori:** Punjab ke kheton mein apne phones se cotton, rice aur wheat ki photos lein,
+   aur dekhein ke app kitni sahi pehchanti hai. Ye test abhi nahi hua.
+2. Report mein test aur external, dono tables likhein. Sirf 99.6% likhna sahi nahi hoga.
+3. Asli phones se blurry, dark aur bright photos le kar limits confirm karein. Blur ki limit dataset
+   ki photos se nikli hai, light ki limits abhi bhi chand sample pictures se hain.
 4. Code parhein aur samjhein. Viva mein threshold validation set par kyun choose hota hai, aur
    test set par kyun nahi, ye sawal aa sakta hai.
