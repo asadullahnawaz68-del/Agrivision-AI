@@ -1,0 +1,111 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, type ReactNode } from "react";
+
+import { Logo } from "@/components/Logo";
+import { Notice } from "@/components/Notice";
+import { ROLE_LABELS, useSession } from "@/lib/session";
+
+const MENU_LABELS: Record<string, string> = {
+  overview: "Overview",
+  crops: "Crops",
+  diseases: "Diseases",
+  sources: "Sources",
+  analytics: "Analytics",
+  district_map: "District map",
+  cases: "Cases",
+  feedback: "Feedback",
+  models: "Models",
+  users: "Users",
+};
+
+/** Guards every dashboard page and draws the menu that the API returned for the role. */
+export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const { state, retry, logOut } = useSession();
+  const router = useRouter();
+  const pathname = usePathname();
+  const signedOut = state.status === "signed-out";
+
+  useEffect(() => {
+    if (signedOut) router.replace("/login");
+  }, [signedOut, router]);
+
+  const signOutButton = <button onClick={logOut}>Sign out</button>;
+
+  if (state.status === "loading" || signedOut) return <p className="loading">Loading…</p>;
+  if (state.status === "deactivated") {
+    return (
+      <Notice title="Account deactivated" text="Contact an administrator to turn it on again.">
+        {signOutButton}
+      </Notice>
+    );
+  }
+  if (state.status === "denied") {
+    return (
+      <Notice
+        title="Access denied"
+        text="The dashboard is for agriculture officers, administrators and analysts."
+      >
+        {signOutButton}
+      </Notice>
+    );
+  }
+  if (state.status === "error") {
+    return (
+      <Notice title="The dashboard could not open" text={state.message}>
+        <button className="primary" onClick={retry}>Try again</button>
+        {signOutButton}
+      </Notice>
+    );
+  }
+
+  const { user, menu } = state.session;
+  const planned = menu.some((item) => item.path === pathname && !item.available);
+  const allowed = menu.some((item) => item.path === pathname && item.available);
+
+  return (
+    <div className="shell">
+      <aside>
+        <Logo />
+        <nav aria-label="Main menu">
+          {menu.map((item) =>
+            item.available ? (
+              <Link
+                key={item.key}
+                href={item.path}
+                aria-current={item.path === pathname ? "page" : undefined}
+              >
+                {MENU_LABELS[item.key] ?? item.key}
+              </Link>
+            ) : (
+              <span key={item.key} className="planned">
+                {MENU_LABELS[item.key] ?? item.key} <small>Soon</small>
+              </span>
+            ),
+          )}
+        </nav>
+        <div className="account">
+          <strong>{user.name}</strong>
+          <span>{ROLE_LABELS[user.role]}</span>
+          <button onClick={logOut}>Sign out</button>
+        </div>
+      </aside>
+      <main>
+        {allowed ? (
+          children
+        ) : (
+          <>
+            <h1>{planned ? "Coming soon" : "Page not available"}</h1>
+            <p className="muted">
+              {planned
+                ? "This page is planned for a later sprint."
+                : "Your role does not include this page."}
+            </p>
+          </>
+        )}
+      </main>
+    </div>
+  );
+}

@@ -1,0 +1,13 @@
+.env
+.env.local
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+.idea/
+.vscode/
+firebase-debug.log
+# Service account keys must never be in the repository
+*service-account*.json
