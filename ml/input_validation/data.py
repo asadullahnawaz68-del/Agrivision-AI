@@ -17,10 +17,14 @@ def load_photo(path: tf.Tensor) -> tf.Tensor:
     return tf.ensure_shape(photo, (INPUT_SIZE, INPUT_SIZE, 3))
 
 
+def read_split(data: Path, split: str) -> list[dict]:
+    with (data / "manifest.csv").open(encoding="utf-8", newline="") as file:
+        return [row for row in csv.DictReader(file) if row["split"] == split]
+
+
 def load_split(data: Path, split: str, batch: int = 32) -> tuple[tf.data.Dataset, list[int]]:
     """Returns the batches and the true label of every photo, in the same order."""
-    with (data / "manifest.csv").open(encoding="utf-8", newline="") as file:
-        rows = [row for row in csv.DictReader(file) if row["split"] == split]
+    rows = read_split(data, split)
     if not rows:
         raise SystemExit(f"The {split} split has no photos")
     paths = [str(data / row["path"]) for row in rows]

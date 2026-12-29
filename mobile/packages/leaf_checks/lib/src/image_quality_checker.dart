@@ -30,9 +30,13 @@ class QualityResult {
 ///
 /// `ml/input_validation/quality.py` calculates the same numbers. Use it to tune the
 /// thresholds, and change both files together.
+///
+/// The blur threshold comes from 700 dataset photos and copies that were blurred on the
+/// computer. 130 refused 55% of the good photos, 20 refuses 3%. Photos from our own phones
+/// still have to confirm it (S1-14).
 class ImageQualityChecker {
   const ImageQualityChecker({
-    this.blurThreshold = 130,
+    this.blurThreshold = 20,
     this.minBrightness = 45,
     this.maxBrightness = 210,
   });
