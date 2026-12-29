@@ -1,4 +1,4 @@
-"""Knowledge-base schema for crops, diseases and sources (KB-02, KB-05)."""
+"""Knowledge-base schema for crops, diseases and sources (KB-02, KB-05, DD-04)."""
 
 import re
 from datetime import UTC, datetime
@@ -28,10 +28,18 @@ class CropIn(_Named):
     phase: int = Field(default=1, ge=1, le=2)
 
 
+DESCRIPTION = ("symptoms_en", "symptoms_ur", "cause_en", "cause_ur", "spread_en", "spread_ur")
+
+
 class DiseaseIn(_Named):
     crop_id: str
-    description_en: str = Field(default="", max_length=2000)
-    description_ur: str = Field(default="", max_length=2000)
+    # DD-04: the description that the farmer reads, in both languages.
+    symptoms_en: str = Field(default="", max_length=1000)
+    symptoms_ur: str = Field(default="", max_length=1000)
+    cause_en: str = Field(default="", max_length=1000)
+    cause_ur: str = Field(default="", max_length=1000)
+    spread_en: str = Field(default="", max_length=1000)
+    spread_ur: str = Field(default="", max_length=1000)
     # Severity in % of the leaf: low is below low_max, moderate is up to moderate_max,
     # and everything above moderate_max is high.
     low_max: float = Field(default=10, gt=0, lt=100)
@@ -42,6 +50,15 @@ class DiseaseIn(_Named):
     def thresholds_in_order(self) -> "DiseaseIn":
         if self.low_max >= self.moderate_max:
             raise ValueError("the low limit must be smaller than the moderate limit")
+        return self
+
+    @model_validator(mode="after")
+    def description_is_complete(self) -> "DiseaseIn":
+        texts = [getattr(self, name) for name in DESCRIPTION]
+        if any(texts) and not all(texts):
+            raise ValueError("write symptoms, cause and spread in both languages")
+        if any(texts) and not self.source_ids:
+            raise ValueError("choose the source of the description")
         return self
 
 

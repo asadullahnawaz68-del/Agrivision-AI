@@ -1,12 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 
 import { Citation } from "@/components/knowledge-base/Citation";
 import { Drawer } from "@/components/knowledge-base/Drawer";
 import styles from "@/components/knowledge-base/kb.module.css";
 import { api } from "@/lib/api";
 import { errorText, useList, type Crop, type Disease, type Source } from "@/lib/knowledge-base";
+
+/** What the farmer reads about a disease (DD-04), each part in both languages. */
+const PARTS = [
+  ["symptoms", "Symptoms"],
+  ["cause", "Cause"],
+  ["spread", "How it spreads"],
+] as const;
 
 export default function DiseasesPage() {
   const diseases = useList<Disease>("/diseases");
@@ -22,8 +29,9 @@ export default function DiseasesPage() {
       crop_id: current?.crop_id ?? form.get("crop_id"),
       name_en: form.get("name_en"),
       name_ur: form.get("name_ur"),
-      description_en: form.get("description_en"),
-      description_ur: form.get("description_ur"),
+      ...Object.fromEntries(
+        PARTS.flatMap(([part]) => [`${part}_en`, `${part}_ur`]).map((key) => [key, form.get(key)]),
+      ),
       low_max: Number(form.get("low_max")),
       moderate_max: Number(form.get("moderate_max")),
       source_ids: form.getAll("source_ids"),
@@ -53,7 +61,7 @@ export default function DiseasesPage() {
       <div className={styles.header}>
         <div>
           <h1>Diseases</h1>
-          <p className="muted">Names, severity limits and sources for each disease.</p>
+          <p className="muted">Names, description, severity limits and sources for each disease.</p>
         </div>
         <button className="primary" onClick={() => setEditing("new")}>Add disease</button>
       </div>
@@ -137,17 +145,24 @@ export default function DiseasesPage() {
               />
             </label>
           </div>
-          <label>
-            Description in English
-            <textarea name="description_en" rows={3} defaultValue={current?.description_en} />
-          </label>
-          <label>
-            Description in Urdu
-            <textarea
-              name="description_ur" rows={3} dir="rtl" lang="ur"
-              defaultValue={current?.description_ur}
-            />
-          </label>
+          {PARTS.map(([part, label]) => (
+            <Fragment key={part}>
+              <label>
+                {label} in English
+                <textarea
+                  name={`${part}_en`} rows={3} maxLength={1000}
+                  defaultValue={current?.[`${part}_en`]}
+                />
+              </label>
+              <label>
+                {label} in Urdu
+                <textarea
+                  name={`${part}_ur`} rows={3} maxLength={1000} dir="rtl" lang="ur"
+                  defaultValue={current?.[`${part}_ur`]}
+                />
+              </label>
+            </Fragment>
+          ))}
           <fieldset>
             <legend>Sources</legend>
             {sources.items.map((source) => (
