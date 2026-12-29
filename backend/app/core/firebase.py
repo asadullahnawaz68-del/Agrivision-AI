@@ -1,4 +1,4 @@
-"""Firebase ID token verification (AM-02, NFR-05)."""
+"""Firebase: verifies ID tokens (AM-02, NFR-05) and deletes sign-ins (AM-06)."""
 
 import os
 from collections.abc import Callable
@@ -6,11 +6,13 @@ from functools import lru_cache
 
 import firebase_admin
 from firebase_admin import auth
+from firebase_admin.exceptions import FirebaseError
 
 from app.core.config import get_settings
 from app.core.errors import ApiError
 
 TokenVerifier = Callable[[str], dict]
+AccountDeleter = Callable[[str], None]
 
 
 @lru_cache
@@ -36,3 +38,17 @@ def _verify(token: str) -> dict:
 def get_token_verifier() -> TokenVerifier:
     """FastAPI dependency. Tests replace it with a fake verifier."""
     return _verify
+
+
+def _delete(uid: str) -> None:
+    try:
+        auth.delete_user(uid, app=firebase_app())
+    except auth.UserNotFoundError:
+        pass  # an earlier attempt already deleted it
+    except FirebaseError as exc:
+        raise ApiError(502, "sign_in_not_deleted", "Please try again in a minute") from exc
+
+
+def get_account_deleter() -> AccountDeleter:
+    """FastAPI dependency. Tests replace it."""
+    return _delete

@@ -27,6 +27,7 @@ def test_production_refuses_plain_http():
         environment="production",
         mongodb_uri="mongodb+srv://x",
         firebase_auth_emulator_host=None,
+        photo_bucket="photos",
     )
     install_https_only(app, settings)
 
@@ -48,6 +49,17 @@ def test_production_refuses_the_auth_emulator():
             environment="production",
             mongodb_uri="mongodb+srv://x",
             firebase_auth_emulator_host="localhost:9099",
+        )
+
+
+def test_production_needs_a_bucket_for_photos():
+    # Without it the photos would be written to a container that is thrown away.
+    with pytest.raises(ValueError, match="PHOTO_BUCKET"):
+        Settings(
+            _env_file=None,
+            environment="production",
+            mongodb_uri="mongodb+srv://x",
+            firebase_auth_emulator_host=None,
         )
 
 

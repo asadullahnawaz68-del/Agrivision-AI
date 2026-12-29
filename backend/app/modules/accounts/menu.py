@@ -15,13 +15,14 @@ _PAGES = [
     ("overview", "/", True, {_ADMIN, _OFFICER, _ANALYST}),
     ("crops", "/knowledge-base/crops", True, {_ADMIN}),
     ("diseases", "/knowledge-base/diseases", True, {_ADMIN}),
+    ("entries", "/knowledge-base/entries", True, {_ADMIN}),
     ("sources", "/knowledge-base/sources", True, {_ADMIN}),
     ("analytics", "/analytics", False, {_ADMIN, _OFFICER, _ANALYST}),
     ("district_map", "/district-map", False, {_ADMIN, _OFFICER, _ANALYST}),
     ("cases", "/cases", False, {_OFFICER}),
     ("feedback", "/feedback", False, {_ADMIN}),
     ("models", "/models", False, {_ADMIN}),
-    ("users", "/users", False, {_ADMIN}),
+    ("users", "/users", True, {_ADMIN}),
 ]
 
 

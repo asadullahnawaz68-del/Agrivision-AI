@@ -1,10 +1,16 @@
+import json
 from datetime import datetime
+from pathlib import Path
 from typing import Literal
 
 import phonenumbers
 from pydantic import BaseModel, ConfigDict, EmailStr, Field, field_validator, model_validator
 
 from app.core.security import Role
+
+_LIST = json.loads((Path(__file__).parent / "districts.json").read_text(encoding="utf-8"))
+# The app has the same list in mobile/assets/districts.json. Change both together.
+DISTRICTS = {district["id"] for district in _LIST}
 
 
 class _Input(BaseModel):
@@ -18,6 +24,34 @@ class RegisterIn(_Input):
     language: Literal["ur", "en"] = "ur"
 
 
+class ProfileIn(_Input):
+    """AM-05: only the fields that are sent are changed."""
+
+    name: str | None = Field(default=None, min_length=2, max_length=80)
+    language: Literal["ur", "en"] | None = None
+    district: str | None = None
+    main_crops: list[str] | None = Field(default=None, max_length=10)
+
+    @field_validator("name", "language", "main_crops")
+    @classmethod
+    def cannot_be_removed(cls, value):
+        # This runs only for a field that was sent.
+        if value is None:
+            raise ValueError("this cannot be empty")
+        return value
+
+    @field_validator("district")
+    @classmethod
+    def must_be_in_the_list(cls, value: str | None) -> str | None:
+        if value is not None and value not in DISTRICTS:
+            raise ValueError("choose a district from the list")
+        return value
+
+
+class RoleIn(_Input):
+    role: Role
+
+
 class UserOut(BaseModel):
     user_id: str
     name: str
@@ -25,6 +59,9 @@ class UserOut(BaseModel):
     email: str | None
     role: Role
     language: str
+    district: str | None
+    main_crops: list[str]
+    active: bool
     created_at: datetime
 
     @classmethod
@@ -36,8 +73,16 @@ class UserOut(BaseModel):
             email=doc.get("email"),
             role=doc["role"],
             language=doc["language"],
+            district=doc.get("district"),
+            main_crops=doc.get("main_crops", []),
+            active=doc["active"],
             created_at=doc["created_at"],
         )
+
+
+class UserPage(BaseModel):
+    users: list[UserOut]
+    total: int
 
 
 class ConsentIn(_Input):

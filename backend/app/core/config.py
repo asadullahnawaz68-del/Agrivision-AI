@@ -16,6 +16,13 @@ class Settings(BaseSettings):
     firebase_project_id: str = "demo-agrivision"
     firebase_auth_emulator_host: str | None = None
     cors_origins: list[str] = ["http://localhost:3000"]
+    # Google Cloud Storage bucket for the photos of farmers who agreed to share them. Without a
+    # bucket they are kept in a folder on this computer, for local development.
+    photo_bucket: str | None = None
+    photo_folder: str = ".photos"
+    # Analyses per minute, for each guest address and for each signed-in user.
+    guest_analysis_limit: int = 10
+    user_analysis_limit: int = 20
     # Requests per minute, per client, on the public account-check endpoint.
     account_check_limit: int = 10
 
@@ -30,6 +37,8 @@ class Settings(BaseSettings):
             raise ValueError("FIREBASE_AUTH_EMULATOR_HOST must not be set in production")
         if self.is_production and "localhost" in self.mongodb_uri:
             raise ValueError("MONGODB_URI must point to MongoDB Atlas in production")
+        if self.is_production and not self.photo_bucket:
+            raise ValueError("PHOTO_BUCKET must be set in production")
         return self
 
 
