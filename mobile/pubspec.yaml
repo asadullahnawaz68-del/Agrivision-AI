@@ -53,6 +53,7 @@ flutter:
   assets:
     - assets/content.json
     - assets/districts.json
+    - assets/diseases/
     - assets/guide/
     - assets/images/
     - assets/leaf_points.bin

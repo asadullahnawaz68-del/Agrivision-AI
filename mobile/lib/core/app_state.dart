@@ -137,9 +137,17 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
     try {
       await _enter(await _api.register(name.trim(), _now.language ?? 'ur'));
     } on ApiFailure catch (e) {
-      // Do not stay half signed in to an account that already exists.
-      if (e.code == 'already_registered') await _auth.signOut();
-      rethrow;
+      if (e.code != 'already_registered') rethrow;
+      // The person just proved that the phone or email is theirs, for example when the first
+      // answer of the server was lost. So their account opens.
+      try {
+        await openProfile();
+      } on ApiFailure catch (own) {
+        if (own.code != 'profile_not_found') rethrow;
+        // Do not stay half signed in to an account that belongs to someone else.
+        await _auth.signOut();
+        throw e;
+      }
     }
   }
 
@@ -200,7 +208,7 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
 
   Future<void> logOut() async {
     // Clear the phone first, so that log-out also works without internet.
-    await ref.read(tokenStoreProvider).clear();
+    await _keepToken(null);
     await _db.writeSetting(_profile, null);
     await _db.writeSetting(_guest, null);
     await _db.setConsentSynced(AppConfig.termsVersion, false);
@@ -210,11 +218,22 @@ class AppStateNotifier extends AsyncNotifier<AppState> {
 
   Future<void> _enter(UserProfile profile) async {
     final token = await _auth.idToken();
-    if (token != null) await ref.read(tokenStoreProvider).save(token);
+    if (token != null) await _keepToken(token);
     await _db.writeSetting(_profile, jsonEncode(profile.toJson()));
     await _db.writeSetting(_guest, null);
     state = AsyncData(_now.copyWith(session: SignedIn(profile)));
     await _syncConsent();
+  }
+
+  /// Some phones cannot use their secure storage. That must not stop a log-in or a log-out:
+  /// Firebase has the session, and requests ask Firebase for the token.
+  Future<void> _keepToken(String? token) async {
+    final store = ref.read(tokenStoreProvider);
+    try {
+      await (token == null ? store.clear() : store.save(token));
+    } on Exception {
+      // Nothing to do: see above.
+    }
   }
 
   /// Sends the accepted terms once. If it fails, the next start tries again.

@@ -774,4 +774,73 @@ class AppTextUr extends AppText {
   String useCrop(String crop) {
     return 'اسے $crop سمجھ کر دیکھیں';
   }
+
+  @override
+  String get diseasesTab => 'بیماریاں';
+
+  @override
+  String get scanTab => 'جانچ';
+
+  @override
+  String get seeAll => 'سب دیکھیں';
+
+  @override
+  String get completeProfile => 'اپنا پروفائل مکمل کریں';
+
+  @override
+  String get completeProfileText => 'اپنا ضلع اور اپنی فصلیں شامل کریں۔';
+
+  @override
+  String get diseaseGuide => 'بیماریوں کی پہچان';
+
+  @override
+  String get diseaseGuideText => 'بیماری پھیلنے سے پہلے علامات پہچانیں۔';
+
+  @override
+  String get recentScans => 'حالیہ جانچ';
+
+  @override
+  String get figureScans => 'کل جانچ';
+
+  @override
+  String get figureMonth => 'اس مہینے';
+
+  @override
+  String get figureCrops => 'فصلیں';
+
+  @override
+  String get howScanTitle => 'آپ کی پہلی جانچ';
+
+  @override
+  String get howScan1 => 'دن کی روشنی میں ایک پتے کی تصویر لیں';
+
+  @override
+  String get howScan2 => 'ایپ تصویر اور فصل چیک کرتی ہے';
+
+  @override
+  String get howScan3 => 'جانچ «میری جانچ» میں محفوظ ہو جاتی ہے';
+
+  @override
+  String get noScansText =>
+      'ایک پتے کی تصویر لیں، وہ تاریخ کے ساتھ یہاں محفوظ ہو جائے گی۔';
+
+  @override
+  String get youGrow => 'آپ کی فصل';
+
+  @override
+  String get allCrops => 'سب';
+
+  @override
+  String get examplePhoto => 'نمونے کی تصویر';
+
+  @override
+  String diseaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count بیماریاں',
+      one: '1 بیماری',
+    );
+    return '$_temp0';
+  }
 }

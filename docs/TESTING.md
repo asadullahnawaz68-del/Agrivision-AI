@@ -33,6 +33,7 @@ check and write down in the report.
 | TID2 Log in and log out | `mobile/test/account_test.dart`, `dashboard/e2e/access.spec.ts` | With the real Firebase project |
 | TID3 Guest | `mobile/test/first_launch_test.dart`, `mobile/test/capture_test.dart` | |
 | TID4 Recover access | `mobile/test/account_test.dart` | The email arrives and the link works |
+| Home screen, disease guide and menu bar | `mobile/test/home_test.dart`, `mobile/test/account_test.dart` | A guest logs in on a real phone and sees their own home |
 | Website, intro, show password and overview | `dashboard/e2e/website.spec.ts`, `backend/tests/test_scan_figures.py` | The 3D intro on a real phone and on a slow computer |
 | Leaf photo on the website | `dashboard/e2e/scan.spec.ts`, `backend/tests/test_photo_checks.py` | The camera on an Android phone, an iPhone and a laptop |
 | TID5 Dashboard by role | `dashboard/e2e/access.spec.ts`, `backend/tests/test_accounts.py` | |

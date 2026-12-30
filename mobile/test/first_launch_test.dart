@@ -78,14 +78,14 @@ void main() {
 
     await phone.skipFirstLaunch(guest: true);
     await phone.open(tester);
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('How the app works'));
     await tester.pumpAndSettle();
     expect(find.text('Find crop diseases with one photo'), findsOneWidget);
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Settings'), findsOneWidget);
   });
 
   testPhone('with animations the intro plays once and can be skipped', (
@@ -136,11 +136,11 @@ void main() {
     expect(find.text('السلام علیکم!'), findsOneWidget);
     expect(direction(), TextDirection.rtl);
 
-    await tester.tap(find.byTooltip('سیٹنگز'));
+    await tester.tap(find.text('سیٹنگز'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('EN'));
     await tester.pumpAndSettle();
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Settings'), findsOneWidget);
 
     await phone.open(tester);
     expect(find.text('Assalam-o-Alaikum!'), findsOneWidget);

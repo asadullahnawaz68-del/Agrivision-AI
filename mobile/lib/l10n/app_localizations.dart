@@ -1503,6 +1503,126 @@ abstract class AppText {
   /// In en, this message translates to:
   /// **'Check it as {crop}'**
   String useCrop(String crop);
+
+  /// No description provided for @diseasesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Diseases'**
+  String get diseasesTab;
+
+  /// No description provided for @scanTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get scanTab;
+
+  /// No description provided for @seeAll.
+  ///
+  /// In en, this message translates to:
+  /// **'See all'**
+  String get seeAll;
+
+  /// No description provided for @completeProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete your profile'**
+  String get completeProfile;
+
+  /// No description provided for @completeProfileText.
+  ///
+  /// In en, this message translates to:
+  /// **'Add your district and the crops you grow.'**
+  String get completeProfileText;
+
+  /// No description provided for @diseaseGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Disease guide'**
+  String get diseaseGuide;
+
+  /// No description provided for @diseaseGuideText.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn the signs before a disease spreads.'**
+  String get diseaseGuideText;
+
+  /// No description provided for @recentScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent scans'**
+  String get recentScans;
+
+  /// No description provided for @figureScans.
+  ///
+  /// In en, this message translates to:
+  /// **'Scans'**
+  String get figureScans;
+
+  /// No description provided for @figureMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'This month'**
+  String get figureMonth;
+
+  /// No description provided for @figureCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Crops'**
+  String get figureCrops;
+
+  /// No description provided for @howScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first scan'**
+  String get howScanTitle;
+
+  /// No description provided for @howScan1.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph one leaf in daylight'**
+  String get howScan1;
+
+  /// No description provided for @howScan2.
+  ///
+  /// In en, this message translates to:
+  /// **'The app checks the photo and the crop'**
+  String get howScan2;
+
+  /// No description provided for @howScan3.
+  ///
+  /// In en, this message translates to:
+  /// **'The scan is saved in My scans'**
+  String get howScan3;
+
+  /// No description provided for @noScansText.
+  ///
+  /// In en, this message translates to:
+  /// **'Photograph one leaf, and it is saved here with its date.'**
+  String get noScansText;
+
+  /// No description provided for @youGrow.
+  ///
+  /// In en, this message translates to:
+  /// **'You grow this'**
+  String get youGrow;
+
+  /// No description provided for @allCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'All'**
+  String get allCrops;
+
+  /// No description provided for @examplePhoto.
+  ///
+  /// In en, this message translates to:
+  /// **'Example photo'**
+  String get examplePhoto;
+
+  /// No description provided for @diseaseCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 disease} other{{count} diseases}}'**
+  String diseaseCount(int count);
 }
 
 class _AppTextDelegate extends LocalizationsDelegate<AppText> {

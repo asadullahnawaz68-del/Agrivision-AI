@@ -317,5 +317,32 @@
         "type": "String"
       }
     }
+  },
+  "diseasesTab": "Diseases",
+  "scanTab": "Scan",
+  "seeAll": "See all",
+  "completeProfile": "Complete your profile",
+  "completeProfileText": "Add your district and the crops you grow.",
+  "diseaseGuide": "Disease guide",
+  "diseaseGuideText": "Learn the signs before a disease spreads.",
+  "recentScans": "Recent scans",
+  "figureScans": "Scans",
+  "figureMonth": "This month",
+  "figureCrops": "Crops",
+  "howScanTitle": "Your first scan",
+  "howScan1": "Photograph one leaf in daylight",
+  "howScan2": "The app checks the photo and the crop",
+  "howScan3": "The scan is saved in My scans",
+  "noScansText": "Photograph one leaf, and it is saved here with its date.",
+  "youGrow": "You grow this",
+  "allCrops": "All",
+  "examplePhoto": "Example photo",
+  "diseaseCount": "{count, plural, =1{1 disease} other{{count} diseases}}",
+  "@diseaseCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
   }
 }

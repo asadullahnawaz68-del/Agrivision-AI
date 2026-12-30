@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../core/providers.dart';
 import '../../widgets/common.dart';
+import '../../widgets/disease_photo.dart';
 
 /// PID31 (DD-04): symptoms, cause and spread with their source, from the phone.
 class DiseaseScreen extends ConsumerWidget {
@@ -28,8 +29,16 @@ class DiseaseScreen extends ConsumerWidget {
     return AppPage(
       title: t.aboutDisease,
       children: [
-        if (disease != null)
+        if (disease != null) ...[
+          ClipRRect(
+            borderRadius: BorderRadius.circular(24),
+            child: SizedBox(height: 220, child: DiseasePhoto(diseaseId)),
+          ),
+          Text(t.examplePhoto, style: context.text.bodySmall),
+          const SizedBox(height: 8),
           Text(disease.name(language), style: context.text.headlineSmall),
+          Text(content!.cropName(disease.cropId, language)),
+        ],
         const SizedBox(height: 12),
         if (content != null && parts.isEmpty) Text(t.noDescription),
         for (final (icon, title, text) in parts) ...[

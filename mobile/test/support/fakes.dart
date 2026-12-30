@@ -18,7 +18,7 @@ import 'package:agrivision/features/capture/photo_actions.dart';
 import 'package:agrivision/widgets/common.dart';
 import 'package:drift/drift.dart' show driftRuntimeOptions;
 import 'package:drift/native.dart';
-import 'package:flutter/services.dart' show rootBundle;
+import 'package:flutter/services.dart' show PlatformException, rootBundle;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -167,9 +167,13 @@ class FakeServer {
 
 class FakeTokenStore implements TokenStore {
   String? token;
+  bool broken = false;
 
   @override
-  Future<void> save(String token) async => this.token = token;
+  Future<void> save(String token) async {
+    if (broken) throw PlatformException(code: 'Exception encountered');
+    this.token = token;
+  }
 
   @override
   Future<void> clear() async => token = null;

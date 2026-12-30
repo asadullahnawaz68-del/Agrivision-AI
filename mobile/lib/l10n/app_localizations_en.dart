@@ -773,4 +773,73 @@ class AppTextEn extends AppText {
   String useCrop(String crop) {
     return 'Check it as $crop';
   }
+
+  @override
+  String get diseasesTab => 'Diseases';
+
+  @override
+  String get scanTab => 'Scan';
+
+  @override
+  String get seeAll => 'See all';
+
+  @override
+  String get completeProfile => 'Complete your profile';
+
+  @override
+  String get completeProfileText => 'Add your district and the crops you grow.';
+
+  @override
+  String get diseaseGuide => 'Disease guide';
+
+  @override
+  String get diseaseGuideText => 'Learn the signs before a disease spreads.';
+
+  @override
+  String get recentScans => 'Recent scans';
+
+  @override
+  String get figureScans => 'Scans';
+
+  @override
+  String get figureMonth => 'This month';
+
+  @override
+  String get figureCrops => 'Crops';
+
+  @override
+  String get howScanTitle => 'Your first scan';
+
+  @override
+  String get howScan1 => 'Photograph one leaf in daylight';
+
+  @override
+  String get howScan2 => 'The app checks the photo and the crop';
+
+  @override
+  String get howScan3 => 'The scan is saved in My scans';
+
+  @override
+  String get noScansText =>
+      'Photograph one leaf, and it is saved here with its date.';
+
+  @override
+  String get youGrow => 'You grow this';
+
+  @override
+  String get allCrops => 'All';
+
+  @override
+  String get examplePhoto => 'Example photo';
+
+  @override
+  String diseaseCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count diseases',
+      one: '1 disease',
+    );
+    return '$_temp0';
+  }
 }
