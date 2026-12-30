@@ -8,7 +8,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Protocol
 
-from google.cloud import storage
+import boto3
 
 from app.core.config import get_settings
 
@@ -37,20 +37,25 @@ class FolderStorage:
 
 
 class BucketStorage:
-    """A private Google Cloud Storage bucket."""
+    """A private S3 bucket."""
 
-    def __init__(self, bucket: storage.Bucket):
+    def __init__(self, s3, bucket: str):
+        self._s3 = s3
         self._bucket = bucket
 
     def save(self, user_id: str, name: str, jpeg: bytes) -> str:
         path = f"{user_id}/{name}"
-        self._bucket.blob(path).upload_from_string(jpeg, content_type="image/jpeg")
+        self._s3.put_object(Bucket=self._bucket, Key=path, Body=jpeg, ContentType="image/jpeg")
         return path
 
     def delete_folder(self, user_id: str) -> None:
         # The slash matters: "ab" must not delete the photos of "abc".
-        for blob in self._bucket.list_blobs(prefix=f"{user_id}/"):
-            blob.delete()
+        pages = self._s3.get_paginator("list_objects_v2").paginate(
+            Bucket=self._bucket, Prefix=f"{user_id}/"
+        )
+        for page in pages:
+            for photo in page.get("Contents", []):
+                self._s3.delete_object(Bucket=self._bucket, Key=photo["Key"])
 
 
 @lru_cache
@@ -58,5 +63,5 @@ def get_photo_storage() -> PhotoStorage:
     """FastAPI dependency."""
     settings = get_settings()
     if settings.photo_bucket:
-        return BucketStorage(storage.Client().bucket(settings.photo_bucket))
+        return BucketStorage(boto3.client("s3"), settings.photo_bucket)
     return FolderStorage(Path(settings.photo_folder))

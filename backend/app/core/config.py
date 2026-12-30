@@ -1,8 +1,9 @@
-"""Settings, read from environment variables (Secret Manager in production)."""
+"""Settings, read from environment variables, and on AWS the secrets from Parameter Store."""
 
 from functools import lru_cache
 from typing import Literal
 
+import boto3
 from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
@@ -15,8 +16,11 @@ class Settings(BaseSettings):
     mongodb_db: str = "agrivision"
     firebase_project_id: str = "demo-agrivision"
     firebase_auth_emulator_host: str | None = None
+    # The service account key as JSON. AWS is outside Google Cloud, so the API needs it there to
+    # see that a sign-in was revoked and to delete the sign-in of a farmer.
+    firebase_service_account: str | None = None
     cors_origins: list[str] = ["http://localhost:3000"]
-    # Google Cloud Storage bucket for the photos of farmers who agreed to share them. Without a
+    # S3 bucket for the photos of farmers who agreed to share them. Without a
     # bucket they are kept in a folder on this computer, for local development.
     photo_bucket: str | None = None
     photo_folder: str = ".photos"
@@ -42,6 +46,20 @@ class Settings(BaseSettings):
         return self
 
 
+class _Aws(BaseSettings):
+    """Set only on AWS: the start of the names in Parameter Store, for example /agrivision/."""
+
+    ssm_prefix: str | None = None
+
+
+def read_secrets(ssm, prefix: str) -> dict[str, str]:
+    """`/agrivision/mongodb_uri` becomes the setting `mongodb_uri`."""
+    pages = ssm.get_paginator("get_parameters_by_path").paginate(Path=prefix, WithDecryption=True)
+    found = [parameter for page in pages for parameter in page["Parameters"]]
+    return {p["Name"].removeprefix(prefix): p["Value"] for p in found}
+
+
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    prefix = _Aws().ssm_prefix
+    return Settings(**(read_secrets(boto3.client("ssm"), prefix) if prefix else {}))

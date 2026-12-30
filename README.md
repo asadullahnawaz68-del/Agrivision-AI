@@ -44,6 +44,6 @@ and write advice entries. The advice itself is shown to farmers in Sprint 3.
   (`ml/severity/ANNOTATION_GUIDE.md`).
 - The detection time (NFR-01) was not measured on a real phone.
 - The pictures in the photo guide (`mobile/assets/guide/`) are drawings. Replace them with photos.
-- Nothing was tested with a real Firebase, Atlas or Google Cloud account.
+- Nothing was tested with a real Firebase, Atlas or AWS account.
 - The leaf check and the blur and light limits need a test with photos from real phones in Punjab.
 - An agriculture expert should check the disease descriptions and the Urdu texts.
