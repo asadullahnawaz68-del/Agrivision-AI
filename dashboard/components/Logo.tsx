@@ -9,6 +9,7 @@ export function Logo() {
           strokeLinecap="round"
         />
         <path d="M30 10c-12 0-19 5-19 12 0 5 3 8 7 8 8 0 12-8 12-20Z" fill="currentColor" />
+        <path d="M11 32c3-7 7-12 13-16" stroke="var(--vein, #0a1f13)" strokeWidth="1.8" strokeLinecap="round" />
       </svg>
       AgriVision AI
     </span>

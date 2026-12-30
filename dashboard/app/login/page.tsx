@@ -2,10 +2,14 @@
 
 import { FirebaseError } from "firebase/app";
 import { sendPasswordResetEmail, signInWithEmailAndPassword } from "firebase/auth";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
+import { Icon } from "@/components/Icon";
 import { Logo } from "@/components/Logo";
+import { PasswordInput } from "@/components/PasswordInput";
+import { WheatScene } from "@/components/WheatScene";
 import { firebaseAuth } from "@/lib/firebase";
 import { useSession } from "@/lib/session";
 
@@ -29,11 +33,13 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [info, setInfo] = useState("");
   const [busy, setBusy] = useState(false);
+  const [capsLock, setCapsLock] = useState(false);
+  const [morning, setMorning] = useState(false);
 
   // Every signed-in state is shown by the dashboard layout, including "access denied".
   const signedIn = state.status !== "loading" && state.status !== "signed-out";
   useEffect(() => {
-    if (signedIn) router.replace("/");
+    if (signedIn) router.replace("/overview");
   }, [signedIn, router]);
 
   async function signIn(event: FormEvent) {
@@ -65,38 +71,39 @@ export default function LoginPage() {
   return (
     <main className="login">
       <section className="login-side">
-        <Logo />
-        <h1>Crop disease insights for Punjab</h1>
-        <p>See where diseases are spreading, publish verified advice and support farmers sooner.</p>
+        <WheatScene morning={morning} />
+        <Link href="/" aria-label="AgriVision AI website"><Logo /></Link>
+        <div>
+          <h1>Crop disease insights, worldwide</h1>
+          <p>See where diseases are spreading, publish verified advice and support farmers sooner.</p>
+        </div>
       </section>
       <section className="login-main">
-        <form className="card" onSubmit={signIn}>
+        <form onSubmit={signIn}>
           <h2>Sign in</h2>
           <p className="muted">Use your dashboard account.</p>
-          <label>
-            Email
+          <div className="field">
+            <Icon name="mail" />
             <input
-              type="email"
-              autoComplete="username"
-              required
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
+              id="email" type="email" autoComplete="username" placeholder=" " required
+              value={email} onChange={(e) => setEmail(e.target.value)}
             />
-          </label>
-          <label>
-            Password
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
+            <label htmlFor="email">Email</label>
+          </div>
+          <div className="field">
+            <Icon name="lock" />
+            <PasswordInput
+              id="password" autoComplete="current-password" placeholder=" " required
+              value={password} onChange={(e) => setPassword(e.target.value)} onShow={setMorning}
+              onKeyUp={(e) => setCapsLock(e.getModifierState("CapsLock"))}
             />
-          </label>
-          {error && <p className="error" role="alert">{error}</p>}
+            <label htmlFor="password">Password</label>
+          </div>
+          {capsLock && <p className="muted small" role="status">Caps Lock is on.</p>}
+          {error && <p className="error shake" role="alert">{error}</p>}
           {info && <p className="info" role="status">{info}</p>}
           <button className="primary" disabled={busy}>
-            {busy ? "Signing in…" : "Sign in"}
+            {busy ? <><i className="spinner" />Signing in…</> : "Sign in"}
           </button>
           <button type="button" className="text" onClick={resetPassword}>
             Forgot password?

@@ -70,7 +70,8 @@ copy .env.example .env.local      (Mac and Linux: cp)
 npm run dev
 ```
 
-Open http://localhost:3000 and sign in as the administrator.
+Open http://localhost:3000 for the public website, and http://localhost:3000/login to sign in as
+the administrator.
 
 ## 4. Android app
 

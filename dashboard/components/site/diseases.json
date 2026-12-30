@@ -1,0 +1,58 @@
+[
+ {
+  "image": "wheat_rust",
+  "crop": "Wheat",
+  "name": "Leaf rust",
+  "nameUr": "بھوری کنگی",
+  "look": "Small round or slightly oval spots with orange to orange-brown powder, scattered mostly on the upper side of the leaf."
+ },
+ {
+  "image": "wheat_stripe",
+  "crop": "Wheat",
+  "name": "Stripe rust",
+  "nameUr": "زرد کنگی",
+  "look": "Yellow to orange-yellow powdery spots that form narrow stripes along the leaf."
+ },
+ {
+  "image": "wheat_septoria",
+  "crop": "Wheat",
+  "name": "Septoria leaf blotch",
+  "nameUr": "سیپٹوریا پتوں کے دھبے",
+  "look": "Long, irregular yellowish spots that turn pale straw-coloured in the middle, often with small black dots inside."
+ },
+ {
+  "image": "rice_blast",
+  "crop": "Rice",
+  "name": "Blast",
+  "nameUr": "دھان کا بلاسٹ",
+  "look": "Oval or diamond-shaped spots, 5 to 15 mm long, with dark edges and often a yellow ring."
+ },
+ {
+  "image": "rice_brown",
+  "crop": "Rice",
+  "name": "Brown spot",
+  "nameUr": "بھورے دھبے",
+  "look": "Round to oval dark brown spots, up to 10 mm long."
+ },
+ {
+  "image": "rice_blight",
+  "crop": "Rice",
+  "name": "Bacterial leaf blight",
+  "nameUr": "پتوں کا جراثیمی جھلساؤ",
+  "look": "Pale yellow streaks that start at the tip and edges of the leaf and move down."
+ },
+ {
+  "image": "cotton_curl",
+  "crop": "Cotton",
+  "name": "Leaf curl",
+  "nameUr": "پتا مروڑ وائرس",
+  "look": "Leaves curl, the veins get thick, and small leaf-like growths appear under the leaf."
+ },
+ {
+  "image": "cotton_blight",
+  "crop": "Cotton",
+  "name": "Bacterial blight",
+  "nameUr": "کپاس کا جراثیمی جھلساؤ",
+  "look": "Spots with corners, because the small veins stop them, with a red to brown edge and sometimes a yellow ring."
+ }
+]
