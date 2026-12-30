@@ -1,0 +1,151 @@
+{
+  "version": "1.0.0",
+  "labels": [
+    "cotton",
+    "rice",
+    "wheat",
+    "other"
+  ],
+  "input_size": 224,
+  "threshold": 0.78,
+  "exported_on": "2026-12-28",
+  "test": {
+    "rejection_rate": 0.9961,
+    "acceptance_rate": 0.9373,
+    "accepted_with_right_crop": 0.9316,
+    "leaf_photos": 2441,
+    "other_photos": 1775
+  },
+  "datasets": {
+    "test": {
+      "background": {
+        "label": "other",
+        "photos": 100,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "cotton_leaf_images": {
+        "label": "cotton",
+        "photos": 40,
+        "accepted": 0.9,
+        "correct": 0.9
+      },
+      "cotton_pakistan": {
+        "label": "cotton",
+        "photos": 540,
+        "accepted": 0.9593,
+        "correct": 0.9593
+      },
+      "dhan_shomadhan": {
+        "label": "rice",
+        "photos": 100,
+        "accepted": 0.86,
+        "correct": 0.86
+      },
+      "everyday_photos": {
+        "label": "other",
+        "photos": 180,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "fruit_leaves": {
+        "label": "other",
+        "photos": 120,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "maize_plantvillage": {
+        "label": "other",
+        "photos": 210,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "other_crops_white": {
+        "label": "other",
+        "photos": 225,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "plantvillage_other_crops": {
+        "label": "other",
+        "photos": 600,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "rice_field_gazipur": {
+        "label": "rice",
+        "photos": 330,
+        "accepted": 0.9848,
+        "correct": 0.9818
+      },
+      "rice_leaf_bd": {
+        "label": "rice",
+        "photos": 460,
+        "accepted": 0.9826,
+        "correct": 0.9804
+      },
+      "rice_samples": {
+        "label": "rice",
+        "photos": 600,
+        "accepted": 0.8383,
+        "correct": 0.8183
+      },
+      "sar_cld_2024": {
+        "label": "cotton",
+        "photos": 214,
+        "accepted": 0.986,
+        "correct": 0.986
+      },
+      "sugarcane": {
+        "label": "other",
+        "photos": 100,
+        "accepted": 0.0,
+        "correct": 1.0
+      },
+      "tomato_chilli_papaya": {
+        "label": "other",
+        "photos": 240,
+        "accepted": 0.0292,
+        "correct": 0.9708
+      },
+      "wheat_bd": {
+        "label": "wheat",
+        "photos": 120,
+        "accepted": 1.0,
+        "correct": 1.0
+      },
+      "wheat_leaf_dataset": {
+        "label": "wheat",
+        "photos": 37,
+        "accepted": 1.0,
+        "correct": 1.0
+      }
+    },
+    "external": {
+      "maize_bd": {
+        "label": "other",
+        "photos": 994,
+        "accepted": 0.1066,
+        "correct": 0.8934
+      },
+      "rice_field_bd": {
+        "label": "rice",
+        "photos": 1560,
+        "accepted": 0.8423,
+        "correct": 0.7237
+      },
+      "solanaceae_sikkim": {
+        "label": "other",
+        "photos": 362,
+        "accepted": 0.058,
+        "correct": 0.942
+      },
+      "sugarcane_2": {
+        "label": "other",
+        "photos": 840,
+        "accepted": 0.4679,
+        "correct": 0.5321
+      }
+    }
+  }
+}
