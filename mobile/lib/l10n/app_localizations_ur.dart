@@ -40,6 +40,18 @@ class AppTextUr extends AppText {
   String get languageLater => 'آپ زبان بعد میں سیٹنگز سے بدل سکتے ہیں۔';
 
   @override
+  String get introCrops => 'گندم۔ دھان۔ کپاس۔';
+
+  @override
+  String get introWorld => 'دنیا بھر کے کھیت';
+
+  @override
+  String get introLeaf => 'ایک پتے کی ایک تصویر';
+
+  @override
+  String get introFound => 'بیماری کی پہچان';
+
+  @override
   String get onboarding1Title => 'ایک تصویر سے فصل کی بیماری پہچانیں';
 
   @override

@@ -154,6 +154,30 @@ abstract class AppText {
   /// **'You can change this later in Settings.'**
   String get languageLater;
 
+  /// No description provided for @introCrops.
+  ///
+  /// In en, this message translates to:
+  /// **'Wheat. Rice. Cotton.'**
+  String get introCrops;
+
+  /// No description provided for @introWorld.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields around the world'**
+  String get introWorld;
+
+  /// No description provided for @introLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'One photo of one leaf'**
+  String get introLeaf;
+
+  /// No description provided for @introFound.
+  ///
+  /// In en, this message translates to:
+  /// **'The disease, found'**
+  String get introFound;
+
   /// No description provided for @onboarding1Title.
   ///
   /// In en, this message translates to:

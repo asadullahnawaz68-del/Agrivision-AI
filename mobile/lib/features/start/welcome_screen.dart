@@ -3,8 +3,11 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/app_state.dart';
+import '../../core/theme.dart';
 import '../../widgets/common.dart';
+import '../../widgets/leaf_stage.dart';
 import '../../widgets/logo.dart';
+import '../../widgets/sheet_page.dart';
 
 /// PID7: sign up, log in or continue as guest (AM-01, AM-02, AM-03).
 class WelcomeScreen extends ConsumerWidget {
@@ -13,8 +16,21 @@ class WelcomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = context.t;
-    return AppPage(
-      actions: const [LanguageToggle()],
+    return SheetPage(
+      pictureShare: 0.4,
+      picture: const NightBackground(
+        child: LeafStage(pose: LeafPose(scale: 0.98, y: 0.08), scanning: true),
+      ),
+      header: const Align(
+        alignment: Alignment.topCenter,
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Logo(size: 44, color: Colors.white),
+            LanguageToggle(onDark: true),
+          ],
+        ),
+      ),
       buttons: [
         FilledButton(
           onPressed: () => context.push('/sign-up'),
@@ -34,14 +50,14 @@ class WelcomeScreen extends ConsumerWidget {
           textAlign: TextAlign.center,
         ),
       ],
-      children: [
-        const SizedBox(height: 24),
-        const Center(child: Logo(size: 120)),
-        const SizedBox(height: 24),
-        Text(t.welcomeTitle, style: context.text.headlineSmall),
-        const SizedBox(height: 8),
-        Text(t.welcomeText),
-      ],
+      sheet: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 28, 20, 8),
+        children: [
+          Text(t.welcomeTitle, style: context.text.headlineSmall),
+          const SizedBox(height: 8),
+          Text(t.welcomeText, style: const TextStyle(color: AppColors.muted)),
+        ],
+      ),
     );
   }
 }

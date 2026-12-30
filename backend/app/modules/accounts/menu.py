@@ -12,7 +12,7 @@ _ANALYST = Role.ANALYST
 
 # key, path, available in this sprint, roles
 _PAGES = [
-    ("overview", "/", True, {_ADMIN, _OFFICER, _ANALYST}),
+    ("overview", "/overview", True, {_ADMIN, _OFFICER, _ANALYST}),
     ("crops", "/knowledge-base/crops", True, {_ADMIN}),
     ("diseases", "/knowledge-base/diseases", True, {_ADMIN}),
     ("entries", "/knowledge-base/entries", True, {_ADMIN}),

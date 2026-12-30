@@ -188,6 +188,10 @@ void testPhone(
       ..physicalSize = const Size(1080, 2400)
       ..devicePixelRatio = 3;
     addTearDown(tester.view.reset);
+    // The moving pictures never settle, so the phone is set to show no animations.
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures(disableAnimations: true);
+    addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
     driftRuntimeOptions.dontWarnAboutMultipleDatabases = true;
     // A cached asset belongs to the clock of the previous test and would never arrive.
     rootBundle.clear();

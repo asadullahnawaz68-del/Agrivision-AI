@@ -174,7 +174,9 @@ class IconLine extends StatelessWidget {
 
 /// EN | اردو
 class LanguageToggle extends ConsumerWidget {
-  const LanguageToggle({super.key});
+  const LanguageToggle({super.key, this.onDark = false});
+
+  final bool onDark;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -182,6 +184,14 @@ class LanguageToggle extends ConsumerWidget {
       padding: const EdgeInsets.symmetric(horizontal: 12),
       child: SegmentedButton<String>(
         showSelectedIcon: false,
+        style: onDark
+            ? SegmentedButton.styleFrom(
+                foregroundColor: Colors.white,
+                side: const BorderSide(color: Colors.white54),
+                selectedBackgroundColor: Colors.white,
+                selectedForegroundColor: AppColors.greenDark,
+              )
+            : null,
         segments: const [
           ButtonSegment(value: 'en', label: Text('EN')),
           ButtonSegment(
