@@ -830,7 +830,7 @@ class AppTextEn extends AppText {
   String get allCrops => 'All';
 
   @override
-  String get examplePhoto => 'Example photo';
+  String get examplePhoto => 'Example picture';
 
   @override
   String diseaseCount(int count) {

@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Blast'));
     await tester.pumpAndSettle();
     expect(find.text('Symptoms'), findsOneWidget);
-    expect(find.text('Example photo'), findsOneWidget);
+    expect(find.text('Example picture'), findsOneWidget);
   });
 
   for (final language in ['en', 'ur']) {

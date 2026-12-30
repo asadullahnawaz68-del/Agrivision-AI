@@ -336,7 +336,7 @@
   "noScansText": "Photograph one leaf, and it is saved here with its date.",
   "youGrow": "You grow this",
   "allCrops": "All",
-  "examplePhoto": "Example photo",
+  "examplePhoto": "Example picture",
   "diseaseCount": "{count, plural, =1{1 disease} other{{count} diseases}}",
   "@diseaseCount": {
     "placeholders": {

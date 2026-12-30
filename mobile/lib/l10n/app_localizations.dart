@@ -1615,7 +1615,7 @@ abstract class AppText {
   /// No description provided for @examplePhoto.
   ///
   /// In en, this message translates to:
-  /// **'Example photo'**
+  /// **'Example picture'**
   String get examplePhoto;
 
   /// No description provided for @diseaseCount.
