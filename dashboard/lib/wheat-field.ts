@@ -7,7 +7,6 @@ type Row = { depth: number; size: number; stalks: Stalk[] };
 type Layer = { sky: HTMLCanvasElement; land: HTMLCanvasElement };
 
 const HORIZON = 0.62;
-const SUN = 0.86;
 const ROWS = 7;
 const STEMS = ["#a8a848", "#93a03c", "#7d9634", "#6a8b2e", "#578028", "#457423", "#35671e"];
 
@@ -73,7 +72,10 @@ export class WheatField {
   private visible = false;
   private frame = 0;
 
-  constructor(private readonly canvas: HTMLCanvasElement) {
+  constructor(
+    private readonly canvas: HTMLCanvasElement,
+    private readonly sun = 0.86,
+  ) {
     this.c = context(canvas);
     const size = new ResizeObserver(() => this.resize());
     size.observe(canvas);
@@ -207,7 +209,7 @@ export class WheatField {
     c.globalAlpha = 1;
     c.fillStyle = shade;
     c.fillRect(0, 0, w, h);
-    this.drawSun(w * SUN, horizon + h * 0.03 - day * h * 0.34);
+    this.drawSun(w * this.sun, horizon + h * 0.03 - day * h * 0.34);
     c.drawImage(dusk.land, 0, 0, w, h);
     c.globalAlpha = day;
     c.drawImage(morning.land, 0, 0, w, h);

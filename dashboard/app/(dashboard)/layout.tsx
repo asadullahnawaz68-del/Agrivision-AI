@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useEffect, type ReactNode } from "react";
+import { Fragment, useEffect, useLayoutEffect, useRef, type ReactNode } from "react";
 
 import { Icon, isIcon } from "@/components/Icon";
+import { Avatar } from "@/components/dashboard/Avatar";
 import { Logo } from "@/components/Logo";
 import { Notice } from "@/components/Notice";
 import { Search } from "@/components/Search";
@@ -24,10 +25,19 @@ const MENU_LABELS: Record<string, string> = {
   users: "Users",
 };
 
-function initials(name: string): string {
-  const words = name.trim().split(/\s+/);
-  return [words[0], words.length > 1 ? words.at(-1) : ""].map((word) => word?.[0] ?? "").join("");
-}
+/** A small title stands above the first page of each group. */
+const GROUPS: Record<string, string> = {
+  crops: "Knowledge base",
+  diseases: "Knowledge base",
+  entries: "Knowledge base",
+  sources: "Knowledge base",
+  analytics: "Insights",
+  district_map: "Insights",
+  cases: "Insights",
+  feedback: "Insights",
+  models: "Insights",
+  users: "Administration",
+};
 
 /** Guards every dashboard page and draws the menu that the API returned for the role. */
 export default function DashboardLayout({ children }: { children: ReactNode }) {
@@ -35,6 +45,16 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
   const signedOut = state.status === "signed-out";
+  const nav = useRef<HTMLElement>(null);
+
+  // Tells the style where the open page is in the menu, so that the light can slide there.
+  useLayoutEffect(() => {
+    const open = nav.current?.querySelector<HTMLElement>("[aria-current]");
+    nav.current?.style.setProperty("--here", `${open?.offsetTop ?? 0}px`);
+    nav.current?.style.setProperty("--here-size", `${open?.offsetHeight ?? 0}px`);
+    // On a phone the menu is a row that scrolls sideways.
+    nav.current?.scrollTo({ left: (open?.offsetLeft ?? 0) - 60 });
+  }, [pathname, state]);
 
   useEffect(() => {
     if (signedOut) router.replace("/login");
@@ -77,27 +97,28 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
     <div className="shell">
       <aside>
         <Logo />
-        <nav aria-label="Main menu">
-          {menu.map((item) =>
-            item.available ? (
-              <Link
-                key={item.key}
-                href={item.path}
-                aria-current={item.path === pathname ? "page" : undefined}
-              >
-                {isIcon(item.key) && <Icon name={item.key} />}
-                {MENU_LABELS[item.key] ?? item.key}
-              </Link>
-            ) : (
-              <span key={item.key} className="planned">
-                {isIcon(item.key) && <Icon name={item.key} />}
-                {MENU_LABELS[item.key] ?? item.key} <small>Soon</small>
-              </span>
-            ),
-          )}
+        <nav aria-label="Main menu" ref={nav}>
+          {menu.map((item, i) => (
+            <Fragment key={item.key}>
+              {GROUPS[item.key] && GROUPS[item.key] !== GROUPS[menu[i - 1]?.key ?? ""] && (
+                <h2>{GROUPS[item.key]}</h2>
+              )}
+              {item.available ? (
+                <Link href={item.path} aria-current={item.path === pathname ? "page" : undefined}>
+                  {isIcon(item.key) && <Icon name={item.key} />}
+                  {MENU_LABELS[item.key] ?? item.key}
+                </Link>
+              ) : (
+                <span className="planned">
+                  {isIcon(item.key) && <Icon name={item.key} />}
+                  {MENU_LABELS[item.key] ?? item.key} <small>Soon</small>
+                </span>
+              )}
+            </Fragment>
+          ))}
         </nav>
         <div className="account">
-          <b aria-hidden="true">{initials(user.name)}</b>
+          <Avatar name={user.name} />
           <div>
             <strong>{user.name}</strong>
             <small>{ROLE_LABELS[user.role]}</small>

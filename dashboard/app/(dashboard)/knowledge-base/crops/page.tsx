@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { Loading } from "@/components/dashboard/Loading";
+import { PageHead } from "@/components/dashboard/PageHead";
+import { Icon } from "@/components/Icon";
 import { Drawer } from "@/components/knowledge-base/Drawer";
 import styles from "@/components/knowledge-base/kb.module.css";
 import { api } from "@/lib/api";
@@ -36,14 +39,16 @@ export default function CropsPage() {
 
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h1>Crops</h1>
-          <p className="muted">Changes reach the app with its next content update.</p>
-        </div>
-        <button className="primary" onClick={() => setEditing("new")}>Add crop</button>
-      </div>
+      <PageHead
+        icon="crops" title="Crops"
+        note="Changes reach the app with its next content update."
+      >
+        <button className="primary" onClick={() => setEditing("new")}>
+          <Icon name="add" />Add crop
+        </button>
+      </PageHead>
       {(error || problem) && <p className="error" role="alert">{error || problem}</p>}
+      {!items && !error && <Loading />}
       {items && (
         <div className={styles.wrap}>
           <table>
@@ -53,7 +58,11 @@ export default function CropsPage() {
             <tbody>
               {items.map((crop) => (
                 <tr key={crop.crop_id}>
-                  <td>{crop.name_en}</td>
+                  <td>
+                    <div className={styles.named}>
+                      <span className="tile"><Icon name="crops" /></span>{crop.name_en}
+                    </div>
+                  </td>
                   <td><span dir="rtl" lang="ur">{crop.name_ur}</span></td>
                   <td>{crop.phase}</td>
                   <td>

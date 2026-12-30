@@ -14,6 +14,12 @@ const config: NextConfig = {
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
         ],
       },
+      {
+        // Without this the browser asks for every picture again on each visit. After a change to
+        // one of these files, give it a new name, because browsers keep the old one for a week.
+        source: "/site/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
     ];
   },
 };

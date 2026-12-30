@@ -217,7 +217,7 @@ export function Story() {
             and explains the result in Urdu and English.
           </p>
           <div className="row">
-            <Link className={styles.gold} href="/login">Open the dashboard<Icon name="next" /></Link>
+            <Link className={styles.gold} href="/login" prefetch={false}>Open the dashboard<Icon name="next" /></Link>
             <button className={styles.line} onClick={play}><Icon name="play" />Replay intro</button>
           </div>
         </div>

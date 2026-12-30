@@ -71,7 +71,7 @@ export default function LoginPage() {
   return (
     <main className="login">
       <section className="login-side">
-        <WheatScene morning={morning} />
+        <WheatScene day={morning ? 1 : 0.12} />
         <Link href="/" aria-label="AgriVision AI website"><Logo /></Link>
         <div>
           <h1>Crop disease insights, worldwide</h1>

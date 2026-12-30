@@ -1,14 +1,38 @@
-.header { display: flex; justify-content: space-between; gap: 16px; align-items: end; margin-bottom: 24px; }
 .filter { max-width: 240px; margin-bottom: 16px; }
-.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: #fff; }
+.filters { margin-bottom: 18px; }
+.filters + p { margin-bottom: 18px; }
+.pages { margin-top: 18px; }
+.wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 20px; background: #fff; }
 .wrap table { width: 100%; border-collapse: collapse; }
-.wrap th, .wrap td { padding: 12px 16px; text-align: left; vertical-align: middle; }
-.wrap th { background: #eef3ea; font-size: 14px; color: var(--muted); }
+.wrap th, .wrap td { padding: 13px 18px; text-align: left; vertical-align: middle; }
+.wrap th { background: #f0f5ee; color: var(--muted); font-size: 14px; font-weight: 500; white-space: nowrap; }
+.wrap tbody tr { animation: row 0.55s var(--ease) both; transition: background 0.2s; }
+.wrap tbody tr:nth-child(2) { animation-delay: 40ms; }
+.wrap tbody tr:nth-child(3) { animation-delay: 80ms; }
+.wrap tbody tr:nth-child(4) { animation-delay: 120ms; }
+.wrap tbody tr:nth-child(5) { animation-delay: 160ms; }
+.wrap tbody tr:nth-child(n + 6) { animation-delay: 200ms; }
+.wrap tbody tr:hover { background: #f7faf5; }
 .wrap tr + tr td { border-top: 1px solid var(--line); }
+@keyframes row { from { opacity: 0; transform: translateY(12px); } }
+.named { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.named > div { font-weight: 600; }
+.named > div > div { font-weight: 400; }
+.named img { flex: none; width: 48px; height: 48px; border-radius: 13px; object-fit: cover; }
+.wrap td:first-child { min-width: 190px; }
+.wrap [dir="rtl"] { white-space: nowrap; }
+.empty { position: sticky; left: 0; display: grid; width: 100%; max-width: calc(100vw - 72px); margin: 0 auto; justify-items: center; gap: 6px; padding: 44px 16px; text-align: center; }
+.empty > :global(.tile) { width: 64px; height: 64px; margin-bottom: 8px; border-radius: 20px; }
+.empty strong { font-size: 18px; font-weight: 600; }
 .actions { display: flex; gap: 8px; justify-content: flex-end; }
-.tag { padding: 4px 12px; border-radius: 99px; background: var(--green-light); color: var(--green-dark); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.wrap .actions button { min-height: 40px; padding: 0 14px; border-color: var(--line); font-size: 15px; }
+.wrap .actions button:hover:enabled { border-color: #a9c6a6; }
+.tag { display: inline-flex; align-items: center; gap: 7px; padding: 4px 12px; border-radius: 99px; background: var(--green-light); color: var(--green-dark); font-size: 14px; font-weight: 600; white-space: nowrap; }
+.tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
 .off { background: #eceeea; color: var(--muted); }
-.citation { min-height: 32px; padding: 2px 12px; border-width: 1px; border-radius: 12px; font-size: 14px; }
+.tag[data-level="moderate"] { background: #fff0d6; color: #7d4a00; }
+.tag[data-level="high"] { background: #fdecea; color: #8e1b1b; }
+.citation { max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-height: 32px; padding: 2px 12px; border-width: 1px; border-radius: 12px; font-size: 14px; }
 .citations { display: flex; flex-wrap: wrap; gap: 6px; }
 .fields { display: grid; gap: 16px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -25,11 +49,16 @@
   margin: 0 0 0 auto;
   padding: 28px;
   border: 0;
+  border-radius: 26px 0 0 26px;
   overflow-y: auto;
+  animation: slide 0.5s var(--ease);
 }
-.drawer::backdrop, .details::backdrop { background: #12381699; }
+@keyframes slide { from { transform: translateX(100%); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes open { from { transform: translateY(20px) scale(0.96); opacity: 0; } }
+.drawer::backdrop, .details::backdrop { background: #0a1f1399; backdrop-filter: blur(3px); animation: fade 0.35s; }
 .drawer form { display: grid; gap: 20px; }
-.details { width: min(440px, 92vw); padding: 28px; border: 0; border-radius: 20px; }
+.details { width: min(440px, 92vw); padding: 28px; border: 0; border-radius: 22px; animation: open 0.4s var(--ease); }
 .details dl { display: grid; gap: 4px; margin: 16px 0 24px; }
 .details dt { font-size: 14px; color: var(--muted); }
 .details dd { margin: 0 0 10px; overflow-wrap: anywhere; }

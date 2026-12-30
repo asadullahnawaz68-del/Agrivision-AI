@@ -2,6 +2,9 @@
 
 import { useCallback, useEffect, useState } from "react";
 
+import { Avatar } from "@/components/dashboard/Avatar";
+import { Loading } from "@/components/dashboard/Loading";
+import { PageHead } from "@/components/dashboard/PageHead";
 import styles from "@/components/knowledge-base/kb.module.css";
 import { api } from "@/lib/api";
 import { errorText } from "@/lib/knowledge-base";
@@ -73,13 +76,11 @@ export default function UsersPage() {
 
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h1>Users</h1>
-          <p className="muted">A new role counts from the next time the person signs in.</p>
-        </div>
-      </div>
-      <div className="row" role="search">
+      <PageHead
+        icon="users" title="Users"
+        note="A new role counts from the next time the person signs in."
+      />
+      <div className={`row ${styles.filters}`} role="search">
         <label>
           Search
           <input
@@ -106,8 +107,7 @@ export default function UsersPage() {
       </div>
       {error && <p className="error" role="alert">{error}</p>}
       {done && <p className="info" role="status">{done}</p>}
-      <br />
-      {!page && !error && <p className="muted">Loading…</p>}
+      {!page && !error && <Loading />}
       {page && (
         <>
           <div className={styles.wrap}>
@@ -121,7 +121,7 @@ export default function UsersPage() {
                 )}
                 {page.users.map((user) => (
                   <tr key={user.user_id}>
-                    <td>{user.name}</td>
+                    <td><div className={styles.named}><Avatar name={user.name} />{user.name}</div></td>
                     <td>{user.phone ?? user.email}</td>
                     <td>
                       <span className={`${styles.tag} ${user.active ? "" : styles.off}`}>
@@ -144,8 +144,7 @@ export default function UsersPage() {
               </tbody>
             </table>
           </div>
-          <br />
-          <div className="row">
+          <div className={`row ${styles.pages}`}>
             <span className="muted">
               {page.total === 0 ? "0" : `${skip + 1}–${skip + page.users.length}`} of {page.total}
             </span>
