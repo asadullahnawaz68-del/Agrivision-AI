@@ -1,0 +1,90 @@
+# Builds the images on AWS, from the branch main on GitHub. The start of a build says which one:
+# TARGET is api or dashboard. docs/DEPLOYMENT.md explains when to use it.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AgriVision AI - builds the images of the API and the dashboard
+
+Resources:
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /aws/codebuild/agrivision-build, RetentionInDays: 14 }
+
+  # It may write its log and put images in the two repositories, nothing else.
+  Role:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: agrivision-build
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: codebuild.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: build
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt Logs.Arn
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:CompleteLayerUpload
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:InitiateLayerUpload
+                  - ecr:PutImage
+                  - ecr:UploadLayerPart
+                Resource:
+                  - !Sub arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/agrivision-api
+                  - !Sub arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/agrivision-dashboard
+
+  Project:
+    Type: AWS::CodeBuild::Project
+    Properties:
+      Name: agrivision-build
+      ServiceRole: !GetAtt Role.Arn
+      TimeoutInMinutes: 20
+      Artifacts: { Type: NO_ARTIFACTS }
+      LogsConfig: { CloudWatchLogs: { Status: ENABLED, GroupName: !Ref Logs } }
+      Environment:
+        Type: LINUX_CONTAINER
+        ComputeType: BUILD_GENERAL1_SMALL
+        Image: aws/codebuild/amazonlinux-x86_64-standard:5.0
+        PrivilegedMode: true # Docker needs it
+        EnvironmentVariables:
+          - { Name: REGISTRY, Value: !Sub "${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}" }
+          - { Name: TARGET, Value: api }
+          # Only for the dashboard. They are public: they end up in the pages.
+          - { Name: API_URL, Value: "" }
+          - { Name: FIREBASE_API_KEY, Value: "" }
+          - { Name: FIREBASE_PROJECT_ID, Value: "" }
+      Source:
+        Type: NO_SOURCE
+        BuildSpec: |
+          version: 0.2
+          phases:
+            build:
+              on-failure: ABORT
+              commands:
+                - case "$TARGET" in api) FOLDER=backend ;; dashboard) FOLDER=dashboard ;; *) exit 1 ;; esac
+                - git clone --depth 1 --branch main https://github.com/asadullahnawaz68-del/agrivision-ai.git code
+                - cd "code/$FOLDER"
+                - |
+                  if [ "$TARGET" = dashboard ]; then
+                    cat > .env.production <<EOF
+                  NEXT_PUBLIC_API_URL=${API_URL:?is not set}
+                  NEXT_PUBLIC_FIREBASE_API_KEY=${FIREBASE_API_KEY:?is not set}
+                  NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=${FIREBASE_PROJECT_ID:?is not set}.firebaseapp.com
+                  NEXT_PUBLIC_FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID
+                  EOF
+                  fi
+                - IMAGE="$REGISTRY/agrivision-$TARGET:$(git rev-parse --short HEAD)-$CODEBUILD_BUILD_NUMBER"
+                - aws ecr get-login-password | docker login --username AWS --password-stdin "$REGISTRY"
+                - docker build --provenance=false --tag "$IMAGE" .
+                - docker push "$IMAGE"
+                - echo "Finished $IMAGE"
