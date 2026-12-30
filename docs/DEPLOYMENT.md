@@ -74,6 +74,12 @@ Then run Actions > Deploy > Run workflow. It tests and builds the API, puts it o
 dashboard with the address of the API, and puts that online too. The summary of the run shows both
 addresses. They stay the same after the next deploy.
 
+Without the GitHub variables, the images can also be built on AWS: `infra/build.yaml` (stack
+`agrivision-build`) makes a CodeBuild project. Start a build with `TARGET` = `api` or `dashboard`, and
+for the dashboard also `API_URL`, `FIREBASE_API_KEY` and `FIREBASE_PROJECT_ID`. It builds the branch
+`main`. The last line of the log is the address of the image, for the parameters `ApiImage` and
+`DashboardImage` of `infra/app.yaml`.
+
 In Firebase, add the host of the dashboard (without `https://`) to Authentication > Settings >
 Authorized domains.
 
