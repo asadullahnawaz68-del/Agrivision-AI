@@ -92,7 +92,8 @@ To use accounts, the app needs a Firebase project:
    `cd android` and `gradlew signingReport` shows them.
 4. Download `google-services.json` into `mobile/android/app/`.
 5. For testing, add your own number under Authentication > Sign-in method > Phone numbers for
-   testing, so that no SMS is used up.
+   testing, so that no SMS is used up. Real SMS needs the Blaze plan of Firebase, and Pakistan
+   allowed under Authentication > Settings > SMS region policy.
 6. In App Check, register the app and add the debug token that is printed in the log.
 
 The API must use the same project: put its id in `FIREBASE_PROJECT_ID` in `backend/.env`,

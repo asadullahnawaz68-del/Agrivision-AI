@@ -302,6 +302,10 @@ class AppTextUr extends AppText {
       'یہ اکاؤنٹ بند کر دیا گیا ہے۔ مدد کے لیے رابطہ کریں۔';
 
   @override
+  String get errNotAvailable =>
+      'لاگ ان کا یہ طریقہ ابھی دستیاب نہیں۔ دوسرا طریقہ آزمائیں۔';
+
+  @override
   String get errNotConfigured =>
       'اس ورژن میں اکاؤنٹ کی سہولت موجود نہیں۔ بطور مہمان جاری رکھیں۔';
 
@@ -491,7 +495,7 @@ class AppTextUr extends AppText {
 
   @override
   String verifyEmailText(String email) {
-    return 'ہم نے $email پر لنک بھیجا ہے۔ مکمل کرنے کے لیے اسے کھولیں۔';
+    return 'ہم نے $email پر لنک بھیجا ہے۔ مکمل کرنے کے لیے اسے کھولیں۔ نظر نہ آئے تو اسپیم فولڈر دیکھیں۔';
   }
 
   @override

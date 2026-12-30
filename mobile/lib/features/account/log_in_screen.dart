@@ -51,8 +51,15 @@ class _LogInScreenState extends ConsumerState<LogInScreen> with AccountActions {
     final email = _email.text.trim();
     await auth.signInWithEmail(email, _password.text);
     if (await auth.isEmailVerified()) {
-      await enter();
-    } else if (mounted) {
+      return enter();
+    }
+    try {
+      await auth.sendVerificationLink();
+    } on AuthFailure catch (e) {
+      // Too many requests: an earlier link is already in the inbox.
+      if (e.error != AuthError.tooManyRequests) rethrow;
+    }
+    if (mounted) {
       context.push('/verify-email', extra: (email: email, name: null));
     }
   }

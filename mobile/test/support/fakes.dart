@@ -32,12 +32,17 @@ class FakeAuth implements AuthGateway {
   final passwords = <String, String>{};
   final resetsSent = <String>[];
   int codesSent = 0;
+  int linksSent = 0;
+
+  /// The error of the next SMS or email link. Null means that it is sent.
+  AuthError? sendError;
   bool emailVerified = true;
   String? signedInAs;
   String? _pendingPhone;
 
   @override
   Future<void> sendCode(String phone, {void Function()? onAutoVerified}) async {
+    if (sendError case final error?) throw AuthFailure(error);
     codesSent++;
     _pendingPhone = phone;
   }
@@ -59,7 +64,10 @@ class FakeAuth implements AuthGateway {
   }
 
   @override
-  Future<void> sendVerificationLink() async {}
+  Future<void> sendVerificationLink() async {
+    if (sendError case final error?) throw AuthFailure(error);
+    linksSent++;
+  }
 
   @override
   Future<bool> isEmailVerified() async => emailVerified;

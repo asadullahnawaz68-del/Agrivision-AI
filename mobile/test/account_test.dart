@@ -1,4 +1,5 @@
 // TID1 (register), TID2 (log in and out) and TID4 (recovery).
+import 'package:agrivision/data/auth_gateway.dart';
 import 'package:agrivision/widgets/common.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -132,6 +133,50 @@ void main() {
 
     await phone.open(tester);
     expect(find.text('Welcome to AgriVision AI'), findsOneWidget);
+  });
+
+  testPhone('logging in before the link was opened sends a new link', (
+    tester,
+    phone,
+  ) async {
+    phone.auth.passwords['ali@agrivision.pk'] = 'Agri#2026';
+    phone.auth.emailVerified = false;
+    await phone.skipFirstLaunch();
+    await phone.open(tester);
+    await tap(tester, 'Log in');
+    await tap(tester, 'Email');
+    await type(tester, 'Email', 'ali@agrivision.pk');
+    await type(tester, 'Password', 'Agri#2026');
+
+    phone.auth.sendError = AuthError.network;
+    await tap(tester, 'Log in');
+    expect(find.textContaining('No internet connection'), findsOneWidget);
+    expect(find.text('Check your inbox'), findsNothing);
+
+    phone.auth.sendError = null;
+    await tap(tester, 'Log in');
+    expect(find.text('Check your inbox'), findsOneWidget);
+    expect(find.textContaining('spam folder'), findsOneWidget);
+    expect(phone.auth.linksSent, 1);
+  });
+
+  testPhone('when no SMS can be sent, the app says so', (tester, phone) async {
+    phone.server.users['+923000000000'] = 'Ali Raza';
+    phone.auth.sendError = AuthError.notAvailable;
+    await phone.skipFirstLaunch();
+    await phone.open(tester);
+    await tap(tester, 'Log in');
+    await type(tester, 'Phone number', '3000000000');
+    await tap(tester, 'Send code');
+    expect(find.textContaining('not available right now'), findsOneWidget);
+    expect(find.textContaining('Sent to'), findsNothing);
+
+    // No waiting time, because nothing was sent.
+    phone.auth.sendError = null;
+    await tap(tester, 'Resend code');
+    expect(find.textContaining('Sent to'), findsOneWidget);
+    expect(find.textContaining('not available right now'), findsNothing);
+    expect(phone.auth.codesSent, 1);
   });
 
   testPhone('an account without a profile can still be finished', (

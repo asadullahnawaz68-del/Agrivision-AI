@@ -27,6 +27,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with AccountActions {
   final _code = TextEditingController();
   Timer? _timer;
   int _seconds = 0;
+  bool _sent = false;
   bool _verified = false;
 
   @override
@@ -44,13 +45,21 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with AccountActions {
 
   Future<void> _send() => run(() async {
     _startTimer();
-    await auth.sendCode(
-      widget.phone,
-      onAutoVerified: () {
-        _verified = true;
-        if (mounted) run(() => enter(name: widget.name));
-      },
-    );
+    try {
+      await auth.sendCode(
+        widget.phone,
+        onAutoVerified: () {
+          _verified = true;
+          if (mounted) run(() => enter(name: widget.name));
+        },
+      );
+      if (mounted) setState(() => _sent = true);
+    } on AuthFailure {
+      // Nothing was sent, so there is nothing to wait for.
+      _timer?.cancel();
+      if (mounted) setState(() => _seconds = 0);
+      rethrow;
+    }
   });
 
   void _startTimer() {
@@ -83,7 +92,7 @@ class _OtpScreenState extends ConsumerState<OtpScreen> with AccountActions {
         errorBanner,
         Text(t.otpTitle, style: context.text.headlineSmall),
         // The marks keep the plus sign on the left side of the number in Urdu.
-        Text(t.otpSentTo('\u2066${widget.phone}\u2069')),
+        if (_sent) Text(t.otpSentTo('\u2066${widget.phone}\u2069')),
         const SizedBox(height: 20),
         LeftToRight(
           child: TextField(
