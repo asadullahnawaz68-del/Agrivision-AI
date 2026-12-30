@@ -32,7 +32,7 @@ export default function WebsitePage() {
           <a href="#diseases">Diseases</a>
           <a href="#map">World map</a>
         </nav>
-        <Link className={styles.line} href="/login">Sign in</Link>
+        <Link className={styles.line} href="/login" prefetch={false}>Sign in</Link>
       </header>
       <Story />
 
