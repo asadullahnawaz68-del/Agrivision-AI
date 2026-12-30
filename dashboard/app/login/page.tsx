@@ -109,6 +109,7 @@ export default function LoginPage() {
             Forgot password?
           </button>
           <p className="muted small">For agriculture officers, administrators and analysts</p>
+          <Link href="/scan">Scan a leaf without signing in</Link>
         </form>
       </section>
     </main>

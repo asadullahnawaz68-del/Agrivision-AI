@@ -1,0 +1,62 @@
+/* The public page to scan a leaf. Buttons come from the website, colours from app/globals.css. */
+.page {
+  min-height: 100svh; padding: 0 max(20px, calc(50% - 600px)) 56px; color: #fff;
+  background: radial-gradient(60% 70% at 78% 40%, #1c5136, #0c2a1a 55%, var(--night));
+}
+.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
+.top a { color: #fff; text-decoration: none; }
+
+.columns { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 34px; }
+.about { display: grid; gap: 20px; }
+.about h1 { margin: 0; font-size: clamp(38px, 5vw, 66px); letter-spacing: -0.045em; line-height: 1; }
+.about p { color: #d6e6d8; font-size: 18px; }
+.about .note { padding-top: 16px; border-top: 1px solid #ffffff26; font-size: 15px; }
+.page ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.page li { display: flex; gap: 12px; }
+.page li::before { content: ""; flex: none; width: 8px; height: 8px; margin-top: 8px; border-radius: 50%; background: var(--gold); }
+
+.scanner { display: grid; gap: 16px; }
+.stage {
+  position: relative; display: grid; place-items: center; height: min(60svh, 560px); overflow: hidden;
+  border: 1px solid #ffffff2b; border-radius: 24px; background: #07170e; color: #ffffff59;
+}
+/* The whole picture stays visible, because the whole picture is sent. */
+.stage :is(video, img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.stage [hidden] { display: none; }
+.stage p { z-index: 1; padding: 8px 14px; border-radius: 10px; background: #07170ecc; color: #fff; text-align: center; }
+.frame {
+  --corner: linear-gradient(var(--gold) 0 0);
+  position: absolute; inset: 9%; pointer-events: none;
+  background:
+    var(--corner) 0 0 / 34px 3px, var(--corner) 0 0 / 3px 34px,
+    var(--corner) 100% 0 / 34px 3px, var(--corner) 100% 0 / 3px 34px,
+    var(--corner) 0 100% / 34px 3px, var(--corner) 0 100% / 3px 34px,
+    var(--corner) 100% 100% / 34px 3px, var(--corner) 100% 100% / 3px 34px;
+  background-repeat: no-repeat;
+}
+.beam { position: absolute; inset: 0 0 auto; height: 100%; border-bottom: 3px solid var(--gold); background: linear-gradient(transparent 70%, #f9b52b40); animation: scan 1.8s var(--ease) infinite alternate; }
+@keyframes scan { from { transform: translateY(-96%); } to { transform: translateY(-2%); } }
+.page .swap { position: absolute; right: 14px; top: 14px; display: grid; place-items: center; width: 48px; min-height: 48px; padding: 0; border: 0; border-radius: 50%; background: #07170ecc; color: #fff; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.actions button:hover:enabled { background: #ffffff1a; }
+.actions button:first-child:hover:enabled { background: #ffc54d; }
+.phoneOnly { display: none; }
+@media (pointer: coarse) { .actions .phoneOnly { display: inline-flex; } }
+
+.answer { display: grid; gap: 10px; padding: 20px 22px; border-left: 4px solid var(--gold); border-radius: 16px; background: #fff; color: var(--ink); animation: rise 0.6s var(--ease); }
+.answer[data-good="true"] { border-color: var(--green); }
+.answer h2 { font-size: 24px; }
+.answer h2 + p { color: var(--muted); text-align: left; }
+@keyframes rise { from { transform: translateY(18px); opacity: 0; } }
+
+@media (max-width: 860px) {
+  .columns { grid-template-columns: minmax(0, 1fr); gap: 28px; padding-top: 10px; }
+  /* The camera comes first on a phone. The title stays above it. */
+  .about { display: contents; }
+  .about h1 { order: -3; }
+  .scanner { order: -1; }
+  .about h1 + p { order: -2; margin-top: -14px; font-size: 17px; }
+  .stage { height: min(52svh, 460px); }
+  .actions > button { flex: 1 1 100%; }
+}

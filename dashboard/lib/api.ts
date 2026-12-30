@@ -10,16 +10,17 @@ export class ApiError extends Error {
   }
 }
 
-/** Calls the FastAPI backend with the signed-in user's token. */
+/** Calls the FastAPI backend with the signed-in user's token. A form is sent with its files. */
 export async function api<T>(path: string, method = "GET", body?: unknown): Promise<T> {
+  const isForm = body instanceof FormData;
   const token = await firebaseAuth().currentUser?.getIdToken();
   const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
     method,
     headers: {
       ...(token && { Authorization: `Bearer ${token}` }),
-      ...(body !== undefined && { "Content-Type": "application/json" }),
+      ...(body !== undefined && !isForm && { "Content-Type": "application/json" }),
     },
-    body: body === undefined ? undefined : JSON.stringify(body),
+    body: body === undefined || isForm ? body : JSON.stringify(body),
   }).catch(() => {
     throw new ApiError(0, "network", "Cannot reach the server. Check your connection.");
   });

@@ -12,6 +12,7 @@ This is the code of Sprint 1 and Sprint 2.
 | `backend/app/modules/severity/`, `heatmap/` | Affected leaf area and heat-map | Asad Ullah Nawaz |
 | `dashboard/` | Web dashboard: Next.js. Sign-in, users, advice entries | Muhammad Shahzaib Sarfaraz |
 | `dashboard/app/(dashboard)/knowledge-base/` | Crops, diseases and sources pages | Asad Ullah Nawaz |
+| `backend/app/modules/photo_checks/`, `dashboard/app/scan/` | Leaf photo on the website | Muhammad Anas Abbas Khan |
 | `ml/` | Trains the leaf check and the disease model | Muhammad Anas Abbas Khan |
 | `ml/severity/` | Leaf masks and the severity test | Asad Ullah Nawaz |
 | `mobile/` | Android app: Flutter | Salman Tayyab |

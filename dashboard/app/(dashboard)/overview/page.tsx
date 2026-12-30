@@ -202,14 +202,17 @@ export default function OverviewPage() {
           <p>{date}</p>
           <h1>{greeting}, {user.name}</h1>
           <p>You are signed in as {ROLE_LABELS[user.role].toLowerCase()}.</p>
-          {admin && (
-            <p className={styles.heroActions}>
-              <Link className="button gold" href={`${PATHS.entries}?new`} prefetch={false}>
-                <Icon name="add" />Add advice
-              </Link>
-              <Link className="button glass" href="/users">Manage users</Link>
-            </p>
-          )}
+          <p className={styles.heroActions}>
+            {admin && (
+              <>
+                <Link className="button gold" href={`${PATHS.entries}?new`} prefetch={false}>
+                  <Icon name="add" />Add advice
+                </Link>
+                <Link className="button glass" href="/users">Manage users</Link>
+              </>
+            )}
+            <Link className="button glass" href="/scan"><Icon name="camera" />Scan a leaf</Link>
+          </p>
         </div>
         {admin && (
           <div className={styles.ring}>

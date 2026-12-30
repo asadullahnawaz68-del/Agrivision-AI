@@ -19,6 +19,9 @@ const PATHS = {
   add: "M12 5v14M5 12h14",
   check: "m5 12.5 4.5 4.5L19 7.5",
   scan: "M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M4 12h16",
+  camera: "M3 8h4l2-3h6l2 3h4v11H3zM12 10a3.5 3.5 0 1 1 0 7 3.5 3.5 0 0 1 0-7Z",
+  photo: "M4 4h16v16H4zM4 16l5-5 4 4 2.5-2.5L20 17M15 8.5h.01",
+  swap: "M4 9a8 8 0 0 1 14-3l2 2M20 4v4h-4M20 15a8 8 0 0 1-14 3l-2-2M4 20v-4h4",
   play: "M8 5v14l11-7Z",
   signOut: "M10 4H5v16h5M9 12h11M16 8l4 4-4 4",
 } as const;
