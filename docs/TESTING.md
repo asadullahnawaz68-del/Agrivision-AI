@@ -33,7 +33,7 @@ check and write down in the report.
 | TID2 Log in and log out | `mobile/test/account_test.dart`, `dashboard/e2e/access.spec.ts` | With the real Firebase project |
 | TID3 Guest | `mobile/test/first_launch_test.dart`, `mobile/test/capture_test.dart` | |
 | TID4 Recover access | `mobile/test/account_test.dart` | The email arrives and the link works |
-| Website, intro and show password | `dashboard/e2e/website.spec.ts` | The 3D intro on a real phone and on a slow computer |
+| Website, intro, show password and overview | `dashboard/e2e/website.spec.ts`, `backend/tests/test_scan_figures.py` | The 3D intro on a real phone and on a slow computer |
 | TID5 Dashboard by role | `dashboard/e2e/access.spec.ts`, `backend/tests/test_accounts.py` | |
 | TID6 Secure requests | `backend/tests/test_security.py` | HTTPS on the deployed API |
 | TID7 Onboarding | `mobile/test/first_launch_test.dart` | The 3D intro runs smoothly on a real phone |

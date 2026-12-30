@@ -43,7 +43,25 @@ test("the overview shows figures from the knowledge base and the search opens a 
   await signIn(page, "admin");
   await expect(page.getByRole("heading", { name: "Diseases by crop" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "Accounts by role" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Leaf scans" })).toBeVisible();
   await page.getByRole("searchbox").fill("users");
   await page.getByRole("search").getByRole("link", { name: "Users" }).click();
   await expect(page.getByRole("heading", { name: "Users" })).toBeVisible();
+});
+
+test("a severity without advice opens the form for it", async ({ page }) => {
+  await signIn(page, "admin");
+  await page.getByRole("link", { name: "Stripe rust, low: add the first entry" }).click();
+  const form = page.getByRole("dialog", { name: "Add entry" });
+  await expect(form.locator('select[name="crop_id"]')).toHaveValue("wheat");
+  await expect(form.locator('select[name="disease_id"]')).toHaveValue("wheat_stripe_rust");
+  await expect(form.locator('select[name="severity_level"]')).toHaveValue("low");
+});
+
+test("an analyst sees the figures but no links to the pages of an administrator", async ({ page }) => {
+  await signIn(page, "analyst");
+  await expect(page.getByRole("heading", { name: "Leaf scans" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Accounts by role" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "All diseases" })).toHaveCount(0);
+  await expect(page.locator("main .error")).toHaveCount(0);
 });

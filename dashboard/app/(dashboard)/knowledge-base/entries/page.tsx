@@ -1,7 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { Loading } from "@/components/dashboard/Loading";
+import { DiseasePhoto } from "@/components/dashboard/DiseasePhoto";
+import { PageHead } from "@/components/dashboard/PageHead";
+import { Icon } from "@/components/Icon";
 import { Citation } from "@/components/knowledge-base/Citation";
 import { Drawer } from "@/components/knowledge-base/Drawer";
 import { EntryHistory } from "@/components/knowledge-base/EntryHistory";
@@ -9,6 +13,8 @@ import styles from "@/components/knowledge-base/kb.module.css";
 import { api } from "@/lib/api";
 import { CONTROL_TYPES, dateText, LEVELS, type Entry } from "@/lib/kb-entries";
 import { useList, type Crop, type Disease, type Source } from "@/lib/knowledge-base";
+
+type Start = { crop?: string; disease?: string; level?: string };
 
 export default function EntriesPage() {
   const entries = useList<Entry>("/kb-entries");
@@ -18,10 +24,20 @@ export default function EntriesPage() {
   const [filter, setFilter] = useState("");
   const [editing, setEditing] = useState<Entry | "new">();
   const [history, setHistory] = useState<Entry>();
+  // The overview opens this page with the disease and the severity that need an entry.
+  const [start, setStart] = useState<Start>();
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search);
+    const [crop, disease, level] = ["crop", "disease", "level"].map((key) => query.get(key) ?? "");
+    if (!query.has("new") && !disease) return;
+    setStart({ crop, disease, level });
+    setEditing("new");
+    window.history.replaceState(null, "", window.location.pathname);
+  }, []);
   const error = entries.error || crops.error || diseases.error || sources.error;
 
   if (!entries.items || !crops.items || !diseases.items || !sources.items) {
-    return error ? <p className="error" role="alert">{error}</p> : <p className="muted">Loading…</p>;
+    return error ? <p className="error" role="alert">{error}</p> : <Loading />;
   }
   const current = editing === "new" ? undefined : editing;
   const diseaseName = new Map(diseases.items.map((d) => [d.disease_id, d.name_en]));
@@ -37,15 +53,14 @@ export default function EntriesPage() {
 
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h1>Advice entries</h1>
-          <p className="muted">
-            What a farmer should do for each disease and severity. Drafts are not in the app yet.
-          </p>
-        </div>
-        <button className="primary" onClick={() => setEditing("new")}>Add entry</button>
-      </div>
+      <PageHead
+        icon="entries" title="Advice entries"
+        note="What a farmer should do for each disease and severity. Drafts are not in the app yet."
+      >
+        <button className="primary" onClick={() => setEditing("new")}>
+          <Icon name="add" />Add entry
+        </button>
+      </PageHead>
       {error && <p className="error" role="alert">{error}</p>}
       <label className={styles.filter}>
         Show crop
@@ -66,17 +81,36 @@ export default function EntriesPage() {
           </thead>
           <tbody>
             {shown.length === 0 && (
-              <tr><td colSpan={8} className="muted">There are no entries yet.</td></tr>
+              <tr>
+                <td colSpan={8}>
+                  <div className={styles.empty}>
+                    <span className="tile"><Icon name="entries" size={26} /></span>
+                    <strong>There are no entries yet.</strong>
+                    <p className="muted">
+                      Write what a farmer should do for one disease and one severity.
+                    </p>
+                  </div>
+                </td>
+              </tr>
             )}
             {shown.map((entry) => {
               const source = sources.items?.find((s) => s.source_id === entry.source_id);
               return (
                 <tr key={entry.entry_id}>
                   <td>
-                    {diseaseName.get(entry.disease_id) ?? entry.disease_id}
-                    <div className="muted small">{cropName.get(entry.crop_id)}</div>
+                    <div className={styles.named}>
+                      <DiseasePhoto id={entry.disease_id} />
+                      <div>
+                        {diseaseName.get(entry.disease_id) ?? entry.disease_id}
+                        <div className="muted small">{cropName.get(entry.crop_id)}</div>
+                      </div>
+                    </div>
                   </td>
-                  <td>{LEVELS[entry.severity_level]}</td>
+                  <td>
+                    <span className={styles.tag} data-level={entry.severity_level}>
+                      {LEVELS[entry.severity_level]}
+                    </span>
+                  </td>
                   <td>{CONTROL_TYPES[entry.control_type]}</td>
                   <td>{entry.recommendation_en}</td>
                   <td>{source && <Citation source={source} />}</td>
@@ -100,11 +134,14 @@ export default function EntriesPage() {
       {editing && (
         <Drawer
           title={current ? "Edit entry" : "Add entry"}
-          onClose={() => setEditing(undefined)}
+          onClose={() => {
+            setEditing(undefined);
+            setStart(undefined);
+          }}
           onSave={save}
         >
           <EntryFields
-            entry={current} crops={crops.items} diseases={diseases.items} sources={sources.items}
+            entry={current} start={start} crops={crops.items} diseases={diseases.items} sources={sources.items}
           />
         </Drawer>
       )}
@@ -114,12 +151,13 @@ export default function EntriesPage() {
 
 function EntryFields(props: {
   entry?: Entry;
+  start?: Start;
   crops: Crop[];
   diseases: Disease[];
   sources: Source[];
 }) {
-  const { entry } = props;
-  const [crop, setCrop] = useState(entry?.crop_id ?? "");
+  const { entry, start } = props;
+  const [crop, setCrop] = useState(entry?.crop_id ?? start?.crop ?? "");
   const [control, setControl] = useState<string>(entry?.control_type ?? "");
 
   return (
@@ -138,7 +176,8 @@ function EntryFields(props: {
         {/* The key starts the list again when the crop changes. */}
         <select
           key={crop} name="disease_id" required disabled={!crop}
-          defaultValue={crop === entry?.crop_id ? entry.disease_id : ""}
+          defaultValue={crop === entry?.crop_id ? entry.disease_id
+            : crop === start?.crop ? start.disease : ""}
         >
           <option value="" disabled>{crop ? "Choose" : "Choose the crop first"}</option>
           {props.diseases
@@ -149,7 +188,7 @@ function EntryFields(props: {
       <div className={styles.pair}>
         <label>
           Severity
-          <select name="severity_level" required defaultValue={entry?.severity_level ?? ""}>
+          <select name="severity_level" required defaultValue={entry?.severity_level ?? start?.level ?? ""}>
             <option value="" disabled>Choose</option>
             {Object.entries(LEVELS).map(([id, name]) => <option key={id} value={id}>{name}</option>)}
           </select>

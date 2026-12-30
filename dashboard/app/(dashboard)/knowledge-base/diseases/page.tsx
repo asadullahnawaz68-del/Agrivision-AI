@@ -2,6 +2,11 @@
 
 import { Fragment, useState } from "react";
 
+import { Loading } from "@/components/dashboard/Loading";
+import { DiseasePhoto } from "@/components/dashboard/DiseasePhoto";
+import { PageHead } from "@/components/dashboard/PageHead";
+import { SeverityBar } from "@/components/dashboard/SeverityBar";
+import { Icon } from "@/components/Icon";
 import { Citation } from "@/components/knowledge-base/Citation";
 import { Drawer } from "@/components/knowledge-base/Drawer";
 import styles from "@/components/knowledge-base/kb.module.css";
@@ -52,19 +57,20 @@ export default function DiseasesPage() {
   }
 
   if (!diseases.items || !crops.items || !sources.items) {
-    return error ? <p className="error" role="alert">{error}</p> : <p className="muted">Loading…</p>;
+    return error ? <p className="error" role="alert">{error}</p> : <Loading />;
   }
   const cropName = new Map(crops.items.map((crop) => [crop.crop_id, crop.name_en]));
 
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h1>Diseases</h1>
-          <p className="muted">Names, description, severity limits and sources for each disease.</p>
-        </div>
-        <button className="primary" onClick={() => setEditing("new")}>Add disease</button>
-      </div>
+      <PageHead
+        icon="diseases" title="Diseases"
+        note="Names, description, severity limits and sources for each disease."
+      >
+        <button className="primary" onClick={() => setEditing("new")}>
+          <Icon name="add" />Add disease
+        </button>
+      </PageHead>
       {error && <p className="error" role="alert">{error}</p>}
       <div className={styles.wrap}>
         <table>
@@ -77,13 +83,14 @@ export default function DiseasesPage() {
           <tbody>
             {diseases.items.map((disease) => (
               <tr key={disease.disease_id}>
-                <td>{disease.name_en}</td>
+                <td>
+                  <div className={styles.named}>
+                    <DiseasePhoto id={disease.disease_id} />{disease.name_en}
+                  </div>
+                </td>
                 <td><span dir="rtl" lang="ur">{disease.name_ur}</span></td>
                 <td>{cropName.get(disease.crop_id) ?? disease.crop_id}</td>
-                <td>
-                  &lt; {disease.low_max}% / {disease.low_max}–{disease.moderate_max}% / &gt;{" "}
-                  {disease.moderate_max}%
-                </td>
+                <td><SeverityBar low={disease.low_max} moderate={disease.moderate_max} /></td>
                 <td>
                   <div className={styles.citations}>
                     {sources.items

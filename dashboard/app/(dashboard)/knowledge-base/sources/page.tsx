@@ -2,6 +2,9 @@
 
 import { useState } from "react";
 
+import { Loading } from "@/components/dashboard/Loading";
+import { PageHead } from "@/components/dashboard/PageHead";
+import { Icon } from "@/components/Icon";
 import { Drawer } from "@/components/knowledge-base/Drawer";
 import styles from "@/components/knowledge-base/kb.module.css";
 import { api } from "@/lib/api";
@@ -38,14 +41,16 @@ export default function SourcesPage() {
 
   return (
     <>
-      <div className={styles.header}>
-        <div>
-          <h1>Sources</h1>
-          <p className="muted">Every piece of advice must come from one of these publications.</p>
-        </div>
-        <button className="primary" onClick={() => setEditing("new")}>Add source</button>
-      </div>
+      <PageHead
+        icon="sources" title="Sources"
+        note="Every piece of advice must come from one of these publications."
+      >
+        <button className="primary" onClick={() => setEditing("new")}>
+          <Icon name="add" />Add source
+        </button>
+      </PageHead>
       {(error || problem) && <p className="error" role="alert">{error || problem}</p>}
+      {!items && !error && <Loading />}
       {items && (
         <div className={styles.wrap}>
           <table>
@@ -56,11 +61,14 @@ export default function SourcesPage() {
               {items.map((source) => (
                 <tr key={source.source_id}>
                   <td>
-                    {source.url ? (
-                      <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
-                    ) : (
-                      source.title
-                    )}
+                    <div className={styles.named}>
+                      <span className="tile"><Icon name="sources" /></span>
+                      {source.url ? (
+                        <a href={source.url} target="_blank" rel="noreferrer">{source.title}</a>
+                      ) : (
+                        source.title
+                      )}
+                    </div>
                   </td>
                   <td>{source.organisation}</td>
                   <td>{source.year}</td>
