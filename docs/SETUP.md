@@ -107,7 +107,7 @@ flutter run --dart-define=API_URL=http://192.168.1.10:8080
 A release build refuses an address without HTTPS:
 
 ```
-flutter build apk --release --dart-define=API_URL=https://your-api.lambda-url.ap-south-1.on.aws
+flutter build apk --release --dart-define=API_URL=https://your-api.lambda-url.ap-southeast-2.on.aws
 ```
 
 ## After changing texts or tables in the app

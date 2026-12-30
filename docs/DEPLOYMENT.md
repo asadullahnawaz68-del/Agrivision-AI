@@ -1,10 +1,11 @@
 # Put AgriVision AI online
 
-These steps have not been run with a real account yet. Correct this page where a step differs.
+Step 3 was run on the AWS account of the team on 30 December 2026. The other steps have not been run
+with a real account yet. Correct this page where a step differs.
 
 | Part | Where | Cost |
 | --- | --- | --- |
-| API and dashboard | AWS Lambda, Mumbai (`ap-south-1`) | Only when used. The [monthly free amount](https://aws.amazon.com/lambda/pricing/) is far more than a student project needs |
+| API and dashboard | AWS Lambda, Sydney (`ap-southeast-2`) | Only when used. The [monthly free amount](https://aws.amazon.com/lambda/pricing/) is far more than a student project needs |
 | Photos | S3, private | Cents for each gigabyte |
 | Images of the two programs | ECR, the last three of each | Cents each month |
 | Database | MongoDB Atlas M0 | Free |
@@ -12,9 +13,13 @@ These steps have not been run with a real account yet. Correct this page where a
 
 Set a budget alert first: AWS console > Billing > Budgets.
 
+The region is Sydney because AWS gave the project this region at sign-up, and
+[it cannot be changed](https://docs.aws.amazon.com/accounts/latest/reference/project-regions.html).
+Every other region is refused. The database must be in the same region, or every request gets slow.
+
 ## 1. MongoDB Atlas
 
-1. Create a free M0 cluster at https://cloud.mongodb.com, on AWS in Mumbai (`ap-south-1`).
+1. Create a free M0 cluster at https://cloud.mongodb.com, on AWS in Sydney (`ap-southeast-2`).
 2. Create a database user with a long generated password, and only the role
    `readWrite` on the database `agrivision`.
 3. Lambda has no fixed address, so the network access list must allow `0.0.0.0/0`. The
@@ -33,7 +38,7 @@ Set a budget alert first: AWS console > Billing > Budgets.
 
 ## 3. AWS, once
 
-Open CloudShell in the AWS console, in the region Mumbai. Upload `infra/setup.yaml` and the key file of
+Open CloudShell in the AWS console, in the region Sydney. Upload `infra/setup.yaml` and the key file of
 Firebase (Actions > Upload file). Then run:
 
 ```
@@ -60,7 +65,7 @@ In GitHub, open Settings > Secrets and variables > Actions > Variables and add:
 
 | Variable | Value |
 | --- | --- |
-| `AWS_REGION` | `ap-south-1` |
+| `AWS_REGION` | `ap-southeast-2` |
 | `AWS_DEPLOY_ROLE` | `DeployRole` from the output of step 3 |
 | `FIREBASE_PROJECT_ID` | the project id |
 | `FIREBASE_API_KEY` | the `apiKey` of the web app |
