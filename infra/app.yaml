@@ -1,0 +1,104 @@
+# The API and the dashboard on AWS Lambda. .github/workflows/deploy.yml puts it online.
+# It runs twice: the dashboard is built with the address of the API, and that exists only after
+# the first run.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AgriVision AI - API and dashboard
+
+Parameters:
+  ApiImage: { Type: String }
+  DashboardImage: { Type: String, Default: "" }
+  FirebaseProjectId: { Type: String }
+  PhotoBucket: { Type: String }
+
+Conditions:
+  HasDashboard: !Not [!Equals [!Ref DashboardImage, ""]]
+
+Resources:
+  Api:
+    Type: AWS::Lambda::Function
+    Properties:
+      FunctionName: agrivision-api
+      Role: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/agrivision-api
+      PackageType: Image
+      Code: { ImageUri: !Ref ApiImage }
+      MemorySize: 2048 # more memory is also more processor, for the model
+      Timeout: 60
+      Environment:
+        Variables:
+          ENVIRONMENT: production
+          MONGODB_DB: agrivision
+          SSM_PREFIX: /agrivision/
+          FIREBASE_PROJECT_ID: !Ref FirebaseProjectId
+          PHOTO_BUCKET: !Ref PhotoBucket
+          # Only the dashboard may call the API from a browser. Its address ends with a slash.
+          CORS_ORIGINS: !If
+            - HasDashboard
+            - !Sub
+              - '["https://${Host}"]'
+              - Host: !Select [2, !Split ["/", !GetAtt DashboardUrl.FunctionUrl]]
+            - "[]"
+          AWS_LWA_READINESS_CHECK_PROTOCOL: tcp
+          AWS_LWA_ASYNC_INIT: "true" # the libraries can need more than the ten seconds of a start
+
+  ApiUrl:
+    Type: AWS::Lambda::Url
+    Properties: { TargetFunctionArn: !Ref Api, AuthType: NONE }
+
+  # Public: the API checks the token of the user itself. Lambda asks for both permissions.
+  ApiPublicUrl:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Api
+      Principal: "*"
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: NONE
+
+  ApiPublicInvoke:
+    Type: AWS::Lambda::Permission
+    Properties:
+      FunctionName: !Ref Api
+      Principal: "*"
+      Action: lambda:InvokeFunction
+      InvokedViaFunctionUrl: true
+
+  Dashboard:
+    Type: AWS::Lambda::Function
+    Condition: HasDashboard
+    Properties:
+      FunctionName: agrivision-dashboard
+      Role: !Sub arn:${AWS::Partition}:iam::${AWS::AccountId}:role/agrivision-dashboard
+      PackageType: Image
+      Code: { ImageUri: !Ref DashboardImage }
+      MemorySize: 1024
+      Timeout: 30
+      Environment:
+        Variables: { AWS_LWA_READINESS_CHECK_PATH: /login }
+
+  DashboardUrl:
+    Type: AWS::Lambda::Url
+    Condition: HasDashboard
+    Properties: { TargetFunctionArn: !Ref Dashboard, AuthType: NONE }
+
+  DashboardPublicUrl:
+    Type: AWS::Lambda::Permission
+    Condition: HasDashboard
+    Properties:
+      FunctionName: !Ref Dashboard
+      Principal: "*"
+      Action: lambda:InvokeFunctionUrl
+      FunctionUrlAuthType: NONE
+
+  DashboardPublicInvoke:
+    Type: AWS::Lambda::Permission
+    Condition: HasDashboard
+    Properties:
+      FunctionName: !Ref Dashboard
+      Principal: "*"
+      Action: lambda:InvokeFunction
+      InvokedViaFunctionUrl: true
+
+Outputs:
+  ApiUrl: { Value: !GetAtt ApiUrl.FunctionUrl }
+  DashboardUrl:
+    Condition: HasDashboard
+    Value: !GetAtt DashboardUrl.FunctionUrl

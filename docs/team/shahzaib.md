@@ -12,7 +12,7 @@
 | Token aur role check | `backend/app/core/security.py`, `backend/app/core/firebase.py` |
 | HTTPS, headers, rate limit | `backend/app/core/http_security.py` |
 | Dashboard ka sign-in aur layout | `dashboard/app/login/`, `dashboard/app/(dashboard)/layout.tsx`, `dashboard/lib/session.tsx` |
-| Cloud Run | `backend/Dockerfile`, `dashboard/Dockerfile`, `.github/workflows/deploy-*.yml`, `docs/DEPLOYMENT.md` |
+| AWS | `infra/`, `backend/Dockerfile`, `dashboard/Dockerfile`, `.github/workflows/deploy.yml`, `docs/DEPLOYMENT.md` |
 
 ## Sprint 2 ki files
 
@@ -34,7 +34,7 @@ hogi, is liye pehle un ka code bhi usi folder mein rakhein.
 ## Abhi aap ko karna hai
 
 1. Firebase project banayein aur `google-services.json` Salman ko dein.
-2. MongoDB Atlas, Cloud Run aur photo bucket set karein (`docs/DEPLOYMENT.md`). Ye steps asli account
+2. MongoDB Atlas aur AWS set karein (`docs/DEPLOYMENT.md`). Ye steps asli account
    par test nahi hue.
 3. Deployed API par ek test account delete karein aur dekhein ke Firebase, Atlas aur bucket teenon se
    sab kuch chala gaya (TID21).

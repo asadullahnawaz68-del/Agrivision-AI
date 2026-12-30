@@ -14,7 +14,7 @@ from app.core.errors import ApiError
 def install_https_only(app: FastAPI, settings: Settings) -> None:
     @app.middleware("http")
     async def https_only(request: Request, call_next):
-        # Cloud Run ends TLS in front of the container and tells us the original scheme.
+        # Lambda ends TLS in front of the container and tells us the original scheme.
         scheme = request.headers.get("x-forwarded-proto", request.url.scheme)
         if settings.is_production and scheme != "https":
             return JSONResponse(
@@ -32,8 +32,8 @@ def install_https_only(app: FastAPI, settings: Settings) -> None:
 class RateLimiter:
     """Sliding one-minute window, kept in memory.
 
-    Each Cloud Run instance counts on its own, so the real limit is
-    `limit x instances`. That is enough to slow down someone guessing numbers.
+    Each Lambda instance counts on its own and forgets its counts when it stops, so the real
+    limit is up to `limit x instances`. That slows down someone guessing numbers, no more.
     """
 
     def __init__(self, limit: int):
@@ -55,7 +55,7 @@ class RateLimiter:
 
 
 def client_key(request: Request) -> str:
-    # Cloud Run appends the real client address, so only the last entry can be trusted.
+    # Lambda appends the real client address, so only the last entry can be trusted.
     forwarded = request.headers.get("x-forwarded-for")
     if forwarded:
         return forwarded.split(",")[-1].strip()

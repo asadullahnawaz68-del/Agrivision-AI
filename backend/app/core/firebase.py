@@ -1,11 +1,12 @@
 """Firebase: verifies ID tokens (AM-02, NFR-05) and deletes sign-ins (AM-06)."""
 
+import json
 import os
 from collections.abc import Callable
 from functools import lru_cache
 
 import firebase_admin
-from firebase_admin import auth
+from firebase_admin import auth, credentials
 from firebase_admin.exceptions import FirebaseError
 
 from app.core.config import get_settings
@@ -20,7 +21,11 @@ def firebase_app() -> firebase_admin.App:
     settings = get_settings()
     if settings.firebase_auth_emulator_host:
         os.environ["FIREBASE_AUTH_EMULATOR_HOST"] = settings.firebase_auth_emulator_host
-    return firebase_admin.initialize_app(options={"projectId": settings.firebase_project_id})
+    key = settings.firebase_service_account
+    return firebase_admin.initialize_app(
+        credentials.Certificate(json.loads(key)) if key else None,
+        options={"projectId": settings.firebase_project_id},
+    )
 
 
 def _verify(token: str) -> dict:

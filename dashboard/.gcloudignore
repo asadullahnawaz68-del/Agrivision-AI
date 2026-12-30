@@ -1,9 +1,0 @@
-# What is not sent to Google Cloud. Without this file, gcloud follows .gitignore and leaves out
-# .env.production, and the dashboard would be built without its settings.
-node_modules
-.next
-.env*
-!.env.production
-e2e
-test-results
-playwright-report

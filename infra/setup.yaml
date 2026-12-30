@@ -1,0 +1,192 @@
+# Run once by the owner of the AWS account. Everything that does not change with the code.
+# The steps are in docs/DEPLOYMENT.md.
+AWSTemplateFormatVersion: "2010-09-09"
+Description: AgriVision AI - photo bucket, image repositories, and the roles of the API and of GitHub
+
+Parameters:
+  GitHubSubject:
+    Type: String
+    Description: Only this branch of this repository may deploy
+    # Repositories made after 15 July 2026 have the ids of the owner and the repository in it.
+    Default: repo:asadullahnawaz68-del@249172534/agrivision-ai@1500401164:ref:refs/heads/main
+
+Resources:
+  # Photos that farmers agreed to share. Nobody can make it public. It keeps no old versions,
+  # because a farmer who deletes the account expects the photos to be gone.
+  PhotoBucket:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+
+  PhotoBucketHttpsOnly:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref PhotoBucket
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Deny
+            Principal: "*"
+            Action: s3:*
+            Resource: [!GetAtt PhotoBucket.Arn, !Sub "${PhotoBucket.Arn}/*"]
+            Condition: { Bool: { "aws:SecureTransport": "false" } }
+
+  ApiImages:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: agrivision-api
+      EmptyOnDelete: true
+      LifecyclePolicy:
+        LifecyclePolicyText: >-
+          {"rules": [{"rulePriority": 1, "action": {"type": "expire"}, "selection":
+          {"tagStatus": "any", "countType": "imageCountMoreThan", "countNumber": 3}}]}
+      RepositoryPolicyText:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: [ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+
+  DashboardImages:
+    Type: AWS::ECR::Repository
+    Properties:
+      RepositoryName: agrivision-dashboard
+      EmptyOnDelete: true
+      LifecyclePolicy:
+        LifecyclePolicyText: >-
+          {"rules": [{"rulePriority": 1, "action": {"type": "expire"}, "selection":
+          {"tagStatus": "any", "countType": "imageCountMoreThan", "countNumber": 3}}]}
+      RepositoryPolicyText:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: [ecr:BatchGetImage, ecr:GetDownloadUrlForLayer]
+            Condition: { StringEquals: { "aws:SourceAccount": !Ref AWS::AccountId } }
+
+  ApiLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /aws/lambda/agrivision-api, RetentionInDays: 14 }
+
+  DashboardLogs:
+    Type: AWS::Logs::LogGroup
+    Properties: { LogGroupName: /aws/lambda/agrivision-dashboard, RetentionInDays: 14 }
+
+  # What the API may do: write its log, read its two secrets, and use the photo bucket.
+  ApiRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: agrivision-api
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: api
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt ApiLogs.Arn
+              - Effect: Allow
+                Action: ssm:GetParametersByPath
+                Resource: !Sub arn:${AWS::Partition}:ssm:${AWS::Region}:${AWS::AccountId}:parameter/agrivision/*
+              - Effect: Allow
+                Action: [s3:PutObject, s3:GetObject, s3:DeleteObject]
+                Resource: !Sub ${PhotoBucket.Arn}/*
+              - Effect: Allow
+                Action: s3:ListBucket
+                Resource: !GetAtt PhotoBucket.Arn
+
+  # The dashboard only writes its log.
+  DashboardRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: agrivision-dashboard
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Service: lambda.amazonaws.com }
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: dashboard
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: [logs:CreateLogStream, logs:PutLogEvents]
+                Resource: !GetAtt DashboardLogs.Arn
+
+  # GitHub signs in without a stored key. An account can have only one provider for GitHub.
+  GitHub:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://token.actions.githubusercontent.com
+      ClientIdList: [sts.amazonaws.com]
+
+  DeployRole:
+    Type: AWS::IAM::Role
+    Properties:
+      RoleName: agrivision-deploy
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal: { Federated: !Ref GitHub }
+            Action: sts:AssumeRoleWithWebIdentity
+            Condition:
+              StringEquals:
+                token.actions.githubusercontent.com:aud: sts.amazonaws.com
+                token.actions.githubusercontent.com:sub: !Ref GitHubSubject
+      Policies:
+        - PolicyName: deploy
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: "*"
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:BatchGetImage
+                  - ecr:CompleteLayerUpload
+                  - ecr:DescribeImages
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:GetRepositoryPolicy
+                  - ecr:InitiateLayerUpload
+                  - ecr:PutImage
+                  - ecr:UploadLayerPart
+                Resource: [!GetAtt ApiImages.Arn, !GetAtt DashboardImages.Arn]
+              - Effect: Allow
+                Action: cloudformation:GetTemplateSummary
+                Resource: "*"
+              - Effect: Allow
+                Action: cloudformation:*
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/agrivision-app/*
+              - Effect: Allow
+                Action: cloudformation:DescribeStacks
+                Resource: !Sub arn:${AWS::Partition}:cloudformation:${AWS::Region}:${AWS::AccountId}:stack/agrivision-setup/*
+              - Effect: Allow
+                Action: lambda:*
+                Resource: !Sub arn:${AWS::Partition}:lambda:${AWS::Region}:${AWS::AccountId}:function:agrivision-*
+              # It can hand these two roles to Lambda, and cannot make or change any role.
+              - Effect: Allow
+                Action: iam:PassRole
+                Resource: [!GetAtt ApiRole.Arn, !GetAtt DashboardRole.Arn]
+                Condition: { StringEquals: { "iam:PassedToService": lambda.amazonaws.com } }
+
+Outputs:
+  PhotoBucket: { Value: !Ref PhotoBucket }
+  DeployRole: { Value: !GetAtt DeployRole.Arn }

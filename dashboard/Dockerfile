@@ -19,7 +19,10 @@ ENV NODE_ENV=production NEXT_TELEMETRY_DISABLED=1
 COPY --from=build /srv/.next/standalone ./
 COPY --from=build /srv/.next/static ./.next/static
 
+# Lets this ordinary web server run on AWS Lambda. Outside Lambda it does nothing.
+COPY --from=public.ecr.aws/awsguru/aws-lambda-adapter:1.1.0 /lambda-adapter /opt/extensions/lambda-adapter
+
 USER node
 
-# Cloud Run sets PORT and terminates HTTPS in front of the container.
+# Lambda terminates HTTPS in front of the container.
 CMD ["sh", "-c", "HOSTNAME=0.0.0.0 PORT=${PORT:-8080} exec node server.js"]

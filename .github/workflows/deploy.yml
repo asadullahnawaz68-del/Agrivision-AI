@@ -1,0 +1,87 @@
+# Puts the API and the dashboard on AWS. Start it by hand: Actions > Deploy > Run workflow.
+# The one-time setup (AWS account, secrets, repository variables) is in docs/DEPLOYMENT.md.
+name: Deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # signs in to AWS without a stored key
+
+concurrency: deploy
+
+env:
+  TAG: ${{ github.run_id }}-${{ github.run_attempt }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Test first
+        working-directory: backend
+        run: |
+          pip install -r requirements-dev.txt
+          pytest
+      - uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+
+      - name: Build the API
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/agrivision-api:${{ env.TAG }}
+        run: |
+          # Lambda refuses the extra records that a build adds without --provenance=false.
+          docker build --provenance=false --tag "$IMAGE" backend
+          docker push "$IMAGE"
+          echo "API_IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Put the API online
+        env:
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          output() {
+            aws cloudformation describe-stacks --stack-name "$1" --output text \
+              --query "Stacks[0].Outputs[?OutputKey=='$2'].OutputValue"
+          }
+          aws cloudformation deploy --stack-name agrivision-app --template-file infra/app.yaml \
+            --no-fail-on-empty-changeset --parameter-overrides ApiImage="$API_IMAGE" \
+            FirebaseProjectId="${FIREBASE_PROJECT_ID:?is not set}" \
+            PhotoBucket="$(output agrivision-setup PhotoBucket)"
+          API_URL=$(output agrivision-app ApiUrl)
+          echo "API_URL=${API_URL%/}" >> "$GITHUB_ENV"
+
+      - name: Build the dashboard with the address of the API
+        env:
+          IMAGE: ${{ steps.ecr.outputs.registry }}/agrivision-dashboard:${{ env.TAG }}
+          FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+        run: |
+          cat > dashboard/.env.production <<EOF
+          NEXT_PUBLIC_API_URL=$API_URL
+          NEXT_PUBLIC_FIREBASE_API_KEY=${FIREBASE_API_KEY:?is not set}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=$FIREBASE_PROJECT_ID.firebaseapp.com
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID=$FIREBASE_PROJECT_ID
+          EOF
+          docker build --provenance=false --tag "$IMAGE" dashboard
+          docker push "$IMAGE"
+          echo "DASHBOARD_IMAGE=$IMAGE" >> "$GITHUB_ENV"
+      - name: Put the dashboard online
+        run: |
+          aws cloudformation deploy --stack-name agrivision-app --template-file infra/app.yaml \
+            --no-fail-on-empty-changeset --parameter-overrides DashboardImage="$DASHBOARD_IMAGE"
+          DASHBOARD_URL=$(aws cloudformation describe-stacks --stack-name agrivision-app \
+            --output text --query "Stacks[0].Outputs[?OutputKey=='DashboardUrl'].OutputValue")
+          echo "DASHBOARD_URL=${DASHBOARD_URL%/}" >> "$GITHUB_ENV"
+
+      - name: Check that both answer
+        run: |
+          curl --fail --retry 5 --retry-all-errors "$API_URL/health"
+          curl --fail --retry 5 --retry-all-errors --output /dev/null "$DASHBOARD_URL/login"
+          printf 'API: %s\n\nDashboard: %s\n' "$API_URL" "$DASHBOARD_URL" >> "$GITHUB_STEP_SUMMARY"
