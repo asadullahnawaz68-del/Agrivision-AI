@@ -58,8 +58,9 @@ python -m input_validation.export_model --version 1.0.0
 | `accepted_with_right_crop` | Real leaves that are accepted as the right crop |
 | `datasets` | The same for every dataset. Look at `external` too |
 
-When the target is reached, the model is copied to `mobile/packages/leaf_checks/assets/`, and the
-app uses it after the next build. Write these numbers in the report, not the training accuracy.
+When the target is reached, the model is copied to `mobile/packages/leaf_checks/assets/` for the app
+and to `backend/app/ai/models/` for photos from the website. Both use it after the next build. Write these numbers in the report, not the
+training accuracy.
 
 ## Results of version 1.0.0 (28 December 2026)
 
@@ -102,7 +103,8 @@ python -m input_validation.quality data/quality
 ```
 
 Copy the three printed limits to
-`mobile/packages/leaf_checks/lib/src/image_quality_checker.dart`. The present blur limit
+`mobile/packages/leaf_checks/lib/src/image_quality_checker.dart` and
+`backend/app/modules/photo_checks/service.py`. The present blur limit
 comes from 700 dataset photos and copies of them that were blurred on the computer. The light limits
 still come from a few sample pictures. Photos on white paper are often "too bright".
 

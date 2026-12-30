@@ -1,10 +1,10 @@
-"""Exports the model to LiteRT, tests the exported file and hands it to the app (S1-13).
+"""Exports the model to LiteRT, tests it and hands it to the app and the server (S1-13).
 
     python -m input_validation.export_model --version 1.0.0
 
 The threshold is chosen on the validation set. The final numbers come from the test set and
 from the .tflite file itself, because that is what runs on the phone. When the rejection rate
-is below 90%, nothing is copied to the app.
+is below 90%, nothing is copied.
 """
 
 import argparse
@@ -21,7 +21,12 @@ from input_validation.data import INPUT_SIZE, load_split, read_split
 from input_validation.metrics import TARGET_REJECTION, by_dataset, choose_threshold, rates
 from input_validation.prepare_data import LABELS
 
-APP_ASSETS = Path(__file__).parents[2] / "mobile/packages/leaf_checks/assets"
+REPOSITORY = Path(__file__).parents[2]
+# The phone runs the model itself. The server runs it for photos from the website.
+TARGETS = [
+    REPOSITORY / "mobile/packages/leaf_checks/assets",
+    REPOSITORY / "backend/app/ai/models",
+]
 
 
 def to_litert(model: keras.Model) -> bytes:
@@ -88,11 +93,12 @@ def main() -> None:
     print(json.dumps(info, indent=2))
     print(f"Model size: {len(model) / 1e6:.1f} MB")
     if info["test"]["rejection_rate"] < TARGET_REJECTION:
-        raise SystemExit("Rejection rate is below 90%. The model was NOT copied to the app.")
+        raise SystemExit("Rejection rate is below 90%. The model was NOT copied.")
     if info["test"]["other_photos"] < 200:
         print("Note: TID14 asks for at least 200 out-of-scope photos in the test set.")
-    save(APP_ASSETS, model, info)
-    print("Copied to", APP_ASSETS)
+    for folder in TARGETS:
+        save(folder, model, info)
+        print("Copied to", folder)
 
 
 if __name__ == "__main__":

@@ -27,6 +27,7 @@ export default function WebsitePage() {
       <header className={styles.nav}>
         <Logo />
         <nav aria-label="Website">
+          <Link href="/scan">Scan a leaf</Link>
           <a href="#how-it-works">How it works</a>
           <a href="#dashboard">Dashboard</a>
           <a href="#diseases">Diseases</a>
