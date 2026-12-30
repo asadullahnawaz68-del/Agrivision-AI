@@ -92,6 +92,7 @@
   "errTooMany": "Too many attempts. Wait a few minutes.",
   "errNetwork": "No internet connection. Check it and try again.",
   "errDeactivated": "This account is deactivated. Contact support.",
+  "errNotAvailable": "This way of signing in is not available right now. Try the other one.",
   "errNotConfigured": "Accounts are not set up in this version. Continue as guest.",
   "errUnknown": "Something went wrong. Try again.",
   "greeting": "Assalam-o-Alaikum!",
@@ -165,7 +166,7 @@
       }
     }
   },
-  "verifyEmailText": "We sent a link to {email}. Open it to finish.",
+  "verifyEmailText": "We sent a link to {email}. Open it to finish. If you do not see it, look in the spam folder.",
   "@verifyEmailText": {
     "placeholders": {
       "email": {

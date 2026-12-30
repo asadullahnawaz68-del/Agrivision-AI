@@ -300,6 +300,10 @@ class AppTextEn extends AppText {
   String get errDeactivated => 'This account is deactivated. Contact support.';
 
   @override
+  String get errNotAvailable =>
+      'This way of signing in is not available right now. Try the other one.';
+
+  @override
   String get errNotConfigured =>
       'Accounts are not set up in this version. Continue as guest.';
 
@@ -489,7 +493,7 @@ class AppTextEn extends AppText {
 
   @override
   String verifyEmailText(String email) {
-    return 'We sent a link to $email. Open it to finish.';
+    return 'We sent a link to $email. Open it to finish. If you do not see it, look in the spam folder.';
   }
 
   @override

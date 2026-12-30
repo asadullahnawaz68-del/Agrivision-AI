@@ -12,6 +12,9 @@ enum AuthError {
   tooManyRequests,
   network,
   deactivated,
+
+  /// This way of signing in is off in the Firebase project, or no SMS may be sent.
+  notAvailable,
   notConfigured,
   unknown,
 }
@@ -143,6 +146,12 @@ class FirebaseAuthGateway implements AuthGateway {
         'too-many-requests' || 'quota-exceeded' => AuthError.tooManyRequests,
         'network-request-failed' => AuthError.network,
         'user-disabled' => AuthError.deactivated,
+        // Off in the Firebase console, no fingerprint of the signing key, or no billing.
+        'operation-not-allowed' ||
+        'app-not-authorized' ||
+        'billing-not-enabled' => AuthError.notAvailable,
+        _ when e.message?.contains('BILLING_NOT_ENABLED') ?? false =>
+          AuthError.notAvailable,
         _ => AuthError.unknown,
       });
     }

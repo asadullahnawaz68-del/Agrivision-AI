@@ -14,6 +14,7 @@ String errorText(AppText t, Object error) => switch (error) {
     AuthError.tooManyRequests => t.errTooMany,
     AuthError.network => t.errNetwork,
     AuthError.deactivated => t.errDeactivated,
+    AuthError.notAvailable => t.errNotAvailable,
     AuthError.notConfigured => t.errNotConfigured,
     AuthError.unknown => t.errUnknown,
   },

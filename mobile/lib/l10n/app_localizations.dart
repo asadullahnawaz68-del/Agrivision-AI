@@ -646,6 +646,12 @@ abstract class AppText {
   /// **'This account is deactivated. Contact support.'**
   String get errDeactivated;
 
+  /// No description provided for @errNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This way of signing in is not available right now. Try the other one.'**
+  String get errNotAvailable;
+
   /// No description provided for @errNotConfigured.
   ///
   /// In en, this message translates to:
@@ -1003,7 +1009,7 @@ abstract class AppText {
   /// No description provided for @verifyEmailText.
   ///
   /// In en, this message translates to:
-  /// **'We sent a link to {email}. Open it to finish.'**
+  /// **'We sent a link to {email}. Open it to finish. If you do not see it, look in the spam folder.'**
   String verifyEmailText(String email);
 
   /// No description provided for @resetSentText.
