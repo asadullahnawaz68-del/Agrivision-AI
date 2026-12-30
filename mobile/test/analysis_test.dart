@@ -10,6 +10,7 @@ import 'package:agrivision/features/capture/edit_photo.dart';
 import 'package:agrivision/features/capture/photo_guide_screen.dart';
 import 'package:disease_detection/disease_detection.dart';
 import 'package:flutter/widgets.dart' show Image, ValueKey;
+import 'package:material_ui/material_ui.dart' show AppBar;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:heat_map/heat_map.dart';
 import 'package:image/image.dart' as img;
@@ -266,7 +267,7 @@ void main() {
     phone.server.offline = true;
     await phone.skipFirstLaunch(guest: true, language: 'ur');
     await phone.open(tester);
-    await tester.tap(find.byTooltip('سیٹنگز'));
+    await tester.tap(find.text('سیٹنگز'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('تصویر کی رہنمائی'));
     await tester.pumpAndSettle();
@@ -280,7 +281,7 @@ void main() {
     );
     await tester.tap(find.text('ٹھیک ہے'));
     await tester.pumpAndSettle();
-    expect(find.text('سیٹنگز'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'سیٹنگز'), findsOneWidget);
   });
 
   group('TID25: crop and rotate', () {

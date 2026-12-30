@@ -30,6 +30,8 @@ class Disease {
   final Map<String, dynamic> _json;
 
   String get id => _json['disease_id'] as String;
+  String get cropId => _json['crop_id'] as String;
+  bool get active => _json['active'] as bool? ?? true;
   String name(String language) => _text('name', language);
   String symptoms(String language) => _text('symptoms', language);
   String cause(String language) => _text('cause', language);

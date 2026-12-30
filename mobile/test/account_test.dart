@@ -63,7 +63,7 @@ void main() {
     expect(phone.server.consents, ['+923000000000']);
 
     // The same number again: a clear message, and no second SMS.
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tap(tester, 'Log out');
     await tap(tester, 'Sign up');
@@ -124,7 +124,7 @@ void main() {
     await phone.open(tester);
     expect(find.text('Assalam-o-Alaikum, Ali Raza!'), findsOneWidget);
 
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tap(tester, 'Log out');
     expect(find.text('Welcome to AgriVision AI'), findsOneWidget);
@@ -258,5 +258,52 @@ void main() {
     await tap(tester, 'Send code');
     expect(find.byType(ErrorBanner), findsOneWidget);
     expect(find.textContaining('No internet connection'), findsOneWidget);
+  });
+
+  for (final broken in [false, true]) {
+    testPhone('a guest who logs in comes to their own home'
+        '${broken ? ', also when secure storage fails' : ''}', (
+      tester,
+      phone,
+    ) async {
+      phone.tokens.broken = broken;
+      phone.auth.passwords['test@agrivision.pk'] = 'Agri#2026';
+      phone.server.users['test@agrivision.pk'] = 'Ali Raza';
+      await phone.skipFirstLaunch(guest: true);
+      await phone.open(tester);
+      await tester.tap(find.text('Create a free account to save your history'));
+      await tester.pumpAndSettle();
+      await tap(tester, 'Already have an account? Log in');
+      await tap(tester, 'Email');
+      await type(tester, 'Email', 'test@agrivision.pk');
+      await type(tester, 'Password', 'Agri#2026');
+      await tap(tester, 'Log in');
+      expect(find.text('Assalam-o-Alaikum, Ali Raza!'), findsOneWidget);
+      expect(find.text('Password'), findsNothing);
+      expect(find.textContaining('Create a free account'), findsNothing);
+
+      await phone.open(tester);
+      expect(find.text('Assalam-o-Alaikum, Ali Raza!'), findsOneWidget);
+    });
+  }
+
+  testPhone('a guest who registers comes to their own home', (
+    tester,
+    phone,
+  ) async {
+    await phone.skipFirstLaunch(guest: true);
+    await phone.open(tester);
+    await tester.tap(find.text('Create a free account to save your history'));
+    await tester.pumpAndSettle();
+    await type(tester, 'Full name', 'Ali Raza');
+    await type(tester, 'Phone number', '3000000000');
+    await tap(tester, 'Send code');
+    // The first request arrived, but its answer was lost: the profile is there already.
+    phone.server.users['+923000000000'] = 'Ali Raza';
+    await tester.enterText(find.byType(EditableText).last, '123456');
+    await tap(tester, 'Verify');
+    expect(find.text('Assalam-o-Alaikum, Ali Raza!'), findsOneWidget);
+    expect(find.text('Verify'), findsNothing);
+    expect(phone.auth.signedInAs, '+923000000000');
   });
 }

@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('Back to home'));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.byTooltip('My scans'));
+    await tester.tap(find.text('My scans'));
     await tester.pumpAndSettle();
     expect(find.text('Wheat'), findsOneWidget);
     expect(find.textContaining('Create a free account'), findsOneWidget);

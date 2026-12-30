@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:leaf_checks/leaf_checks.dart';
@@ -22,6 +23,7 @@ import '../features/capture/preview_screen.dart';
 import '../features/capture/result_screen.dart';
 import '../features/capture/scan_screen.dart';
 import '../features/home/delete_account_screen.dart';
+import '../features/home/diseases_screen.dart';
 import '../features/home/home_screen.dart';
 import '../features/home/profile_screen.dart';
 import '../features/home/scans_screen.dart';
@@ -108,6 +110,15 @@ const _photoPages = {
 bool _isAppPage(String location) =>
     location.startsWith('/home') || _photoPages.contains(location);
 
+/// The pages of the bar at the bottom fade, so that the bar itself seems to stay.
+Page<void> _tabPage(GoRouterState state, Widget child) => CustomTransitionPage(
+  key: state.pageKey,
+  child: child,
+  transitionDuration: const Duration(milliseconds: 220),
+  transitionsBuilder: (_, animation, _, child) =>
+      FadeTransition(opacity: animation, child: child),
+);
+
 final routerProvider = Provider<GoRouter>((ref) {
   final changed = ValueNotifier(0);
   ref.listen(appStateProvider, (_, _) => changed.value++);
@@ -160,8 +171,21 @@ final routerProvider = Provider<GoRouter>((ref) {
         builder: (_, _) => const HomeScreen(),
         routes: [
           GoRoute(path: 'scan', builder: (_, _) => const ScanScreen()),
-          GoRoute(path: 'scans', builder: (_, _) => const ScansScreen()),
-          GoRoute(path: 'settings', builder: (_, _) => const SettingsScreen()),
+          GoRoute(
+            path: 'scans',
+            pageBuilder: (_, state) => _tabPage(state, const ScansScreen()),
+          ),
+          GoRoute(
+            path: 'settings',
+            pageBuilder: (_, state) => _tabPage(state, const SettingsScreen()),
+          ),
+          GoRoute(
+            path: 'diseases',
+            pageBuilder: (_, state) => _tabPage(
+              state,
+              DiseasesScreen(crop: state.uri.queryParameters['crop']),
+            ),
+          ),
           GoRoute(path: 'crop', builder: (_, _) => const CropScreen()),
           GoRoute(
             path: 'photo-guide',

@@ -20,7 +20,7 @@ void main() {
       '{"user_id":"id-$_email","name":"Ali Raza","email":"$_email"}',
     );
     await phone.open(tester);
-    await tester.tap(find.byTooltip('Settings'));
+    await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Ali Raza'));
     await tester.pumpAndSettle();

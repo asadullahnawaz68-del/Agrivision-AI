@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/app_state.dart';
 import '../core/theme.dart';
 import '../l10n/app_localizations.dart';
+import 'app_tabs.dart';
 
 /// A scrolling page with its buttons fixed at the bottom. Long Urdu text and large font
 /// sizes scroll instead of overflowing.
@@ -14,6 +15,7 @@ class AppPage extends StatelessWidget {
     this.actions,
     required this.children,
     this.buttons = const [],
+    this.tab,
   });
 
   final String? title;
@@ -21,15 +23,20 @@ class AppPage extends StatelessWidget {
   final List<Widget> children;
   final List<Widget> buttons;
 
+  /// Set on the main pages, which show the bar at the bottom instead of a back arrow.
+  final AppTab? tab;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: title == null && actions == null && !Navigator.canPop(context)
           ? null
           : AppBar(
+              automaticallyImplyLeading: tab == null,
               title: title == null ? null : Text(title!),
               actions: actions,
             ),
+      bottomNavigationBar: tab == null ? null : AppTabs(tab!),
       body: SafeArea(
         child: Column(
           children: [
