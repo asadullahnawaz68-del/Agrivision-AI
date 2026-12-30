@@ -5,6 +5,8 @@ import 'package:go_router/go_router.dart';
 import '../../core/validators.dart';
 import '../../data/auth_gateway.dart';
 import '../../widgets/common.dart';
+import '../../widgets/sheet_page.dart';
+import '../../widgets/wheat_field.dart';
 import 'account_actions.dart';
 import 'account_fields.dart';
 
@@ -22,6 +24,7 @@ class _LogInScreenState extends ConsumerState<LogInScreen> with AccountActions {
   final _email = TextEditingController();
   final _password = TextEditingController();
   var _type = ContactType.phone;
+  bool _passwordShown = false;
 
   @override
   void dispose() {
@@ -57,8 +60,26 @@ class _LogInScreenState extends ConsumerState<LogInScreen> with AccountActions {
   @override
   Widget build(BuildContext context) {
     final t = context.t;
-    return AppPage(
-      title: t.logIn,
+    return SheetPage(
+      pictureShare: 0.32,
+      picture: WheatField(morning: _passwordShown),
+      header: Align(
+        alignment: AlignmentDirectional.topStart,
+        child: Row(
+          spacing: 8,
+          children: [
+            const BackButton(color: Colors.white),
+            Expanded(
+              child: Text(
+                t.logIn,
+                style: context.text.headlineSmall?.copyWith(
+                  color: Colors.white,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
       buttons: [
         BusyButton(
           label: _type == ContactType.phone ? t.sendCode : t.logIn,
@@ -69,39 +90,43 @@ class _LogInScreenState extends ConsumerState<LogInScreen> with AccountActions {
           child: Text(t.newHere),
         ),
       ],
-      children: [
-        errorBanner,
-        ContactTabs(
-          selected: _type,
-          onChanged: (type) => setState(() {
-            _type = type;
-            error = null;
-          }),
-        ),
-        const SizedBox(height: 20),
-        Form(
-          key: _form,
-          child: Column(
-            spacing: 16,
-            children: [
-              if (_type == ContactType.phone)
-                PhoneField(_phone)
-              else ...[
-                EmailField(_email),
-                PasswordField(
-                  _password,
-                  validator: (value) =>
-                      value.isEmpty ? t.errorPasswordEmpty : null,
+      sheet: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 24, 20, 8),
+        children: [
+          errorBanner,
+          ContactTabs(
+            selected: _type,
+            onChanged: (type) => setState(() {
+              _type = type;
+              error = null;
+            }),
+          ),
+          const SizedBox(height: 20),
+          Form(
+            key: _form,
+            child: Column(
+              spacing: 16,
+              children: [
+                if (_type == ContactType.phone)
+                  PhoneField(_phone)
+                else ...[
+                  EmailField(_email),
+                  PasswordField(
+                    _password,
+                    onShown: (shown) => setState(() => _passwordShown = shown),
+                    validator: (value) =>
+                        value.isEmpty ? t.errorPasswordEmpty : null,
+                  ),
+                ],
+                TextButton(
+                  onPressed: () => context.push('/recover'),
+                  child: Text(t.forgotPassword),
                 ),
               ],
-              TextButton(
-                onPressed: () => context.push('/recover'),
-                child: Text(t.forgotPassword),
-              ),
-            ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

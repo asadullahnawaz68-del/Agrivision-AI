@@ -224,10 +224,15 @@ class _Confidence extends StatelessWidget {
         ],
       ),
       ExcludeSemantics(
-        child: LinearProgressIndicator(
-          value: value,
-          minHeight: 8,
-          borderRadius: BorderRadius.circular(4),
+        child: TweenAnimationBuilder(
+          tween: Tween(begin: 0.0, end: value),
+          duration: const Duration(milliseconds: 900),
+          curve: Curves.easeOutCubic,
+          builder: (_, shown, _) => LinearProgressIndicator(
+            value: shown,
+            minHeight: 10,
+            borderRadius: BorderRadius.circular(5),
+          ),
         ),
       ),
     ],

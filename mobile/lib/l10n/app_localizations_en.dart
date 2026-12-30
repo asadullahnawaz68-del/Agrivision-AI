@@ -40,6 +40,18 @@ class AppTextEn extends AppText {
   String get languageLater => 'You can change this later in Settings.';
 
   @override
+  String get introCrops => 'Wheat. Rice. Cotton.';
+
+  @override
+  String get introWorld => 'Fields around the world';
+
+  @override
+  String get introLeaf => 'One photo of one leaf';
+
+  @override
+  String get introFound => 'The disease, found';
+
+  @override
   String get onboarding1Title => 'Find crop diseases with one photo';
 
   @override

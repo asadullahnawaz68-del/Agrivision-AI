@@ -1,9 +1,12 @@
 // TID7 (onboarding), TID8 (terms), TID9 (language) and TID3 (guest).
 import 'package:agrivision/core/app_state.dart';
 import 'package:agrivision/core/router.dart';
-import 'package:flutter/widgets.dart';
 import 'package:agrivision/core/config.dart';
+import 'package:agrivision/core/theme.dart';
+import 'package:agrivision/features/start/onboarding_screen.dart';
+import 'package:agrivision/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'support/fakes.dart';
 
@@ -83,6 +86,42 @@ void main() {
     await tester.tap(find.text('Skip'));
     await tester.pumpAndSettle();
     expect(find.text('Settings'), findsOneWidget);
+  });
+
+  testPhone('with animations the intro plays once and can be skipped', (
+    tester,
+    phone,
+  ) async {
+    // Moving pictures never settle, so this test moves the clock itself.
+    Future<void> wait(int milliseconds) async {
+      for (var i = 0; i < milliseconds; i += 100) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    tester.platformDispatcher.accessibilityFeaturesTestValue =
+        const FakeAccessibilityFeatures();
+    for (final skip in [false, true]) {
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: appTheme(const Locale('en')),
+          localizationsDelegates: AppText.localizationsDelegates,
+          home: OnboardingScreen(key: ValueKey(skip), onDone: () {}),
+        ),
+      );
+      await wait(500);
+      expect(find.text('Wheat. Rice. Cotton.'), findsOneWidget);
+      if (skip) {
+        await tester.tap(find.text('Skip'));
+        await wait(1000);
+      } else {
+        await wait(5000);
+        expect(find.text('One photo of one leaf'), findsOneWidget);
+        await wait(6500);
+      }
+      expect(find.text('Find crop diseases with one photo'), findsOneWidget);
+      expect(find.text('Wheat. Rice. Cotton.'), findsNothing);
+    }
   });
 
   testPhone('Urdu is right-to-left, remembered, and can be changed', (

@@ -3,6 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/crop_tiles.dart';
+import '../../widgets/leaf_stage.dart';
+import '../../widgets/sheet_page.dart';
+import 'intro_film.dart';
 
 /// PID3 to PID5 (OH-01). Also opened from Settings, to read it again.
 class OnboardingScreen extends StatefulWidget {
@@ -17,8 +20,22 @@ class OnboardingScreen extends StatefulWidget {
 class _OnboardingScreenState extends State<OnboardingScreen> {
   static const _pages = [_WhatItDoes(), _GoodPhoto(), _Limits()];
 
+  /// The leaf for each page: with the heat-map, as a photo and with the affected area.
+  static const _poses = [
+    LeafPose(heat: 1, scale: 0.92, y: 0.05),
+    LeafPose(scale: 0.92, y: 0.05, tiltY: 0.3, tiltZ: -0.3),
+    LeafPose(affected: 1, scale: 0.92, y: 0.05, tiltY: -0.6, tiltZ: -0.2),
+  ];
+
   final _controller = PageController();
   int _page = 0;
+  bool _filmOver = false;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (MediaQuery.disableAnimationsOf(context)) _filmOver = true;
+  }
 
   @override
   void dispose() {
@@ -31,61 +48,65 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void _next() => _last
       ? widget.onDone()
       : _controller.nextPage(
-          duration: const Duration(milliseconds: 250),
-          curve: Curves.easeOut,
+          duration: const Duration(milliseconds: 350),
+          curve: Curves.easeOutCubic,
         );
 
   @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            Align(
-              alignment: AlignmentDirectional.centerEnd,
-              child: SizedBox(
-                width: 120,
-                child: TextButton(
-                  onPressed: widget.onDone,
-                  child: Text(context.t.skip),
-                ),
-              ),
-            ),
-            Expanded(
-              child: PageView(
-                controller: _controller,
-                onPageChanged: (page) => setState(() => _page = page),
-                children: _pages,
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 8,
-              children: [
-                for (var i = 0; i < _pages.length; i++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 200),
-                    width: i == _page ? 24 : 8,
-                    height: 8,
-                    decoration: BoxDecoration(
-                      color: i == _page ? AppColors.green : Colors.black26,
-                      borderRadius: BorderRadius.circular(4),
-                    ),
-                  ),
-              ],
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: FilledButton(
-                onPressed: _next,
-                child: Text(_last ? context.t.getStarted : context.t.next),
-              ),
-            ),
-          ],
+  Widget build(BuildContext context) => AnimatedSwitcher(
+    duration: const Duration(milliseconds: 600),
+    child: _filmOver
+        ? _guide(context)
+        : IntroFilm(onDone: () => setState(() => _filmOver = true)),
+  );
+
+  Widget _guide(BuildContext context) => SheetPage(
+    pictureShare: 0.36,
+    picture: NightBackground(
+      child: LeafStage(pose: _poses[_page], scanning: _page == 1),
+    ),
+    header: Align(
+      alignment: AlignmentDirectional.topEnd,
+      child: SizedBox(
+        width: 120,
+        child: TextButton(
+          style: TextButton.styleFrom(foregroundColor: Colors.white)
+              .merge(Theme.of(context).textButtonTheme.style),
+          onPressed: widget.onDone,
+          child: Text(context.t.skip),
         ),
       ),
-    );
-  }
+    ),
+    sheet: PageView(
+      controller: _controller,
+      onPageChanged: (page) => setState(() => _page = page),
+      children: _pages,
+    ),
+    buttons: [
+      Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        spacing: 8,
+        children: [
+          for (var i = 0; i < _pages.length; i++)
+            AnimatedContainer(
+              duration: const Duration(milliseconds: 300),
+              curve: Curves.easeOutCubic,
+              width: i == _page ? 28 : 8,
+              height: 8,
+              decoration: BoxDecoration(
+                color: i == _page ? AppColors.green : Colors.black26,
+                borderRadius: BorderRadius.circular(4),
+              ),
+            ),
+        ],
+      ),
+      const SizedBox(height: 4),
+      FilledButton(
+        onPressed: _next,
+        child: Text(_last ? context.t.getStarted : context.t.next),
+      ),
+    ],
+  );
 }
 
 class _WhatItDoes extends StatelessWidget {
@@ -93,9 +114,8 @@ class _WhatItDoes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
     children: [
-      const IconHero(Icons.center_focus_strong),
       Text(context.t.onboarding1Title, style: context.text.headlineSmall),
       const SizedBox(height: 12),
       IconLine(Icons.coronavirus, context.t.onboarding1Detect),
@@ -110,7 +130,7 @@ class _GoodPhoto extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
     children: [
       Row(
         spacing: 12,
@@ -145,7 +165,7 @@ class _Example extends StatelessWidget {
         spacing: 8,
         children: [
           Container(
-            height: 170,
+            height: 130,
             decoration: BoxDecoration(
               border: Border.all(color: color, width: 3),
               borderRadius: BorderRadius.circular(16),
@@ -178,9 +198,8 @@ class _Limits extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => ListView(
-    padding: const EdgeInsets.all(16),
+    padding: const EdgeInsets.fromLTRB(20, 28, 20, 16),
     children: [
-      const IconHero(Icons.verified_user),
       Text(context.t.onboarding3Title, style: context.text.headlineSmall),
       const SizedBox(height: 12),
       Text(context.t.onboarding3Text),

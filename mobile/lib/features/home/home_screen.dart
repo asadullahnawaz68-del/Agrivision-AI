@@ -6,6 +6,7 @@ import '../../core/app_state.dart';
 import '../../core/theme.dart';
 import '../../widgets/common.dart';
 import '../../widgets/crop_tiles.dart';
+import '../../widgets/wheat_field.dart';
 import '../analysis/crop_screen.dart';
 import '../capture/photo_actions.dart';
 import 'guest_banner.dart';
@@ -41,51 +42,61 @@ class HomeScreen extends ConsumerWidget {
         ),
         const SizedBox(height: 16),
         Card(
-          color: AppColors.greenDark,
-          child: Padding(
-            padding: const EdgeInsets.all(20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              spacing: 12,
-              children: [
-                Text(
-                  t.scanLeaf,
-                  style: context.text.headlineSmall?.copyWith(
-                    color: Colors.white,
-                  ),
+          color: AppColors.night,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(28),
+          ),
+          child: Stack(
+            children: [
+              const Positioned.fill(child: WheatField()),
+              Padding(
+                padding: const EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  spacing: 12,
+                  children: [
+                    Text(
+                      t.scanLeaf,
+                      style: context.text.headlineSmall?.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                    Text(
+                      t.scanLeafText,
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                    const Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: CropChip(),
+                    ),
+                    FilledButton.icon(
+                      style: FilledButton.styleFrom(
+                        backgroundColor: AppColors.gold,
+                        foregroundColor: AppColors.ink,
+                      ),
+                      onPressed: () => context.push('/home/scan'),
+                      icon: const Icon(Icons.photo_camera),
+                      label: Text(t.openCamera),
+                    ),
+                    OutlinedButtonTheme(
+                      data: OutlinedButtonThemeData(
+                        style: OutlinedButton.styleFrom(
+                          foregroundColor: Colors.white,
+                          backgroundColor: const Color(0xCC0A1F13),
+                          side: const BorderSide(color: Colors.white),
+                        ).merge(Theme.of(context).outlinedButtonTheme.style),
+                      ),
+                      child: BusyButton(
+                        label: t.chooseFromGallery,
+                        outlined: true,
+                        onPressed: () => pickFromGallery(context, ref),
+                      ),
+                    ),
+                  ],
                 ),
-                Text(
-                  t.scanLeafText,
-                  style: const TextStyle(color: Colors.white),
-                ),
-                const Align(
-                  alignment: AlignmentDirectional.centerStart,
-                  child: CropChip(),
-                ),
-                FilledButton.icon(
-                  style: FilledButton.styleFrom(
-                    backgroundColor: AppColors.gold,
-                    foregroundColor: AppColors.ink,
-                  ),
-                  onPressed: () => context.push('/home/scan'),
-                  icon: const Icon(Icons.photo_camera),
-                  label: Text(t.openCamera),
-                ),
-                OutlinedButtonTheme(
-                  data: OutlinedButtonThemeData(
-                    style: OutlinedButton.styleFrom(
-                      foregroundColor: Colors.white,
-                      side: const BorderSide(color: Colors.white),
-                    ).merge(Theme.of(context).outlinedButtonTheme.style),
-                  ),
-                  child: BusyButton(
-                    label: t.chooseFromGallery,
-                    outlined: true,
-                    onPressed: () => pickFromGallery(context, ref),
-                  ),
-                ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
         const SizedBox(height: 16),

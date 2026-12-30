@@ -66,11 +66,13 @@ class PasswordField extends StatefulWidget {
     this.controller, {
     super.key,
     this.label,
+    this.onShown,
     required this.validator,
   });
 
   final TextEditingController controller;
   final String? label;
+  final ValueChanged<bool>? onShown;
   final String? Function(String value) validator;
 
   @override
@@ -79,6 +81,11 @@ class PasswordField extends StatefulWidget {
 
 class _PasswordFieldState extends State<PasswordField> {
   bool _hidden = true;
+
+  void _toggle() {
+    setState(() => _hidden = !_hidden);
+    widget.onShown?.call(!_hidden);
+  }
 
   @override
   Widget build(BuildContext context) => TextFormField(
@@ -90,8 +97,16 @@ class _PasswordFieldState extends State<PasswordField> {
       prefixIcon: const Icon(Icons.lock),
       suffixIcon: IconButton(
         tooltip: context.t.showPassword,
-        icon: Icon(_hidden ? Icons.visibility : Icons.visibility_off),
-        onPressed: () => setState(() => _hidden = !_hidden),
+        icon: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 250),
+          transitionBuilder: (child, animation) =>
+              ScaleTransition(scale: animation, child: child),
+          child: Icon(
+            _hidden ? Icons.visibility : Icons.visibility_off,
+            key: ValueKey(_hidden),
+          ),
+        ),
+        onPressed: _toggle,
       ),
     ),
     validator: (value) => widget.validator(value!),
