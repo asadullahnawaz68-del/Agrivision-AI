@@ -10,6 +10,18 @@ import '../../widgets/common.dart';
 import '../analysis/crop_screen.dart';
 import 'photo_actions.dart';
 
+/// The camera plugin has one camera for the whole app, and it fails when it is opened or closed
+/// while it is still opening. So every opening and closing waits for the one before, also for
+/// that of a screen that was just left.
+class CameraTurns {
+  Future<void> _last = Future.value();
+
+  Future<void> next(Future<void> Function() action) =>
+      _last = _last.then((_) => action());
+}
+
+final cameraTurnsProvider = Provider((_) => CameraTurns());
+
 /// PID18 (IC-01): the camera with a leaf frame and short tips. Opened by ScanScreen, which
 /// makes sure that the permission was given.
 class CameraScreen extends ConsumerStatefulWidget {
@@ -21,7 +33,9 @@ class CameraScreen extends ConsumerStatefulWidget {
 
 class _CameraScreenState extends ConsumerState<CameraScreen>
     with WidgetsBindingObserver {
+  late final CameraTurns _turns;
   CameraController? _camera;
+  bool _inFront = true;
   bool _failed = false;
   bool _busy = false;
   bool _flash = false;
@@ -30,29 +44,46 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _turns = ref.read(cameraTurnsProvider);
     _open();
   }
 
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    _camera?.dispose();
+    _close(_camera);
     super.dispose();
   }
 
-  /// Another app may need the camera while this one is in the background.
+  /// Another app may need the camera while this one is in the background. Android also sends
+  /// these two after its own permission question.
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.inactive) {
+      _inFront = false;
       final camera = _camera;
       setState(() => _camera = null);
-      camera?.dispose();
-    } else if (state == AppLifecycleState.resumed && _camera == null) {
+      _close(camera);
+    } else if (state == AppLifecycleState.resumed) {
+      _inFront = true;
       _open();
     }
   }
 
-  Future<void> _open() async {
+  void _close(CameraController? camera) {
+    if (camera != null) _turns.next(() => _release(camera));
+  }
+
+  static Future<void> _release(CameraController? camera) async {
+    try {
+      await camera?.dispose().timeout(const Duration(seconds: 5));
+    } catch (_) {
+      // It cannot be used any more, and the next opening starts from the beginning.
+    }
+  }
+
+  Future<void> _open() => _turns.next(() async {
+    if (!mounted || !_inFront || _camera != null) return;
     CameraController? camera;
     try {
       final all = await availableCameras();
@@ -65,17 +96,24 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
         ResolutionPreset.veryHigh,
         enableAudio: false,
       );
-      await camera.initialize();
+      await camera.initialize().timeout(const Duration(seconds: 15));
       await camera.setFlashMode(_flash ? FlashMode.torch : FlashMode.off);
-      if (!mounted || _camera != null) return unawaited(camera.dispose());
+      if (!mounted || !_inFront) return await _release(camera);
       setState(() {
         _camera = camera;
         _failed = false;
       });
-    } on CameraException {
-      unawaited(camera?.dispose());
+    } catch (_) {
+      // Not only CameraException: the plugin also throws errors of its own, for example when
+      // another app takes the camera. The person can try again or use the gallery.
+      await _release(camera);
       if (mounted) setState(() => _failed = true);
     }
+  });
+
+  void _tryAgain() {
+    setState(() => _failed = false);
+    _open();
   }
 
   Future<void> _take() => _run((camera) async {
@@ -86,7 +124,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
 
   Future<void> _toggleFlash() => _run((camera) async {
     await camera.setFlashMode(_flash ? FlashMode.off : FlashMode.torch);
-    setState(() => _flash = !_flash);
+    if (mounted) setState(() => _flash = !_flash);
   });
 
   Future<void> _focus(Offset point) => _run((camera) async {
@@ -100,7 +138,8 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
     setState(() => _busy = true);
     try {
       await action(camera);
-    } on CameraException {
+    } catch (_) {
+      // The same as in _open.
       if (mounted) context.showMessage(context.t.cameraError);
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -138,10 +177,20 @@ class _CameraScreenState extends ConsumerState<CameraScreen>
                   ? Center(
                       child: Padding(
                         padding: const EdgeInsets.all(24),
-                        child: Text(
-                          t.cameraError,
-                          textAlign: TextAlign.center,
-                          style: const TextStyle(color: Colors.white),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 16,
+                          children: [
+                            Text(
+                              t.cameraError,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white),
+                            ),
+                            FilledButton(
+                              onPressed: _tryAgain,
+                              child: Text(t.tryAgain),
+                            ),
+                          ],
                         ),
                       ),
                     )

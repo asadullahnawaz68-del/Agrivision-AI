@@ -1,7 +1,7 @@
 name: agrivision
 description: AgriVision AI, finds crop diseases from a leaf photo.
 publish_to: none
-version: 0.1.0+1
+version: 0.1.1+2
 
 environment:
   sdk: ^3.14.0
@@ -40,6 +40,7 @@ dependencies:
 
 dev_dependencies:
   build_runner: ^2.17.2
+  camera_platform_interface: any
   drift_dev: ^2.36.0
   flutter_lints: ^6.0.0
   flutter_test:
