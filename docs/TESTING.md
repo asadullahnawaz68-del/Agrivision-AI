@@ -29,7 +29,7 @@ check and write down in the report.
 
 | Test case | Automatic | By hand |
 | --- | --- | --- |
-| TID1 Register with a phone number | `mobile/test/account_test.dart`, `backend/tests/test_accounts.py` | Real SMS on a real phone |
+| TID1 Register with a phone number or email | `mobile/test/account_test.dart`, `dashboard/e2e/sign-up.spec.ts`, `backend/tests/test_accounts.py` | Real SMS on a real phone |
 | TID2 Log in and log out | `mobile/test/account_test.dart`, `dashboard/e2e/access.spec.ts` | With the real Firebase project |
 | TID3 Guest | `mobile/test/first_launch_test.dart`, `mobile/test/capture_test.dart` | |
 | TID4 Recover access | `mobile/test/account_test.dart` | The email arrives and the link works |
@@ -41,7 +41,7 @@ check and write down in the report.
 | TID7 Onboarding | `mobile/test/first_launch_test.dart` | The 3D intro runs smoothly on a real phone |
 | TID8 Terms | `mobile/test/first_launch_test.dart` | |
 | TID9 Language | `mobile/test/first_launch_test.dart`, `mobile/test/unit_test.dart` | A native speaker reads every screen |
-| TID10 Camera | `mobile/test/capture_test.dart` (permission only) | Frame, flash and photo on a real phone |
+| TID10 Camera | `mobile/test/capture_test.dart`, `mobile/test/camera_test.dart` (permission only) | Frame, flash and photo on a real phone |
 | TID11 Gallery | `mobile/test/capture_test.dart`, `mobile/test/unit_test.dart` | |
 | TID12 Blurry photo | `leaf_checks/test/image_quality_checker_test.dart` | Photos from real phones |
 | TID13 Dark or bright photo | `leaf_checks/test/image_quality_checker_test.dart` | Photos from real phones |

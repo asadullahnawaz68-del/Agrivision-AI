@@ -92,7 +92,7 @@ class _LogInScreenState extends ConsumerState<LogInScreen> with AccountActions {
           label: _type == ContactType.phone ? t.sendCode : t.logIn,
           onPressed: _submit,
         ),
-        TextButton(
+        OutlinedButton(
           onPressed: () => context.pushReplacement('/sign-up'),
           child: Text(t.newHere),
         ),

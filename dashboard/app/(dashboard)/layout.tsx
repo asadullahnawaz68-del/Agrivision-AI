@@ -76,6 +76,7 @@ export default function DashboardLayout({ children }: { children: ReactNode }) {
         title="Access denied"
         text="The dashboard is for agriculture officers, administrators and analysts."
       >
+        <Link className="button" href="/account">My account</Link>
         {signOutButton}
       </Notice>
     );

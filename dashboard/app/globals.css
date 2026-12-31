@@ -52,6 +52,14 @@ button:active:enabled { transform: scale(0.97); }
 button.primary { border-color: var(--green); background: var(--green); color: #fff; }
 button.primary:hover:enabled { background: var(--green-dark); }
 button.text { border-color: transparent; background: none; }
+a.button {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 52px; padding: 0 18px; border: 1px solid #b9c8b5; border-radius: 12px; background: #fff;
+  color: var(--green-dark); font-weight: 600; text-decoration: none; transition: background 0.2s;
+}
+a.button:hover { background: var(--green-light); }
+a.button.primary { border-color: var(--green); background: var(--green); color: #fff; }
+a.button.primary:hover { background: var(--green-dark); }
 button.danger { border-color: var(--red); color: var(--red); }
 button:disabled { opacity: 0.6; cursor: default; }
 :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
@@ -96,12 +104,25 @@ input[type="checkbox"] { width: 20px; min-height: 20px; accent-color: var(--gree
 .login-side h1 { max-width: 10em; margin-top: 9svh; font-size: clamp(36px, 4.3vw, 62px); letter-spacing: -0.04em; line-height: 1.05; }
 .login-side p { max-width: 25em; margin-top: 18px; color: #e6f3e2; font-size: 18px; }
 .login-main { display: grid; place-items: center; padding: 24px; }
-.login-main form { display: grid; gap: 16px; width: min(420px, 100%); }
-.login-main form > * { animation: rise 0.7s var(--ease) both; }
+.login-main form, .card-form { display: grid; gap: 16px; width: min(420px, 100%); }
+.login-main form > *, .card-form > * { animation: rise 0.7s var(--ease) both; }
 .login-main h2 { font-size: 38px; letter-spacing: -0.035em; }
 .login-main h2 + p { margin-top: -10px; }
 .login-main .primary { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; }
 .login-main .shake { animation: shake 0.45s; }
+
+/* Sign-up and the page of an account */
+.or { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.check { display: flex; align-items: center; gap: 12px; min-height: 32px; font-weight: 500; }
+.check input { flex: none; }
+.terms { border: 1px solid var(--line); border-radius: 12px; font-size: 14px; }
+.terms summary { padding: 12px 14px; color: var(--green-dark); font-weight: 600; cursor: pointer; }
+.terms dl { display: grid; gap: 12px; margin: 0; padding: 0 14px 14px; }
+.terms dt { font-weight: 600; }
+.terms dd { margin: 0; color: var(--muted); }
+.who { display: flex; align-items: center; gap: 16px; }
+.who h2 { font-size: 26px; overflow-wrap: anywhere; }
 
 /* An input with an icon and a label that moves up when there is text */
 .field {

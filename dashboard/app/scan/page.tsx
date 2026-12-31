@@ -23,7 +23,10 @@ export default function ScanPage() {
     <main className={styles.page}>
       <header className={styles.top}>
         <Link href="/" aria-label="AgriVision AI website"><Logo /></Link>
-        <Link className={site.line} href="/login" prefetch={false}>Sign in</Link>
+        <nav className="row" aria-label="Account">
+          <Link className={site.line} href="/login" prefetch={false}>Sign in</Link>
+          <Link className={site.gold} href="/sign-up" prefetch={false}>Create account</Link>
+        </nav>
       </header>
       <div className={styles.columns}>
         <section className={styles.about}>

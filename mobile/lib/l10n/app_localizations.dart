@@ -367,7 +367,7 @@ abstract class AppText {
   /// No description provided for @signUp.
   ///
   /// In en, this message translates to:
-  /// **'Sign up'**
+  /// **'Create account'**
   String get signUp;
 
   /// No description provided for @logIn.

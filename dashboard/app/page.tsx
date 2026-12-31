@@ -34,6 +34,7 @@ export default function WebsitePage() {
           <a href="#map">World map</a>
         </nav>
         <Link className={styles.line} href="/login" prefetch={false}>Sign in</Link>
+        <Link className={styles.gold} href="/sign-up" prefetch={false}>Create account</Link>
       </header>
       <Story />
 

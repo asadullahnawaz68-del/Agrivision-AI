@@ -39,7 +39,7 @@ void main() {
   ) async {
     await phone.skipFirstLaunch();
     await phone.open(tester);
-    await tap(tester, 'Sign up');
+    await tap(tester, 'Create account');
     await type(tester, 'Full name', 'Ali Raza');
     await type(tester, 'Phone number', '12');
     await tap(tester, 'Send code');
@@ -66,7 +66,7 @@ void main() {
     await tester.tap(find.text('Settings'));
     await tester.pumpAndSettle();
     await tap(tester, 'Log out');
-    await tap(tester, 'Sign up');
+    await tap(tester, 'Create account');
     await type(tester, 'Full name', 'Someone');
     await type(tester, 'Phone number', '3000000000');
     await tap(tester, 'Send code');
@@ -77,7 +77,7 @@ void main() {
   testPhone('registering with an email needs the link', (tester, phone) async {
     await phone.skipFirstLaunch();
     await phone.open(tester);
-    await tap(tester, 'Sign up');
+    await tap(tester, 'Create account');
     await tap(tester, 'Email');
     await type(tester, 'Full name', 'Ali Raza');
     await type(tester, 'Email', 'ali@agrivision.pk');
@@ -271,9 +271,7 @@ void main() {
       phone.server.users['test@agrivision.pk'] = 'Ali Raza';
       await phone.skipFirstLaunch(guest: true);
       await phone.open(tester);
-      await tester.tap(find.text('Create a free account to save your history'));
-      await tester.pumpAndSettle();
-      await tap(tester, 'Already have an account? Log in');
+      await tap(tester, 'Log in');
       await tap(tester, 'Email');
       await type(tester, 'Email', 'test@agrivision.pk');
       await type(tester, 'Password', 'Agri#2026');
@@ -293,8 +291,7 @@ void main() {
   ) async {
     await phone.skipFirstLaunch(guest: true);
     await phone.open(tester);
-    await tester.tap(find.text('Create a free account to save your history'));
-    await tester.pumpAndSettle();
+    await tap(tester, 'Create account');
     await type(tester, 'Full name', 'Ali Raza');
     await type(tester, 'Phone number', '3000000000');
     await tap(tester, 'Send code');
