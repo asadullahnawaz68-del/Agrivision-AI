@@ -28,5 +28,7 @@ test("an administrator gives a farmer a role and takes it back", async ({ page }
 
   await setRole("Farmer");
   await signIn(page, "test");
+  await expect(page.getByText("Your account is ready")).toBeVisible();
+  await page.goto("/overview");
   await expect(page.getByRole("heading", { name: "Access denied" })).toBeVisible();
 });

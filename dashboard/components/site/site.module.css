@@ -26,7 +26,8 @@
 .nav nav { display: flex; gap: 4px; margin-left: auto; }
 .nav nav a { padding: 11px 13px; border-radius: 10px; color: #dbe9dc; font-size: 15px; font-weight: 500; text-decoration: none; }
 .nav nav a:hover { background: #ffffff1a; color: #fff; }
-.nav .line { min-height: 44px; font-size: 15px; }
+.nav > .line, .nav > .gold { min-height: 44px; padding-inline: 18px; font-size: 15px; }
+.nav > .gold { margin-left: -14px; }
 .nav:has(~ .playing) { visibility: hidden; }
 
 /* The 3D stage stays in place while the first screen and the steps move over it. */
@@ -141,7 +142,9 @@
 
 @media (max-width: 860px) {
   .nav nav { display: none; }
-  .nav .line { margin-left: auto; }
+  .nav { gap: 12px; }
+  .nav > .line { margin-left: auto; }
+  .nav > .gold { margin-left: 0; }
   .stage { background: radial-gradient(90% 50% at 50% 30%, #1c5136, #0c2a1a 60%, var(--night)); }
   .pane { justify-content: flex-end; gap: 14px; padding-bottom: 48px; }
   .pane p { font-size: 17px; }
@@ -158,4 +161,10 @@
   .map button { width: 30px; height: 30px; margin: -15px; }
   .map i { width: 9px; height: 9px; }
   .map button::before { width: 18px; height: 18px; }
+}
+
+/* Two account buttons need the room of the name. The mark stays, and screen readers read the name. */
+@media (max-width: 480px) {
+  .nav > :first-child { gap: 0; font-size: 0; }
+  .nav > .line, .nav > .gold { padding-inline: 15px; }
 }

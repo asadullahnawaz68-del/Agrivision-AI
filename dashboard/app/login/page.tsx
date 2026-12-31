@@ -6,10 +6,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
 
+import { AccountFrame } from "@/components/account/AccountFrame";
 import { Icon } from "@/components/Icon";
-import { Logo } from "@/components/Logo";
 import { PasswordInput } from "@/components/PasswordInput";
-import { WheatScene } from "@/components/WheatScene";
 import { firebaseAuth } from "@/lib/firebase";
 import { useSession } from "@/lib/session";
 
@@ -36,11 +35,13 @@ export default function LoginPage() {
   const [capsLock, setCapsLock] = useState(false);
   const [morning, setMorning] = useState(false);
 
-  // Every signed-in state is shown by the dashboard layout, including "access denied".
-  const signedIn = state.status !== "loading" && state.status !== "signed-out";
+  // An ordinary account has no dashboard, but it has its own page. The dashboard layout shows
+  // the other signed-in states.
+  const status = state.status;
   useEffect(() => {
-    if (signedIn) router.replace("/overview");
-  }, [signedIn, router]);
+    if (status === "denied") router.replace("/account");
+    else if (status !== "loading" && status !== "signed-out") router.replace("/overview");
+  }, [status, router]);
 
   async function signIn(event: FormEvent) {
     event.preventDefault();
@@ -69,49 +70,44 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="login">
-      <section className="login-side">
-        <WheatScene day={morning ? 1 : 0.12} />
-        <Link href="/" aria-label="AgriVision AI website"><Logo /></Link>
-        <div>
-          <h1>Crop disease insights, worldwide</h1>
-          <p>See where diseases are spreading, publish verified advice and support farmers sooner.</p>
+    <AccountFrame
+      title="Crop disease insights, worldwide"
+      text="See where diseases are spreading, publish verified advice and support farmers sooner."
+      morning={morning}
+    >
+      <form onSubmit={signIn}>
+        <h2>Sign in</h2>
+        <p className="muted">Use your account of the app or the dashboard.</p>
+        <div className="field">
+          <Icon name="mail" />
+          <input
+            id="email" type="email" autoComplete="username" placeholder=" " required
+            value={email} onChange={(e) => setEmail(e.target.value)}
+          />
+          <label htmlFor="email">Email</label>
         </div>
-      </section>
-      <section className="login-main">
-        <form onSubmit={signIn}>
-          <h2>Sign in</h2>
-          <p className="muted">Use your dashboard account.</p>
-          <div className="field">
-            <Icon name="mail" />
-            <input
-              id="email" type="email" autoComplete="username" placeholder=" " required
-              value={email} onChange={(e) => setEmail(e.target.value)}
-            />
-            <label htmlFor="email">Email</label>
-          </div>
-          <div className="field">
-            <Icon name="lock" />
-            <PasswordInput
-              id="password" autoComplete="current-password" placeholder=" " required
-              value={password} onChange={(e) => setPassword(e.target.value)} onShow={setMorning}
-              onKeyUp={(e) => setCapsLock(e.getModifierState("CapsLock"))}
-            />
-            <label htmlFor="password">Password</label>
-          </div>
-          {capsLock && <p className="muted small" role="status">Caps Lock is on.</p>}
-          {error && <p className="error shake" role="alert">{error}</p>}
-          {info && <p className="info" role="status">{info}</p>}
-          <button className="primary" disabled={busy}>
-            {busy ? <><i className="spinner" />Signing in…</> : "Sign in"}
-          </button>
-          <button type="button" className="text" onClick={resetPassword}>
-            Forgot password?
-          </button>
-          <p className="muted small">For agriculture officers, administrators and analysts</p>
-          <Link href="/scan">Scan a leaf without signing in</Link>
-        </form>
-      </section>
-    </main>
+        <div className="field">
+          <Icon name="lock" />
+          <PasswordInput
+            id="password" autoComplete="current-password" placeholder=" " required
+            value={password} onChange={(e) => setPassword(e.target.value)} onShow={setMorning}
+            onKeyUp={(e) => setCapsLock(e.getModifierState("CapsLock"))}
+          />
+          <label htmlFor="password">Password</label>
+        </div>
+        {capsLock && <p className="muted small" role="status">Caps Lock is on.</p>}
+        {error && <p className="error shake" role="alert">{error}</p>}
+        {info && <p className="info" role="status">{info}</p>}
+        <button className="primary" disabled={busy}>
+          {busy ? <><i className="spinner" />Signing in…</> : "Sign in"}
+        </button>
+        <button type="button" className="text" onClick={resetPassword}>
+          Forgot password?
+        </button>
+        <p className="or muted small">New here?</p>
+        <Link className="button" href="/sign-up">Create account</Link>
+        <Link href="/scan">Scan a leaf without signing in</Link>
+      </form>
+    </AccountFrame>
   );
 }

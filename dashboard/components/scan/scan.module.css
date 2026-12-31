@@ -4,7 +4,7 @@
   background: radial-gradient(60% 70% at 78% 40%, #1c5136, #0c2a1a 55%, var(--night));
 }
 .top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; }
-.top a { color: #fff; text-decoration: none; }
+.top > a { color: #fff; text-decoration: none; }
 
 .columns { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: 64px; align-items: start; padding-top: 34px; }
 .about { display: grid; gap: 20px; }
@@ -60,3 +60,4 @@
   .stage { height: min(52svh, 460px); }
   .actions > button { flex: 1 1 100%; }
 }
+@media (max-width: 480px) { .top > a > * { gap: 0; font-size: 0; } }

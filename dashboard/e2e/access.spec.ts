@@ -34,7 +34,10 @@ test("R2: a deactivated account is told so", async ({ page }) => {
 
 test("R3: a farmer gets access denied", async ({ page }) => {
   await signIn(page, "farmer");
+  await expect(page.getByText("Your account is ready")).toBeVisible();
+  await page.goto("/overview");
   await expect(page.getByRole("heading", { name: "Access denied" })).toBeVisible();
+  await expect(page.getByRole("navigation", { name: "Main menu" })).toHaveCount(0);
 });
 
 test("R4: an administrator sees the knowledge base and can sign out", async ({ page }) => {

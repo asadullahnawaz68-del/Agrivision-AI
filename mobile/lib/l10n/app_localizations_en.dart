@@ -155,7 +155,7 @@ class AppTextEn extends AppText {
       'Photograph a leaf, find the disease and learn what to do next.';
 
   @override
-  String get signUp => 'Sign up';
+  String get signUp => 'Create account';
 
   @override
   String get logIn => 'Log in';
